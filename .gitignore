@@ -13,4 +13,6 @@ backup.sql
 infra-2026-team-e
 
 
-DatenbankManager/.sdkman/candidates/java/default/lib/src.zip
+# SDKMAN Java
+DatenbankManager/.sdkman/
+**/.sdkman/
