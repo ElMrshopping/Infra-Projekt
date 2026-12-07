@@ -1,0 +1,49 @@
+ \subsection{Testumgebung und technische Rahmenbedingungen}
+
+Die Lasttests wurden mit Bash-Skripten und dem Kommandozeilenwerkzeug
+\texttt{curl} durchgeführt. Für jede Laststufe wurden mehrere \texttt{curl}-
+Prozesse parallel gestartet. Das Bash-Skript wartete mit \texttt{wait} auf die
+Beendigung aller gestarteten Prozesse, bevor die nächste Laststufe begann.
+
+Die getesteten Endpunkte waren:
+
+\begin{itemize}
+    \item \texttt{login.sh}: Authentifizierung mit E-Mail-Adresse und Passwort,
+    \item \texttt{get-ships.sh?last\_id=0}: Abruf von Schiffsdaten.
+\end{itemize}
+
+Für den GetShips-Test wurde ein bereits vorhandenes gültiges Session-Cookie
+(\texttt{mysession}) verwendet. Damit wurde der Endpunkt mit einer gültigen
+authentifizierten Session getestet. Der Test repräsentiert daher viele
+gleichzeitige Aufrufe desselben Endpunkts, jedoch nicht vollständig 1000
+unterschiedliche Benutzersessions.
+
+Nach Abschluss des ersten Lasttests wurden auf dem Server mehrere aktive
+Prozesse unter dem Benutzer \texttt{www-data} festgestellt. Dies warf die
+Frage auf, warum diese Prozesse auch nach Ende des Tests weiterhin
+bestehen blieben.
+Diese Neugierde führte dazu, über die Apache-Config zu recherchieren und die Aktive Einstellung im Docker zu analysieren.
+Der Webserver verwendet das MPM \texttt{prefork}\autocite{apache_prefork} mit u.afolgenden Werte:
+
+\begin{verbatim}
+StartServers            5
+MinSpareServers         5
+MaxSpareServers         10
+MaxRequestWorkers       150
+MaxConnectionsPerChild  0
+Timeout                 300
+KeepAliveTimeout        5
+\end{verbatim}
+
+Mit \texttt{prefork} verarbeitet Apache Requests durch getrennte
+Worker-Prozesse. Die Einstellung \texttt{MaxRequestWorkers 150} begrenzt die
+Anzahl gleichzeitig aktiv bearbeiteter Requests auf maximal 150. Werden mehr
+Anfragen gleichzeitig gestartet, müssen zusätzliche Requests warten, bis ein
+Worker verfügbar wird. Dadurch können die Antwortzeiten bei großen Laststufen
+deutlich steigen.
+
+\texttt{MaxConnectionsPerChild 0} bedeutet, dass ein Apache-Worker nicht nach
+einer festen Anzahl von Requests neu gestartet wird. Während der Lasttests
+wurden deshalb viele Apache-Prozesse unter dem Benutzer \texttt{www-data}
+beobachtet. Nach Abschluss der Tests befanden sie sich im Status \texttt{S}
+(sleeping) und hatten nahezu keine CPU-Auslastung.

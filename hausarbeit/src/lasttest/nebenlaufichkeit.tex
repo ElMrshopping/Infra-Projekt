@@ -1,0 +1,116 @@
+\subsection{Nebenläufigkeitstest der Warteschlange}\label{nebenlaeufigkeitstest}
+
+Mehrere Prozesse können gleichzeitig auf die Warteschlange zugreifen. Das passiert zum Beispiel, wenn sich mehrere Personen gleichzeitig anmelden. Deshalb musste getestet werden: Funktionieren \texttt{enqueue.sh} und \texttt{dequeue.sh} auch dann richtig, wenn viele Prozesse gleichzeitig laufen? Die wichtigste Frage war: Gehen dabei Nachrichten verloren, oder werden Nachrichten doppelt verarbeitet?
+
+Für den Test wurden 20 Kopien von \texttt{enqueue.sh} gleichzeitig im Hintergrund gestartet:
+
+\begin{code}{Nebenläufigkeitstest}{codenebenlaeufigkeit}
+\begin{minted}{bash}
+for i in {1..20}; do ./enqueue.sh "test$i" & done
+wait
+\end{minted}
+\end{code}
+Erwartet wurde: Am Ende sind alle 20 Einträge da und man kann sie finden. Beim ersten Versuch war das aber nicht so. Einige Einträge waren weg. Andere Einträge waren zwar noch als Datei da, aber man konnte sie nicht mehr über die Kette finden.
+Um die Ursache zu finden, haben wir zwei Ideen geprüft. Erste Idee: Vielleicht bekommen zwei Prozesse zufällig denselben Zeitstempel (\texttt{EPOCHREALTIME}). Ein Zeitstempel ist der Dateiname für jeden Eintrag. Wir haben das getestet: 20 Prozesse haben nur ihren Zeitstempel in eine Datei geschrieben, ohne die Warteschlange zu benutzen. Ergebnis: Alle 20 Zeitstempel waren verschieden. Diese Idee war also falsch.
+
+Zweite Idee: Vielleicht funktioniert unsere Sperre (\texttt{lock}/\texttt{unlock} in
+\texttt{queuelib.sh}) nicht richtig. Die Sperre soll verhindern, dass zwei Prozesse gleichzeitig schreiben. Wir haben das genau geprüft: Wir haben aufgeschrieben, wann welcher Prozess die Sperre bekommen und wieder freigegeben hat. Ergebnis: Kein Prozess
+war jemals gleichzeitig mit einem anderen "drin". Die Sperre hat also richtig funktioniert. Auch diese Idee war falsch.
+
+Erst danach haben wir den echten Fehler gefunden. Wir haben verglichen: Welcher Prozess hat wann die Sperre bekommen, und was steht in der Warteschlange? Dabei haben wir
+gesehen: Zwei Prozesse hatten denselben Zeitstempel berechnet. Aber sie waren zu unterschiedlichen Zeiten wirklich an der Reihe. Das nennen wir eine \emph{verzögerte Kollision}. Weil beide denselben Dateinamen benutzt haben, hat der zweite Prozess die Datei vom ersten Prozess überschrieben. Dadurch ist die Verbindung zu allen Einträgen dazwischen kaputtgegangen. Wichtig dabei: Unser erster Test (nur Zeitstempel schreiben) hatte einfach zufällig keine Kollision. Das heißt aber nicht, dass es nie eine Kollision geben kann. Ein Test ohne Fehler beweist nicht, dass es keinen Fehler gibt.
+
+Die Lösung: Wir haben die Prozess-ID an den Zeitstempel angehängt.
+
+\begin{code}{Fix der Zeitstempel-Kollision}{codefixkollision}
+\begin{minted}{bash}
+ts="${EPOCHREALTIME/[.,]}-$$"
+\end{minted}
+\end{code}
+Die Prozess-ID (\texttt{\$\$}) ist auf dem System immer einzigartig. Deshalb ist jetzt jeder Dateiname garantiert einzigartig, auch wenn zwei Prozesse denselben Zeitstempel haben. Zwei Prozesse können also nie mehr dieselbe Datei überschreiben. Die Warteschlange funktioniert deshalb bei Nebenläufigkeit richtig, aus zwei Gründen: Erstens sorgt die Sperre (mit \texttt{mkdir}) dafür, dass immer nur ein Prozess gleichzeitig schreibt(Atomar). Zweitens ist jeder Dateiname durch die Prozess-ID eindeutig. Nach der Reparatur haben wir den Test mit 20 Prozessen mehrmals wiederholt. Jedes Mal waren
+alle 20 Einträge da, jeder genau einmal, und man konnte alle über die Kette finden.
+
+\subsection{Lasttest der Warteschlange mit gnuplot-Visualisierung}\label{lasttestgnuplot}
+
+Der Nebenläufigkeitstest zeigt: Die Warteschlange arbeitet richtig. Der Lasttest sollte zusätzlich zeigen: Wie schnell arbeitet das System eine größere Menge an Aufträgen ab? Und bleibt das Tempo dabei gleichmäßig, oder gibt es Verzögerungen? Das war die
+Frage für diesen Test.
+
+Am Anfang lief genau ein \texttt{worker.sh}-Prozess im Hintergrund, und die Warteschlange war leer. Für den Test haben wir ein eigenes Skript geschrieben: \texttt{lasttest\_gnuplot.sh}. Es macht Folgendes: Es startet den bestehenden Lasttest (\texttt{lasttest.sh}, 500 gleichzeitige \texttt{enqueue.sh}-Aufrufe). Danach liest es die neuen Zeilen aus \texttt{mail.log}. Für jede Zeile berechnet es: Wie viel Zeit ist seit der
+ersten verarbeiteten Nachricht vergangen? Diese Zahlen geben wir dann an \texttt{gnuplot} weiter, das daraus ein Diagramm zeichnet.
+
+Wir haben das Skript einmal gestartet (\texttt{./lasttest\_gnuplot.sh}). Erwartet haben wir ungefähr 150 Sekunden Gesamtzeit (500 Einträge mal 0,3 Sekunden aus \texttt{mailsim.sh}). Außerdem haben wir einen gleichmäßigen, fast geraden Verlauf erwartet, weil \texttt{worker.sh} die Aufträge immer nacheinander abarbeitet.
+
+Das tatsächliche Ergebnis: Die Warteschlange war nach 286 Sekunden leer. Das ist deutlich mehr als die erwarteten 150 Sekunden. Das Diagramm (Abbildung~\ref{fig:lasttest500}) zeigt aber trotzdem einen fast perfekt geraden Anstieg, ohne Stufen oder Aussetzer.
+
+\begin{figure}[h]
+  \centering
+        \includegraphics[width=0.8\textwidth]{src/abbildungen/lasttest_diagramm.png}
+  \caption{Verarbeitungsrate der Warteschlange bei 500 gleichzeitigen Logins}
+  \label{fig:lasttest500}
+\end{figure}
+
+Was bedeutet der Unterschied zwischen 150 und 286 Sekunden? Rechnet man die Gesamtzeit auf die Anzahl der Einträge um, kommt man auf etwa 0,57 Sekunden pro Eintrag. Das ist fast doppelt so viel wie die reine Wartezeit von 0,3 Sekunden aus \texttt{mailsim.sh}. Die restlichen 0,27 Sekunden kommen vom zusätzlichen Aufwand: Für jeden Eintrag
+startet das System einen eigenen Prozess für \texttt{dequeue.sh} und einen eigenen Prozess für \texttt{mailsim.sh}. Dazu kommen die Sperre und die Dateizugriffe. Das alles kostet zusammen etwas Zeit. Wichtig ist aber: Die Kurve bleibt die ganze Zeit gerade. Das heißt, dieser zusätzliche Aufwand ist immer gleich groß, egal wie viele Einträge schon verarbeitet wurden. Das System wird also nicht langsamer, je voller die Warteschlange ist.
+
+Daraus lässt sich eine realistischere Schätzung ableiten:
+Zuerst die durchschnittliche Zeit pro Eintrag:
+\begin{equation}
+  286\,\text{s} \div 500 = 0{,}57\,\text{s pro Eintrag}
+\end{equation}
+
+Ein Tag hat $24 \times 60 \times 60 = 86.400$ Sekunden. Daraus ergibt sich die Anzahl an E-Mail-Simulationen, die ein einzelner Worker-Prozess theoretisch an einem Tag verarbeiten könnte:
+\begin{equation}
+  86.400\,\text{s} \div 0{,}57\,\text{s} \approx 151.579
+\end{equation}
+Mit 0,57 Sekunden pro Eintrag statt nur 0,3 Sekunden ergibt sich: $86.400\,\text{s} / 0,57\,\text{s} \approx 151.500$ E-Mail-Simulationen pro Tag. Das ist die realistischere Obergrenze für einen einzelnen Worker-Prozess im Dauerbetrieb.
+
+\subsection{Zuverlässigkeit des Workers im Dauerbetrieb}\label{workerdauerbetrieb}
+
+Der Worker-Prozess sollte automatisch beim Systemstart über einen \texttt{@reboot}-Cronjob starten . Wir wollten testen: Läuft der Worker auch nach einem echten Neustart
+des Docker-Containers zuverlässig weiter? Verarbeitet er dann noch neue Aufträge?
+
+Der Worker lief zu diesem Zeitpunkt schon mehrere Stunden im Hintergrund, gestartet direkt nach einem Neustart des Containers über den Cronjob. Für den Test haben wir einen einzelnen, neuen Auftrag eingereiht:
+
+\begin{code}{Zuverlässigkeitstest des Workers}{codeworkertest}
+\begin{minted}{bash}
+./enqueue.sh "test@check.de|Test|Test"
+sleep 1
+tail -1 ~/mail.log
+\end{minted}
+\end{code}
+
+Erwartet wurde, dass der neue Auftrag schnell verarbeitet wird und in \texttt{mail.log} erscheint. Das Ergebnis war aber anders: Der Eintrag wurde \textbf{nicht} verarbeitet. In \texttt{mail.log} stand weiterhin nur ein alter Eintrag, obwohl \texttt{ps aux} zeigte, dass der Worker-Prozess ganz normal lief.
+
+Bei der Suche nach der Ursache haben wir in \texttt{worker.sh} mehrere \textbf{relative Pfade} gefunden:
+
+\begin{code}{Fehlerhafte relative Pfade in worker.sh}{codeworkerbug}
+\begin{minted}{bash}
+source queuelib.sh
+...
+if content=$(./dequeue.sh); then
+...
+    ./mailsim.sh "$email" "$betreff" "$inhalt"
+\end{minted}
+\end{code}
+
+Ein relativer Pfad wie \texttt{./dequeue.sh} funktioniert nur, wenn man sich schon im richtigen Ordner (\texttt{warteschlange} bei unserem Fall) befindet, wenn das Skript startet. Bei allen unseren bisherigen manuellen Tests war das automatisch der Fall,
+weil wir vorher immer selbst mit \texttt{cd} in den richtigen Ordner gewechselt hatten. Der \texttt{@reboot}-Cronjob startet Programme aber standardmäßig im \textbf{Home-Ordner} des Users, nicht im Ordner des Skripts. Deshalb konnte der über Cron gestartete Worker die Dateien \texttt{queuelib.sh}, \texttt{dequeue.sh} und \texttt{mailsim.sh} gar nicht finden. Der Prozess selbst lief zwar weiter, hat aber nie wirklich einen Auftrag verarbeitet.
+
+Warum ist das so lange nicht aufgefallen? Weil wir beim manuellen Testen den Worker immer selbst richtig gestartet haben (mit \textbf{cd}) .Nur der automatisch über Cron
+gestartete Worker war betroffen. Erst als wir gezielt nach einem echten Neustart geprüft haben, ist der Fehler sichtbar geworden.
+
+Die Lösung: Wir haben alle relativen Pfade in \texttt{worker.sh} durch feste Pfade ersetzt, die auf dem Ordner des Skripts selbst basieren:
+
+\begin{code}{Fix der relativen Pfade}{codeworkerfix}
+\begin{minted}{bash}
+verzeichnis="$(dirname "$0")"
+source "$verzeichnis/queuelib.sh"
+...
+if content=$("$verzeichnis/dequeue.sh"); then
+...
+    "$verzeichnis/mailsim.sh" "$email" "$betreff" "$inhalt"
+\end{minted}
+\end{code}
+
+Nach der Reparatur haben wir den Worker nochmal genauso gestartet, wie es der Cronjob tun würde (ohne vorheriges \textbf{cd}), und den Test wiederholt. Diesmal wurde der
+Testauftrag innerhalb einer Sekunde (sleep 1 )korrekt verarbeitet.

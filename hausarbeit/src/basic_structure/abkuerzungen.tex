@@ -1,0 +1,31 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%          Alle Abkürzungen müssen mit dem folgenden Befehl eingetragen werden:           %
+%                 \DeclareAcronym{id}{short = Kurzform, long = Langform}                  %
+%      Die Reihenfolge ist hier beliebig, das Verzeichnis wird automatisch sortiert.      %
+%                                                                                         %
+%                          Im Fließtext mit \ac{id} aufrufen.                             %
+%                Erster Aufruf: Langform (Kurzform), danach nur Kurzform.                 %
+%                                                                                         %
+%              Weitere Befehle:  \acs{id}  nur die Kurzform                               %
+%                                \acl{id}  nur die Langform                               %
+%                                \acf{id}  erzwingt die Vollform                          %
+%                                \acp{id}  Plural der Kurzform                            %
+%                                                                                         %
+%       Es erscheinen nur Abkürzungen im Verzeichnis, die auch verwendet wurden.          %
+%    Diese Datei wird in der Präambel der hauptdatei.tex eingelesen, nicht im Dokument!   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\DeclareAcronym{eugh}{
+    short = EuGH,
+    long  = Europäischer Gerichtshof,
+}
+
+\DeclareAcronym{eu}{
+    short = EU,
+    long  = Europäische Union,
+}
+
+\DeclareAcronym{https}{
+    short = HTTPS,
+    long  = Hypertext Transfer Protocol Secure,
+}

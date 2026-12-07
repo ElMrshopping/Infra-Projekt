@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infra-2026 - Schiffsverfolgung</title>
+    <!-- Leaflet Einbindung -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+    <!-- CSS Einbindung -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #karte-container {
+            width: 100%;
+            height: 450px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .accordion {
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .block {
+            width: 100%;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+       
+        .schiffe-tabelle-wrap {
+            width: 100%;
+            overflow-x: auto; 
+        }
+
+        .schiffe-tabelle {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 40px auto 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .monitoring-button {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 6px;
+            background: #0f766e;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .monitoring-button:hover {
+            background: #115e59;
+        }
+
+        .monitoring-button:focus {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="accordion" id="hauptAccordion">
+    <!-- Login -->
+    <div class="block" id="loginBlock">
+        <button class="opener" id="loginBtn">Anmelden</button>
+        <div class="panel" id="loginPanel">
+            <form id="loginFormular">
+                <div class="form-gruppe">
+                    <label for="emailFeld">E-Mail</label>
+                    <input type="text" id="emailFeld" required placeholder="test@example.com">
+                </div>
+                <div class="form-gruppe">
+                    <label for="passwortFeld">Passwort</label>
+                    <input type="password" id="passwortFeld" required>
+                </div>
+                <div class="form-gruppe">
+                    <button type="submit" id="loginButton">Einloggen</button>
+                </div>
+                <div id="nachricht" class="meldung"></div>
+            </form>
+        </div>
+    </div>
+    <!-- Karte -->
+    <div class="block">
+        <button class="opener" id="karteBtn">Karte</button>
+        <div class="panel" id="kartePanel">
+            <h2>Schiffe (letzte 5 Minuten) und Routen (letzte Stunde)</h2>
+            <div id="karte-container"></div>
+        </div>
+    </div>
+    <!-- Schiffe -->
+    <div class="block">
+        <button class="opener" id="schiffeBtn">Schiffstabelle</button>
+        <div class="panel" id="schiffePanel">
+            <h2>Aktuelle Schiffe</h2>
+            <div id="schiffeContainer">
+                <p>Bitte einloggen, um Schiffe zu sehen.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <a class="monitoring-button" href="monitoring.html">
+        Monitoring
+    </a>
+</footer>
+
+<script src="akkordeon.js"></script>
+<script src="login.js"></script>
+<script src="karte.js"></script>
+<script src="schiffe.js"></script>
+</body>
+</html>

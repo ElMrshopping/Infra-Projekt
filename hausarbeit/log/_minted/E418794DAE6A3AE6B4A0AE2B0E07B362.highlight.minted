@@ -1,0 +1,58 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+
+mariadb\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}CREATE TABLE schiffen (}
+\PYG{l+s+s2}{  ts TIMESTAMP DEFAULT CURRENT\PYGZus{}TIMESTAMP,}
+\PYG{l+s+s2}{  typ INT,}
+\PYG{l+s+s2}{  mmsi INT UNSIGNED PRIMARY KEY,}
+\PYG{l+s+s2}{  imo INT UNSIGNED,}
+\PYG{l+s+s2}{  callsign VARCHAR(10),}
+\PYG{l+s+s2}{  shipname VARCHAR(50),}
+\PYG{l+s+s2}{  shiptype INT,}
+\PYG{l+s+s2}{  shiptype\PYGZus{}text VARCHAR(50),}
+\PYG{l+s+s2}{  to\PYGZus{}bow INT,}
+\PYG{l+s+s2}{  to\PYGZus{}stern INT,}
+\PYG{l+s+s2}{  to\PYGZus{}port INT,}
+\PYG{l+s+s2}{  to\PYGZus{}starboard INT,}
+\PYG{l+s+s2}{  epfd INT,}
+\PYG{l+s+s2}{  eta VARCHAR(20),}
+\PYG{l+s+s2}{  epfd\PYGZus{}text VARCHAR(50),}
+\PYG{l+s+s2}{  month INT,}
+\PYG{l+s+s2}{  day INT,}
+\PYG{l+s+s2}{  hour INT,}
+\PYG{l+s+s2}{  minute INT,}
+\PYG{l+s+s2}{  draught DECIMAL(4,1),}
+\PYG{l+s+s2}{  destination VARCHAR(50),}
+\PYG{l+s+s2}{  dte BOOLEAN}
+\PYG{l+s+s2}{);\PYGZdq{}}
+
+mariadb\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{} CREATE TABLE meldungen (}
+\PYG{l+s+s2}{  id INT AUTO\PYGZus{}INCREMENT PRIMARY KEY,}
+\PYG{l+s+s2}{  ts TIMESTAMP DEFAULT CURRENT\PYGZus{}TIMESTAMP,}
+\PYG{l+s+s2}{  typ INT,}
+\PYG{l+s+s2}{  mmsi INT UNSIGNED,}
+\PYG{l+s+s2}{  status INT,}
+\PYG{l+s+s2}{  status\PYGZus{}text VARCHAR(50),}
+\PYG{l+s+s2}{  turn VARCHAR(50),}
+\PYG{l+s+s2}{  speed DECIMAL(4,1),}
+\PYG{l+s+s2}{  accuracy CHAR(6),}
+\PYG{l+s+s2}{  lat DECIMAL(8,6),}
+\PYG{l+s+s2}{  lon DECIMAL(9,6),}
+\PYG{l+s+s2}{  course DECIMAL(5,1),}
+\PYG{l+s+s2}{  heading INT,}
+\PYG{l+s+s2}{  second INT,}
+\PYG{l+s+s2}{  maneuver INT,}
+\PYG{l+s+s2}{  maneuvrer\PYGZus{}text VARCHAR(50),}
+\PYG{l+s+s2}{  raim CHAR(6),}
+\PYG{l+s+s2}{  radio INT,}
+\PYG{l+s+s2}{  FOREIGN KEY (mmsi) REFERENCES schiffen(mmsi)}
+\PYG{l+s+s2}{); \PYGZdq{}}
+
+mariadb\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}CREATE TABLE user(}
+\PYG{l+s+s2}{      id INT AUTO\PYGZus{}INCREMENT PRIMARY kEY ,}
+\PYG{l+s+s2}{      passwort VARCHAR(18),}
+\PYG{l+s+s2}{      email VARCHAR(255),}
+\PYG{l+s+s2}{      name VARCHAR(255)}
+\PYG{l+s+s2}{  );\PYGZdq{}}
+\PYG{c+c1}{\PYGZsh{}mariadb \PYGZhy{}e \PYGZdq{}CREATE INDEX idx\PYGZus{}ts ON meldungen(ts);\PYGZdq{}}
+\end{MintedVerbatim}

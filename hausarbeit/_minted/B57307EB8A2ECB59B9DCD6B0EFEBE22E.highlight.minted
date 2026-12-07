@@ -1,0 +1,37 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+\PYG{n+nb}{cd}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}dirname\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}0}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nb}{source}\PYG{+w}{ }config.sh
+
+\PYG{n+nv}{vorher}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}wc\PYG{+w}{ }\PYGZhy{}l\PYG{+w}{ }\PYGZlt{}\PYG{+w}{ }\PYGZti{}/mail.log\PYG{+w}{ }\PYG{l+m}{2}\PYGZgt{}/dev/null\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+m}{0}\PYG{k}{)}
+
+./lasttest.sh
+
+tail\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }+\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}((}\PYG{n+nv}{vorher}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m}{1}\PYG{k}{))}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZti{}/mail.log\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }lasttest\PYGZus{}rohdaten.txt
+
+\PYGZgt{}\PYG{+w}{ }lasttest\PYGZus{}plotdaten.txt
+\PYG{n+nv}{start}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}\PYGZdq{}}
+\PYG{n+nv}{zeile}\PYG{o}{=}\PYG{l+m}{0}
+\PYG{k}{while}\PYG{+w}{ }\PYG{n+nb}{read}\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }ts\PYG{+w}{ }rest\PYG{p}{;}\PYG{+w}{ }\PYG{k}{do}
+\PYG{+w}{  }\PYG{n+nv}{zeile}\PYG{o}{=}\PYG{k}{\PYGZdl{}((}\PYG{n+nv}{zeile}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+m}{1}\PYG{k}{))}
+\PYG{+w}{  }\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}z\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}start}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{    }\PYG{n+nv}{start}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ts}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{  }\PYG{k}{fi}
+\PYG{+w}{  }\PYG{n+nv}{diff\PYGZus{}mikro}\PYG{o}{=}\PYG{k}{\PYGZdl{}((}\PYG{n+nv}{ts}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n+nv}{start}\PYG{k}{))}
+\PYG{+w}{  }\PYG{n+nv}{sekunden}\PYG{o}{=}\PYG{k}{\PYGZdl{}((}\PYG{n+nv}{diff\PYGZus{}mikro}\PYG{+w}{ }\PYG{o}{/}\PYG{+w}{ }\PYG{l+m}{1000000}\PYG{k}{))}
+\PYG{+w}{  }\PYG{n+nv}{rest\PYGZus{}mikro}\PYG{o}{=}\PYG{k}{\PYGZdl{}((}\PYG{n+nv}{diff\PYGZus{}mikro}\PYG{+w}{ }\PYG{o}{\PYGZpc{}}\PYG{+w}{ }\PYG{l+m}{1000000}\PYG{k}{))}
+\PYG{+w}{  }\PYG{n+nb}{printf}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}\PYGZpc{}d.\PYGZpc{}06d \PYGZpc{}d\PYGZbs{}n\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}sekunden}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}rest\PYGZus{}mikro}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}zeile}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYGZgt{}\PYG{+w}{ }lasttest\PYGZus{}plotdaten.txt
+\PYG{k}{done}\PYG{+w}{ }\PYGZlt{}\PYG{+w}{ }lasttest\PYGZus{}rohdaten.txt
+
+gnuplot\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{l+s+s2}{set terminal png size 800,500;}
+\PYG{l+s+s2}{set output \PYGZsq{}lasttest\PYGZus{}diagramm.png\PYGZsq{};}
+\PYG{l+s+s2}{set title \PYGZsq{}Verarbeitungsrate der Warteschlange (Lasttest)\PYGZsq{};}
+\PYG{l+s+s2}{set xlabel \PYGZsq{}Zeit seit erster Verarbeitung (Sekunden)\PYGZsq{};}
+\PYG{l+s+s2}{set ylabel \PYGZsq{}Anzahl verarbeiteter E\PYGZhy{}Mails (kumulativ)\PYGZsq{};}
+\PYG{l+s+s2}{set grid;}
+\PYG{l+s+s2}{plot \PYGZsq{}lasttest\PYGZus{}plotdaten.txt\PYGZsq{} using 1:2 with steps lw 2 title \PYGZsq{}Verarbeitet\PYGZsq{}}
+\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Diagramm erstellt: lasttest\PYGZus{}diagramm.png\PYGZdq{}}
+\end{MintedVerbatim}

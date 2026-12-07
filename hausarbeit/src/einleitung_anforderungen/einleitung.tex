@@ -1,0 +1,46 @@
+\section{Einleitung}
+
+Im Rahmen des Moduls \textit{Infrastruktur} an der Hochschule Bremerhaven
+wurde im Sommersemester 2026 eine Webanwendung(SPA) zur
+Echtzeit-Schiffsüberwachung entwickelt.
+Die Anwendung kann unter
+\href{https://informatik.hs-bremerhaven.de/docker-infra-2026-team-e-web/index.html}
+{\textcolor{blue}{diesem Link}}
+aufgerufen werden.
+
+\subsection{Ziel des Projekts}
+
+Ziel war es, eine vollständige Webanwendung zu entwickeln, bei der sich
+registrierte Benutzer anmelden können, um Schiffe in der Nähe von
+Bremerhaven in Echtzeit auf einer interaktiven Karte zu verfolgen.
+Die Anwendung empfängt kontinuierlich AIS-Signale vom System \textit{Rhodes}
+und stellt diese visuell im Browser dar.
+
+\subsection{Zentrale Anwendung}
+
+Die entwickelte Anwendung besteht aus einem Akkordeon-Interface mit drei
+Bereichen: Login, Karte und Schiffstabelle. Die Karte zeigt alle Schiffe,
+die innerhalb der letzten fünf Minuten ein Signal gesendet haben, sowie
+deren Routen der vergangenen Stunde als Polylinien.
+
+\subsection{Technische Bausteine}
+
+Die Anwendung verbindet folgende Technologien miteinander:
+Linux als Betriebssystem, Apache mit CGI als Webserver,
+Bash-Skripte als Backend-Sprache, MariaDB als Datenbank,
+JavaScript mit Leaflet im Frontend sowie Git zur Versionskontrolle.
+
+\subsection{Zentrale Herausforderung}
+
+Die größte technische Herausforderung bestand darin, eine
+nebenläufigkeitssichere Warteschlange im Dateisystem zu implementieren,
+den kontinuierlichen Datenstrom von Rhodes stabil zu verarbeiten
+und dabei alle Komponenten ohne Frameworks ausschließlich mit
+Bash und JavaScript zu realisieren.
+
+\subsection{Aufbau der Ausarbeitung}
+
+Die Ausarbeitung gliedert sich in folgende Kapitel:
+Anforderungen, Ablaufumgebung, Technologien, Architektur,
+Anwendung aus Nutzungssicht, Versionsgeschichte,
+Lasttest,Monitoring und Selbstreflexion.

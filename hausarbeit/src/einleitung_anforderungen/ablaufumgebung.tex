@@ -1,0 +1,97 @@
+\section{Ablaufumgebung und Infrastruktur}
+
+Dieser Abschnitt beschreibt die konkrete Arbeits- und Laufzeitumgebung
+des Teams.
+
+\subsection{Entwicklungsumgebung}
+
+Jedes Teammitglied arbeitet in einer eigenen virtuellen Maschine
+(WSL unter Windows) mit einer lokalen
+Apache-Instanz und einer lokalen MariaDB-Datenbank. Diese Umgebung
+dient ausschließlich der Entwicklung und dem lokalen Testen.
+
+\subsection{Produktionsumgebung}
+
+Die produktive Laufzeitumgebung ist ein Docker-Container auf dem
+Hochschulserver \textit{hopper} .
+Jedes Teammitglied verfügt über einen eigenen Docker-Container.
+Der Container des Gruppenkontos \texttt{infra-2026-team-e} dient
+als gemeinsame Produktionsumgebung.
+
+\subsection{Betriebssystem und Webserver}
+
+Auf allen Umgebungen läuft Linux. Als Webserver wird
+Apache eingesetzt, der über das CGI-Modul Bash-Skripte als
+Backend ausführt. Die CGI-Skripte liegen unter
+\texttt{/usr/lib/cgi-bin/}.
+
+\subsection{Datenbank}
+
+MariaDB läuft als zentraler Datenbankserver auf dem Hochschulserver.
+ Die Zugangsdaten werden in einer
+\texttt{mariadb-defaults}-Datei unter \texttt{/var/www/html/private/}
+gespeichert, die nur für den Webserver-Benutzer \texttt{www-data}
+lesbar ist.
+
+\subsection{Browser}
+
+Als Frontend-Laufzeitumgebung dient ein moderner Browser.
+Die Anwendung wurde mit Firefox und Chrome getestet.
+Die Kommunikation zwischen Browser und Server erfolgt ausschließlich
+über HTTPS.
+
+\subsection{Git und Gruppenrepository}
+
+Die Versionskontrolle erfolgt mit Git. Das zentrale Bare-Repository
+des Teams liegt auf dem Hopper unter:
+\begin{center}
+\texttt{/home/gitterbett/infra-2026-team-e}
+\end{center}
+Jedes Teammitglied klont dieses Repository in seine eigene Umgebung.
+Änderungen werden lokal entwickelt, committet und auf den zentralen
+Server gepusht. Der Workflow beschränkt sich auf einen einzigen
+Branch \texttt{main}.
+
+\subsection{Deployment}
+
+Nach einem \texttt{git pull} und  ein Deploy-Skript auf dem Produktionsserver werden die aktualisierten Dateien automatisch in die entsprechenden Systemverzeichnisse kopiert:
+\begin{itemize}
+  \item CGI-Skripte nach \texttt{/usr/lib/cgi-bin/infra-Projekt-Team-e/}
+  \item Frontend-Dateien nach \texttt{/var/www/html/docker-*-web/}
+\end{itemize}
+
+\subsection{Benutzer und Gruppen}
+
+Auf dem Produktionssystem existieren folgende relevante Benutzer:
+\begin{itemize}
+  \item \texttt{www-data} -- Apache2-Prozessbenutzer, führt CGI-Skripte aus
+  \item \texttt{workuser} -- eigenständiger POSIX-Benutzer(dient z.b für den  Worker-Prozess)
+  \item \texttt{docker-User} -- Entwicklungsbenutzer
+\end{itemize}
+Der \texttt{workuser} ist Mitglied der Gruppe \texttt{www-data},
+damit er auf die Warteschlange schreiben kann.
+
+\subsection{Verzeichnisstruktur}
+
+Die relevanten Verzeichnisse auf dem Produktionsserver sind:
+
+\begin{verbatim}
+/usr/lib/cgi-bin/...       CGI-Skripte (login.sh, get-ships.sh, ...)
+/var/www/html/             Statische Webdateien
+  private/                 Nicht öffentlich (mariadb-defaults)
+  docker-*-web/            HTML, CSS, JavaScript
+/home/docker-*/sessions/   Session-Dateien
+/data/workuser/zusammen/   Warteschlange (queue/)
+/home/docker-*/infra-2026/ Watcher,DB-Skripte, Logs, PID-Dateien
+\end{verbatim}
+
+\subsection{Schnittstellen zwischen den Komponenten}
+
+Die Komponenten kommunizieren über folgende Schnittstellen:
+\begin{itemize}
+  \item Browser $\leftrightarrow$ Apache: HTTPS 
+  \item Apache2 $\leftrightarrow$ Bash CGI: CGI-Protokoll (stdout, Umgebungsvariablen)
+  \item Bash CGI $\leftrightarrow$ MariaDB: Verbindung über \texttt{mariadb}-Client
+  \item Rhodes $\leftrightarrow$ Watcher: TCP via \texttt{ncat}
+  \item CGI $\leftrightarrow$ Worker: Dateisystem (Warteschlange in \texttt{/data/workuser/})
+\end{itemize}

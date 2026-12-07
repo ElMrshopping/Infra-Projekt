@@ -1,0 +1,190 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background-color: black;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  margin: 0 0 25px;
+  color: white;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+
+
+.monitoring_dashboard {
+  max-width: 1200px;
+  margin: 25px auto;
+  padding: 20px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.monitoring_dashboard > p {
+  margin-top: 0;
+  color: #1f2937;
+  font-size: 18px;
+}
+
+.monitoring_cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.monitoring_card {
+  padding: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  text-align: center;
+}
+
+.monitoring_card h2 {
+  margin: 0;
+  color: #1f2937;
+  font-size: 17px;
+}
+
+.monitoring_card p {
+  margin: 15px 0 8px;
+  color: #0f766e;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.monitoring_card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.online {
+  color: #15803d;
+}
+
+.offline {
+  color: #b91c1c;
+}
+
+
+.rhodes_section {
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 24px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  text-align: center;
+}
+
+.rhodes_section h2 {
+  margin-top: 0;
+  color: #1f2937;
+}
+
+.rhodes_section img {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  margin: 20px auto;
+}
+
+
+.lasttest_section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 24px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+}
+
+.lasttest_section > h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #1f2937;
+  text-align: center;
+}
+
+.lasttest_card {
+  padding: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.lasttest_card h3 {
+  margin-top: 0;
+  color: #334155;
+  text-align: center;
+}
+
+.lasttest_card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+}
+
+.rhodes_section a,
+.lasttest_card a {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 14px;
+
+  border-radius: 6px;
+  background: #0f766e;
+  color: white;
+
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.rhodes_section a:hover,
+.lasttest_card a:hover {
+  background: #115e59;
+}
+
+
+@media (max-width: 1000px) {
+  .monitoring_cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lasttest_section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  body {
+    padding: 12px;
+  }
+
+  .monitoring_cards {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoring_card p {
+    font-size: 32px;
+  }
+}

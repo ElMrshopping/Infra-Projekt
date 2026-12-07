@@ -1,0 +1,255 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+cm}{/**}
+\PYG{c+cm}{ * Leaflet\PYGZhy{}Karte}
+\PYG{c+cm}{ */}
+
+\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{karte}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{null}\PYG{p}{;}
+\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{markerEbene}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{null}\PYG{p}{;}
+\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{pfadEbene}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{null}\PYG{p}{;}
+\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{karteInitialisiert}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{false}\PYG{p}{;}
+\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{letzteId}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0}\PYG{p}{;}
+\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{pollInterval}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{null}\PYG{p}{;}
+
+\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{schiffZustand}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{p}{\PYGZcb{}}\PYG{p}{;}
+
+\PYG{k+kd}{const}\PYG{+w}{ }\PYG{n+nx}{FUENF\PYGZus{}MINUTEN}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{5}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{60}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{1000}\PYG{p}{;}
+\PYG{k+kd}{const}\PYG{+w}{ }\PYG{n+nx}{EINE\PYGZus{}STUNDE}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{60}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{60}\PYG{+w}{ }\PYG{o}{*}\PYG{+w}{ }\PYG{l+m+mf}{1000}\PYG{p}{;}
+
+\PYG{k+kd}{function}\PYG{+w}{ }\PYG{n+nx}{karteInitialisieren}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{karteInitialisiert}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{n+nx}{setTimeout}\PYG{p}{(}\PYG{k+kd}{function}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n+nx}{karte}\PYG{p}{.}\PYG{n+nx}{invalidateSize}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{300}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{return}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{n+nx}{karte}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{L}\PYG{p}{.}\PYG{n+nx}{map}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}karte\PYGZhy{}container\PYGZsq{}}\PYG{p}{)}\PYG{p}{.}\PYG{n+nx}{setView}\PYG{p}{(}\PYG{p}{[}\PYG{l+m+mf}{53.5357}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{8.5745}\PYG{p}{]}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{13}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{n+nx}{L}\PYG{p}{.}\PYG{n+nx}{tileLayer}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}https://\PYGZob{}s\PYGZcb{}.tile.openstreetmap.org/\PYGZob{}z\PYGZcb{}/\PYGZob{}x\PYGZcb{}/\PYGZob{}y\PYGZcb{}.png\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{n+nx}{maxZoom}\PYG{o}{:}\PYG{+w}{ }\PYG{l+m+mf}{19}\PYG{p}{,}
+\PYG{+w}{        }\PYG{n+nx}{attribution}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}\PYGZam{}copy; \PYGZlt{}a href=\PYGZdq{}http://www.openstreetmap.org/copyright\PYGZdq{}\PYGZgt{}OpenStreetMap\PYGZlt{}/a\PYGZgt{}\PYGZsq{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}\PYG{p}{)}\PYG{p}{.}\PYG{n+nx}{addTo}\PYG{p}{(}\PYG{n+nx}{karte}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{n+nx}{markerEbene}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{L}\PYG{p}{.}\PYG{n+nx}{layerGroup}\PYG{p}{(}\PYG{p}{)}\PYG{p}{.}\PYG{n+nx}{addTo}\PYG{p}{(}\PYG{n+nx}{karte}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n+nx}{pfadEbene}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{L}\PYG{p}{.}\PYG{n+nx}{layerGroup}\PYG{p}{(}\PYG{p}{)}\PYG{p}{.}\PYG{n+nx}{addTo}\PYG{p}{(}\PYG{n+nx}{karte}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{n+nx}{karteInitialisiert}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{true}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n+nx}{schiffeLaden}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n+nx}{startPolling}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{k+kd}{function}\PYG{+w}{ }\PYG{n+nx}{startPolling}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{pollInterval}\PYG{p}{)}\PYG{+w}{ }\PYG{n+nx}{clearInterval}\PYG{p}{(}\PYG{n+nx}{pollInterval}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n+nx}{pollInterval}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{setInterval}\PYG{p}{(}\PYG{n+nx}{schiffeLaden}\PYG{p}{,}\PYG{+w}{ }\PYG{l+m+mf}{1000}\PYG{p}{)}\PYG{p}{;}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{k+kd}{function}\PYG{+w}{ }\PYG{n+nx}{stopPolling}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{pollInterval}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{n+nx}{clearInterval}\PYG{p}{(}\PYG{n+nx}{pollInterval}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{n+nx}{pollInterval}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{null}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{k+kd}{function}\PYG{+w}{ }\PYG{n+nx}{schiffeLaden}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{o}{!}\PYG{n+nx}{karteInitialisiert}\PYG{p}{)}\PYG{+w}{ }\PYG{k}{return}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{o}{!}\PYG{n+nb}{window}\PYG{p}{.}\PYG{n+nx}{benutzerEingeloggt}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{n+nx}{stopPolling}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{return}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{xhr}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{o+ow}{new}\PYG{+w}{ }\PYG{n+nx}{XMLHttpRequest}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{n+nx}{xhr}\PYG{p}{.}\PYG{n+nx}{open}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}GET\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}/docker\PYGZhy{}infra\PYGZhy{}2026\PYGZhy{}team\PYGZhy{}e\PYGZhy{}web/cgi\PYGZhy{}bin/infra\PYGZhy{}Projekt\PYGZhy{}Team\PYGZhy{}e/cgi/get\PYGZhy{}ships.sh?last\PYGZus{}id=\PYGZsq{}}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n+nx}{letzteId}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kc}{true}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{n+nx}{xhr}\PYG{p}{.}\PYG{n+nx}{onreadystatechange}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kd}{function}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{xhr}\PYG{p}{.}\PYG{n+nx}{readyState}\PYG{+w}{ }\PYG{o}{===}\PYG{+w}{ }\PYG{l+m+mf}{4}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n+nx}{xhr}\PYG{p}{.}\PYG{n+nx}{status}\PYG{+w}{ }\PYG{o}{===}\PYG{+w}{ }\PYG{l+m+mf}{200}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{antwort}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{xhr}\PYG{p}{.}\PYG{n+nx}{responseText}\PYG{p}{.}\PYG{n+nx}{trim}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{antwort}\PYG{+w}{ }\PYG{o}{===}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}nicht autorisiert\PYGZsq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nb}{window}\PYG{p}{.}\PYG{n+nx}{benutzerEingeloggt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kc}{false}\PYG{p}{;}
+\PYG{+w}{                }\PYG{n+nx}{stopPolling}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{                }\PYG{k}{return}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{antwort}\PYG{+w}{ }\PYG{o}{===}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}\PYGZsq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{cleanupAlteSchiffe}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{                }\PYG{k}{return}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{zeilen}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{antwort}\PYG{p}{.}\PYG{n+nx}{split}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}\PYGZbs{}n\PYGZsq{}}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{maxId}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{letzteId}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{neueDaten}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{p}{]}\PYG{p}{;}
+
+\PYG{+w}{           }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n+nx}{zeilen}\PYG{p}{.}\PYG{n+nx}{length}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{o}{++}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{zeilen}\PYG{p}{[}\PYG{n+nx}{i}\PYG{p}{]}\PYG{p}{.}\PYG{n+nx}{split}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}\PYGZbs{}t\PYGZsq{}}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{spalten}\PYG{p}{.}\PYG{n+nx}{length}\PYG{+w}{ }\PYG{o}{\PYGZgt{}=}\PYG{+w}{ }\PYG{l+m+mf}{9}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{id}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{parseInt}\PYG{p}{(}\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{0}\PYG{p}{]}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{mmsi}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{1}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{lat}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{parseFloat}\PYG{p}{(}\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{2}\PYG{p}{]}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{lon}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{parseFloat}\PYG{p}{(}\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{3}\PYG{p}{]}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{speed}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{4}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{course}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{5}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{heading}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{6}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{status}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{7}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{name}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{8}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{callsign}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{9}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{destination}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{10}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{shiptype}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{spalten}\PYG{p}{[}\PYG{l+m+mf}{11}\PYG{p}{]}\PYG{p}{;}
+
+\PYG{+w}{        }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{name}\PYG{+w}{ }\PYG{o}{===}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}\PYGZdq{}}\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nx}{name}\PYG{+w}{ }\PYG{o}{===}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}NULL\PYGZdq{}}\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nx}{name}\PYG{+w}{ }\PYG{o}{===}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}undefined\PYGZdq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n+nx}{name}\PYG{+w}{ }\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}Nicht verfügbar\PYGZdq{}}\PYG{+w}{ }\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{jetzt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{Date}\PYG{p}{.}\PYG{n+nx}{now}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{        }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{id}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n+nx}{maxId}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n+nx}{maxId}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{id}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{n+nx}{neueDaten}\PYG{p}{.}\PYG{n+nx}{push}\PYG{p}{(}\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n+nx}{id}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{id}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{mmsi}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{mmsi}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{lat}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{lat}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{lon}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{lon}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{speed}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{speed}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{course}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{course}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{heading}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{heading}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{status}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{status}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{name}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{name}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{callsign}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{callsign}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{destination}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{destination}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{shiptype}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{shiptype}\PYG{p}{,}
+\PYG{+w}{            }\PYG{n+nx}{ts}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{jetzt}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+\PYG{p}{\PYGZcb{}}\PYG{+w}{ }
+
+\PYG{+w}{            }\PYG{n+nx}{letzteId}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{maxId}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n+nx}{verarbeiteNeueDaten}\PYG{p}{(}\PYG{n+nx}{neueDaten}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n+nx}{cleanupAlteSchiffe}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{o+ow}{typeof}\PYG{+w}{ }\PYG{n+nx}{schiffeTabelleAktualisieren}\PYG{+w}{ }\PYG{o}{===}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}function\PYGZsq{}}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{schiffeTabelleAktualisieren}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{n+nx}{xhr}\PYG{p}{.}\PYG{n+nx}{onerror}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{k+kd}{function}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{n+nx}{console}\PYG{p}{.}\PYG{n+nx}{warn}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Netzwerkfehler beim Laden der Schiffsdaten.\PYGZsq{}}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{n+nx}{xhr}\PYG{p}{.}\PYG{n+nx}{send}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{k+kd}{function}\PYG{+w}{ }\PYG{n+nx}{verarbeiteNeueDaten}\PYG{p}{(}\PYG{n+nx}{neueDaten}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{jetzt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{Date}\PYG{p}{.}\PYG{n+nx}{now}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n+nx}{neueDaten}\PYG{p}{.}\PYG{n+nx}{length}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{o}{++}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{neueDaten}\PYG{p}{[}\PYG{n+nx}{i}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{mmsi}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{mmsi}\PYG{p}{;}
+
+\PYG{+w}{        }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{o}{!}\PYG{n+nx}{schiffZustand}\PYG{p}{[}\PYG{n+nx}{mmsi}\PYG{p}{]}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{marker}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{L}\PYG{p}{.}\PYG{n+nx}{marker}\PYG{p}{(}\PYG{p}{[}\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{lat}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{lon}\PYG{p}{]}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n+nx}{title}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{mmsi}\PYG{+w}{ }\PYG{p}{\PYGZcb{}}\PYG{p}{)}
+\PYG{+w}{                }\PYG{p}{.}\PYG{n+nx}{bindPopup}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}Schiff: \PYGZsq{}}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{name}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{} (MMSI: \PYGZsq{}}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n+nx}{mmsi}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{})\PYGZsq{}}\PYG{p}{)}
+\PYG{+w}{                }\PYG{p}{.}\PYG{n+nx}{addTo}\PYG{p}{(}\PYG{n+nx}{markerEbene}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{polyline}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{L}\PYG{p}{.}\PYG{n+nx}{polyline}\PYG{p}{(}\PYG{p}{[}\PYG{p}{]}\PYG{p}{,}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{color}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}\PYGZsh{}e67e22\PYGZsq{}}\PYG{p}{,}
+\PYG{+w}{                }\PYG{n+nx}{weight}\PYG{o}{:}\PYG{+w}{ }\PYG{l+m+mf}{3}\PYG{p}{,}
+\PYG{+w}{                }\PYG{n+nx}{opacity}\PYG{o}{:}\PYG{+w}{ }\PYG{l+m+mf}{0.7}\PYG{p}{,}
+\PYG{+w}{                }\PYG{n+nx}{dashArray}\PYG{o}{:}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}6, 8\PYGZsq{}}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}\PYG{p}{)}\PYG{p}{.}\PYG{n+nx}{addTo}\PYG{p}{(}\PYG{n+nx}{pfadEbene}\PYG{p}{)}\PYG{p}{;}
+
+\PYG{+w}{            }\PYG{n+nx}{schiffZustand}\PYG{p}{[}\PYG{n+nx}{mmsi}\PYG{p}{]}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{marker}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{marker}\PYG{p}{,}
+\PYG{+w}{                }\PYG{n+nx}{polyline}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{polyline}\PYG{p}{,}
+\PYG{+w}{                }\PYG{n+nx}{punkte}\PYG{o}{:}\PYG{+w}{ }\PYG{p}{[}\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n+nx}{lat}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{lat}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{lon}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{lon}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{ts}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{jetzt}\PYG{+w}{ }\PYG{p}{\PYGZcb{}}\PYG{p}{]}\PYG{p}{,}
+\PYG{+w}{                }\PYG{n+nx}{letzteAktualisierung}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{jetzt}\PYG{p}{,}
+\PYG{+w}{                }\PYG{n+nx}{name}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{name}\PYG{p}{,}
+\PYG{+w}{		}\PYG{n+nx}{speed}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{speed}\PYG{p}{,}
+\PYG{+w}{    		}\PYG{n+nx}{course}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{course}\PYG{p}{,}
+\PYG{+w}{    		}\PYG{n+nx}{heading}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{heading}\PYG{p}{,}
+\PYG{+w}{    		}\PYG{n+nx}{status}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{status}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}\PYG{p}{;}
+
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}\PYG{+w}{ }\PYG{k}{else}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{schiffZustand}\PYG{p}{[}\PYG{n+nx}{mmsi}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{marker}\PYG{p}{.}\PYG{n+nx}{setLatLng}\PYG{p}{(}\PYG{p}{[}\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{lat}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{lon}\PYG{p}{]}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{p}{.}\PYG{n+nx}{push}\PYG{p}{(}\PYG{p}{\PYGZob{}}\PYG{+w}{ }\PYG{n+nx}{lat}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{lat}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{lon}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{lon}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{ts}\PYG{o}{:}\PYG{+w}{ }\PYG{n+nx}{jetzt}\PYG{+w}{ }\PYG{p}{\PYGZcb{}}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{letzteAktualisierung}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{jetzt}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{name}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{name}\PYG{p}{;}
+\PYG{+w}{	    }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{speed}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{speed}\PYG{p}{;}
+\PYG{+w}{	    }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{course}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{course}\PYG{p}{;}
+\PYG{+w}{	    }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{heading}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{heading}\PYG{p}{;}
+\PYG{+w}{            }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{status}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{d}\PYG{p}{.}\PYG{n+nx}{status}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{latLngs}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{p}{.}\PYG{n+nx}{length}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{o}{++}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{latLngs}\PYG{p}{.}\PYG{n+nx}{push}\PYG{p}{(}\PYG{p}{[}\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{p}{[}\PYG{n+nx}{j}\PYG{p}{]}\PYG{p}{.}\PYG{n+nx}{lat}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{p}{[}\PYG{n+nx}{j}\PYG{p}{]}\PYG{p}{.}\PYG{n+nx}{lon}\PYG{p}{]}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{polyline}\PYG{p}{.}\PYG{n+nx}{setLatLngs}\PYG{p}{(}\PYG{n+nx}{latLngs}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{k+kd}{function}\PYG{+w}{ }\PYG{n+nx}{cleanupAlteSchiffe}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{jetzt}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{Date}\PYG{p}{.}\PYG{n+nx}{now}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{zuLoeschen}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{p}{]}\PYG{p}{;}
+
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{mmsi}\PYG{+w}{ }\PYG{o+ow}{in}\PYG{+w}{ }\PYG{n+nx}{schiffZustand}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{schiffZustand}\PYG{p}{[}\PYG{n+nx}{mmsi}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{alterLetzteAktualisierung}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{jetzt}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{letzteAktualisierung}\PYG{p}{;}
+
+\PYG{+w}{        }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{alterLetzteAktualisierung}\PYG{+w}{ }\PYG{o}{\PYGZgt{}}\PYG{+w}{ }\PYG{n+nx}{FUENF\PYGZus{}MINUTEN}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n+nx}{zuLoeschen}\PYG{p}{.}\PYG{n+nx}{push}\PYG{p}{(}\PYG{n+nx}{mmsi}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{continue}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{altePunkte}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{p}{.}\PYG{n+nx}{length}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{o}{++}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{p}{(}\PYG{n+nx}{jetzt}\PYG{+w}{ }\PYG{o}{\PYGZhy{}}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{p}{[}\PYG{n+nx}{j}\PYG{p}{]}\PYG{p}{.}\PYG{n+nx}{ts}\PYG{p}{)}\PYG{+w}{ }\PYG{o}{\PYGZlt{}=}\PYG{+w}{ }\PYG{n+nx}{EINE\PYGZus{}STUNDE}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{altePunkte}\PYG{p}{.}\PYG{n+nx}{push}\PYG{p}{(}\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{p}{[}\PYG{n+nx}{j}\PYG{p}{]}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{        }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{altePunkte}\PYG{p}{.}\PYG{n+nx}{length}\PYG{+w}{ }\PYG{o}{!==}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{p}{.}\PYG{n+nx}{length}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{punkte}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{altePunkte}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{latLngs}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{p}{[}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{            }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n+nx}{altePunkte}\PYG{p}{.}\PYG{n+nx}{length}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{j}\PYG{o}{++}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{latLngs}\PYG{p}{.}\PYG{n+nx}{push}\PYG{p}{(}\PYG{p}{[}\PYG{n+nx}{altePunkte}\PYG{p}{[}\PYG{n+nx}{j}\PYG{p}{]}\PYG{p}{.}\PYG{n+nx}{lat}\PYG{p}{,}\PYG{+w}{ }\PYG{n+nx}{altePunkte}\PYG{p}{[}\PYG{n+nx}{j}\PYG{p}{]}\PYG{p}{.}\PYG{n+nx}{lon}\PYG{p}{]}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{latLngs}\PYG{p}{.}\PYG{n+nx}{length}\PYG{+w}{ }\PYG{o}{\PYGZgt{}=}\PYG{+w}{ }\PYG{l+m+mf}{2}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{polyline}\PYG{p}{.}\PYG{n+nx}{setLatLngs}\PYG{p}{(}\PYG{n+nx}{latLngs}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}\PYG{+w}{ }\PYG{k}{else}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{polyline}\PYG{p}{.}\PYG{n+nx}{setLatLngs}\PYG{p}{(}\PYG{p}{[}\PYG{p}{]}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+
+\PYG{+w}{    }\PYG{k}{for}\PYG{+w}{ }\PYG{p}{(}\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+m+mf}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{+w}{ }\PYG{o}{\PYGZlt{}}\PYG{+w}{ }\PYG{n+nx}{zuLoeschen}\PYG{p}{.}\PYG{n+nx}{length}\PYG{p}{;}\PYG{+w}{ }\PYG{n+nx}{i}\PYG{o}{++}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{mmsi}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{zuLoeschen}\PYG{p}{[}\PYG{n+nx}{i}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{zustand}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nx}{schiffZustand}\PYG{p}{[}\PYG{n+nx}{mmsi}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{        }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{marker}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n+nx}{markerEbene}\PYG{p}{.}\PYG{n+nx}{removeLayer}\PYG{p}{(}\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{marker}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{polyline}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{n+nx}{pfadEbene}\PYG{p}{.}\PYG{n+nx}{removeLayer}\PYG{p}{(}\PYG{n+nx}{zustand}\PYG{p}{.}\PYG{n+nx}{polyline}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{o+ow}{delete}\PYG{+w}{ }\PYG{n+nx}{schiffZustand}\PYG{p}{[}\PYG{n+nx}{mmsi}\PYG{p}{]}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{k+kd}{function}\PYG{+w}{ }\PYG{n+nx}{getSchiffZustand}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k}{return}\PYG{+w}{ }\PYG{n+nx}{schiffZustand}\PYG{p}{;}
+\PYG{p}{\PYGZcb{}}
+
+\PYG{n+nb}{document}\PYG{p}{.}\PYG{n+nx}{addEventListener}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}DOMContentLoaded\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kd}{function}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k+kd}{let}\PYG{+w}{ }\PYG{n+nx}{btn}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{n+nb}{document}\PYG{p}{.}\PYG{n+nx}{getElementById}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}karteBtn\PYGZsq{}}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nx}{btn}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{        }\PYG{n+nx}{btn}\PYG{p}{.}\PYG{n+nx}{addEventListener}\PYG{p}{(}\PYG{l+s+s1}{\PYGZsq{}click\PYGZsq{}}\PYG{p}{,}\PYG{+w}{ }\PYG{k+kd}{function}\PYG{p}{(}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{            }\PYG{k}{if}\PYG{+w}{ }\PYG{p}{(}\PYG{n+nb}{window}\PYG{p}{.}\PYG{n+nx}{benutzerEingeloggt}\PYG{p}{)}\PYG{+w}{ }\PYG{p}{\PYGZob{}}
+\PYG{+w}{                }\PYG{n+nx}{karteInitialisieren}\PYG{p}{(}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{            }\PYG{p}{\PYGZcb{}}
+\PYG{+w}{        }\PYG{p}{\PYGZcb{}}\PYG{p}{)}\PYG{p}{;}
+\PYG{+w}{    }\PYG{p}{\PYGZcb{}}
+\PYG{p}{\PYGZcb{}}\PYG{p}{)}\PYG{p}{;}
+\end{MintedVerbatim}

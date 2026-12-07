@@ -1,0 +1,14 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+\PYG{n+nv}{verzeichnis}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}\PYG{n+nb}{cd}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}dirname\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}0}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{n+nb}{pwd}\PYG{k}{)}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nb}{cd}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nb}{exit}\PYG{+w}{ }\PYG{l+m}{1}
+\PYG{n+nv}{OUTPUT\PYGZus{}PATH}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{/var/www/html/}\PYG{k}{\PYGZdl{}(}whoami\PYG{k}{)}\PYG{l+s+s2}{\PYGZhy{}web/monotoring\PYGZus{}rhodes.png}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{GP\PYGZus{}DATEI}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/rhodes\PYGZus{}nachricht.gp}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{rhodes\PYGZus{}nachricht}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/rhodes\PYGZus{}nachricht\PYGZus{}bearbeitet.dat}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{docker\PYGZus{}leistung}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/docker\PYGZus{}leistung.dat}\PYG{l+s+s2}{\PYGZdq{}}
+
+tail\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }\PYG{l+m}{500}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}rhodes\PYGZus{}nachricht}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/rhodes\PYGZus{}nachricht\PYGZus{}bearbeitet\PYGZus{}aktuel.dat}\PYG{l+s+s2}{\PYGZdq{}}
+tail\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }\PYG{l+m}{500}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}docker\PYGZus{}leistung}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/docker\PYGZus{}leistung\PYGZus{}aktuel.dat}\PYG{l+s+s2}{\PYGZdq{}}
+
+gnuplot\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{output\PYGZus{}path=\PYGZsq{}}\PYG{n+nv}{\PYGZdl{}OUTPUT\PYGZus{}PATH}\PYG{l+s+s2}{\PYGZsq{}}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}GP\PYGZus{}DATEI}\PYG{l+s+s2}{\PYGZdq{}}
+\end{MintedVerbatim}

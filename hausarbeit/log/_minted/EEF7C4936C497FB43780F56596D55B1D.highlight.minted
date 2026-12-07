@@ -1,0 +1,12 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+\PYG{n+nv}{verzeichnis}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}dirname\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}0}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{LOG}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/docker\PYGZus{}leistung.csv}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{ANTWORT}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/antwort.log}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{if}\PYG{+w}{ }pgrep\PYG{+w}{ }\PYGZhy{}f\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}hbv\PYGZus{}dockerstats\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }/dev/null\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}date\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}+\PYGZpc{}Y\PYGZhy{}\PYGZpc{}m\PYGZhy{}\PYGZpc{}d  \PYGZpc{}H:\PYGZpc{}M:\PYGZpc{}S\PYGZsq{}}\PYG{k}{)}\PYG{l+s+s2}{ \PYGZhy{}\PYGZgt{} Es läuft schon ein Prozess}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ANTWORT}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{else}
+/usr/local/bin/hbv\PYGZus{}dockerstatswatch\PYG{+w}{ }\PYGZgt{}\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}LOG}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{fi}
+
+\end{MintedVerbatim}

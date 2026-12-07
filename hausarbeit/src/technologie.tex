@@ -1,0 +1,158 @@
+\section{Technologie}
+
+Dieses Kapitel beschreibt die technische Umsetzung unserer Plattform: welche Werkzeuge, Protokolle und Bibliotheken wir eingesetzt haben und wie sie zusammenspielen. Für die Implementierung haben wir einen schlanken Technologie-Stack gewählt, der serverseitige Logik, Echtzeit-Datenverarbeitung und clientseitiges Rendering verbindet, ohne dass wir dafür ein großes Framework brauchen. Die Infrastruktur unserer Plattform gliedert sich in vier Bereiche:
+
+\begin{itemize}
+    \item \textbf{Webserver und serverseitige Verarbeitung:} 
+    Der Apache2-Webserver ist die Schnittstelle zum Frontend, das Common Gateway Interface (CGI) verbindet ihn mit unseren Skripten. Die komplette Applikationslogik haben wir in Bash geschrieben, von der Verarbeitung der Anfrageparameter bis zur direkten Interaktion mit der MariaDB-Datenbank.
+    \item \textbf{Daten-Streaming und Prozessüberwachung:} Den AIS-Rohdatenstrom vom Rhodes-Server empfangen wir fortlaufend über das Netzwerkwerkzeug \texttt{ncat}. Damit die Verbindung nicht dauerhaft ausfällt, läuft zusätzlich ein Watcher-Mechanismus, der Abbrüche erkennt und die Verbindung automatisch wiederherstellt.
+    \item \textbf{Frontend und Visualisierung:} Auf Client-Seite haben wir eine Single-Page-Anwendung mit JavaScript (ES6) und dem DOM umgesetzt. Die Kommunikation mit dem Backend läuft asynchron über Ajax. Für das Rendering der Schiffspositionen und Fahrtverläufe in Echtzeit nutzen wir die Bibliothek Leaflet.js.
+    \item \textbf{Infrastruktur und Verwaltung:} Deployment, Fernwartung des Servers und die Steuerung der Hintergrundprozesse laufen bei uns über gesicherte SSH-Verbindungen.
+\end{itemize}
+
+Auf den folgenden Seiten gehe ich näher darauf ein, wie genau wir diese Technologien im Projekt eingesetzt haben.
+
+\subsection{Bash}
+
+Bash übernimmt bei uns nicht nur klassische Admin-Aufgaben. Es ist unsere eigentliche serverseitige Programmiersprache, für sämtliche CGI-Skripte genauso wie für Hintergrundprozesse wie den Watcher und die Worker-Skripte.
+
+\begin{itemize}
+    \item \textbf{Bash als CGI-Prozessor:} 
+    Sobald ein HTTP-Request eingeht, startet Apache das passende Bash-Skript. Dieses liest die vom Webserver übergebenen Umgebungsvariablen aus, etwa \texttt{\$QUERY\_STRING} oder \texttt{\$HTTP\_COOKIE}, verarbeitet die Eingabeparameter und erzeugt die Antwort.
+    
+    \item \textbf{Modulare Struktur über \texttt{source}:} 
+    Damit wir Code nicht mehrfach schreiben müssen, haben wir wiederkehrende Hilfsfunktionen ausgelagert, zum Beispiel in \texttt{web-lib.sh}. Über den Befehl \texttt{source} binden wir diese Funktionen bei Bedarf in die CGI-Skripte ein, etwa \texttt{getsession} zur Session-Prüfung oder \texttt{parsequerystring} zum Parsen von URL-Parametern.
+    
+    \item \textbf{Schnittstelle zur Datenbank und zu Systemwerkzeugen:} 
+    Bash übernimmt bei uns die Orchestrierung. Über Command Substitution, also \texttt{\$(...)}, rufen die Skripte den mariadb-Client auf der Kommandozeile auf, um SQL-Abfragen auszuführen. Textdaten verarbeiten wir zusätzlich mit den üblichen POSIX-Werkzeugen, bevor die Ausgabe zurückgeht.
+    
+    \item \textbf{Eingabevalidierung und Ablaufsteuerung:} 
+    Mit shell-eigenen Prüfmechanismen wie \texttt{test} und Fehlerumleitungen wie \texttt{2>/dev/null} validiert Bash Benutzereingaben, zum Beispiel Passwort und E-Mail-Adresse. Es fängt Fehler ab und sorgt dafür, dass die richtigen HTTP-Header ausgegeben werden, etwa \texttt{Content-Type: text/plain}.
+\end{itemize}
+
+\subsection{CGI und Apache}
+
+Die Serverfunktionalität stellen wir über Apache2 in Kombination mit CGI bereit. Diese Kombination verbindet die HTTP-Anfragen des Frontends mit unseren serverseitigen Bash-Skripten.
+
+\begin{itemize}
+    \item \textbf{Wie Apache2 die Anfragen verarbeitet:}
+    Der Webserver nimmt die vom Browser gesendeten Anfragen entgegen, zum Beispiel GET-Requests. Über die Konfiguration des Verzeichnisses \texttt{/cgi-bin/} weiß Apache, dass eingehende Aufrufe hier nicht als statische Dateien ausgeliefert werden dürfen, sondern als ausführbare CGI-Skripte zu behandeln sind.
+    
+    \item \textbf{Datenübergabe per Umgebungsvariablen:}
+    Die Kommunikation zwischen Webserver und Bash-Skript folgt dem CGI-Standard. Apache stellt relevante Informationen der Anfrage als Umgebungsvariablen bereit: Der Query-String landet so in \texttt{\$QUERY\_STRING}, Cookies vom Browser stehen über \texttt{\$HTTP\_COOKIE} zur Verfügung.
+    
+    \item \textbf{Antwortgenerierung und Protokollkonformität:}
+    Das aufgerufene Skript verarbeitet die Eingaben und schreibt sein Ergebnis auf die Standardausgabe. Nach CGI-Spezifikation muss vor den eigentlichen Nutzdaten ein passender HTTP-Header stehen, etwa \texttt{Content-Type: text/plain}, gefolgt von einer Leerzeile. Apache übernimmt diesen Ausgabestrom, ergänzt die restlichen Server-Header und schickt die fertige HTTP-Response an den Client.
+\end{itemize}
+
+\subsection{HTTP, Cookies und Sessionhandling}
+
+Zwischen Client und Backend läuft der klassische Request-Response-Zyklus, bei uns asynchron über Ajax umgesetzt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/abbildungen/requestflow.png}
+    \caption{Request-Response-Zyklus: Vom Klick im Browser bis zur Anzeige auf der Leaflet-Karte.}
+\end{figure}
+
+\subsubsection*{Ablauf des Request-Response-Zyklus}
+
+\begin{enumerate}
+    \item \textbf{Client-Seite (Browser):}
+    Alles beginnt mit einem Ereignis in \texttt{login.js} oder \texttt{karte.js}, das die Kommunikation anstößt. Über ein \texttt{XMLHttpRequest}-Objekt bereiten wir eine asynchrone GET-Anfrage an das passende CGI-Skript vor, zum Beispiel \texttt{/cgi-bin/get-ships.sh?last\_id=...}. Die Anfrage geht dann samt Session-Cookie verschlüsselt über HTTPS/TLS an den Server.
+
+    \item \textbf{Server-Seite (Apache2, CGI, MariaDB):}
+    Apache2 nimmt den Request entgegen und startet \texttt{get-ships.sh}. Das Skript lädt über \texttt{source web-lib.sh} unsere Hilfsfunktionen und prüft zunächst, ob der übergebene Session-Cookie gültig ist. Erst danach führt es die eigentliche SQL-Abfrage auf den Tabellen \texttt{meldungen}, \texttt{schiffen} und \texttt{user} aus. Das Ergebnis wird vom Bash-Skript aufbereitet und als HTTP-Response über den Webserver zurückgeschickt.
+
+    \item \textbf{Empfang und Rendering im Frontend:}
+    Der Browser bekommt die Daten über den Event-Handler \texttt{onreadystatechange} des \texttt{XMLHttpRequest}-Objekts. Die Schiffs- und Positionsdaten werden dann in Leaflet verarbeitet und als Marker beziehungsweise Polylines auf der Karte dargestellt, während gleichzeitig das DOM aktualisiert wird.
+\end{enumerate}
+
+\subsection{Ablauf der Anmeldung (\texttt{login.sh}) und Session-Verwaltung (\texttt{web-lib.sh})}
+
+Die Anwendung verwendet eine dateibasierte Session-Verwaltung. Ein Benutzer meldet sich über den CGI-Endpunkt \texttt{login.sh} mit einer E-Mail-Adresse und einem Passwort an. Die übergebenen Werte werden aus der Umgebungsvariable \texttt{QUERY\_STRING} gelesen. Die Funktion \texttt{parsequerystring user password} speichert die Werte in den Variablen \texttt{get\_user} und \texttt{get\_password}.
+
+Danach überprüft die Funktion \texttt{checkuser} die Anmeldedaten in der MariaDB-Datenbank. Dazu wird eine Abfrage auf der Tabelle \texttt{user} ausgeführt. Nur wenn E-Mail-Adresse und Passwort mit einem Datensatz übereinstimmen, liefert die Abfrage einen Benutzernamen zurück. In diesem Fall ist die Anmeldung erfolgreich. Andernfalls wird keine Session erstellt, und der Benutzer erhält über die Funktion \texttt{redirect} eine Fehlermeldung.
+
+Nach einer erfolgreichen Anmeldung erstellt die Funktion \texttt{createsession} eine zufällige Zeichenkette mit \texttt{pwgen 40 1}. Diese Zeichenkette dient als Session-ID beziehungsweise Token. Anschließend wird auf dem Server ein Session-Verzeichnis erzeugt:
+\begin{verbatim}
+/var/www/data/sessions/mysession-<token>/
+\end{verbatim}
+In diesem Verzeichnis werden mindestens der angemeldete Benutzer in der Datei \texttt{user} sowie der Beginn der Session in der Datei \texttt{begin} gespeichert. Der Token wird danach mit dem HTTP-Header \texttt{Set-Cookie} als Cookie \texttt{mysession} an den Browser gesendet. Der Browser sendet dieses Cookie bei späteren Requests erneut mit.
+
+Geschützte CGI-Endpunkte wie \texttt{get-ships.sh} rufen zuerst die Funktion \texttt{getsession} auf. Diese liest den Cookie-Wert aus \texttt{HTTP\_COOKIE} und prüft, ob die Datei
+\begin{verbatim}
+/var/www/data/sessions/mysession-<token>/user
+\end{verbatim}
+existiert. Wenn die Datei vorhanden ist, wird der gespeicherte Benutzername gelesen, und der Request ist autorisiert. Wenn keine gültige Session gefunden wird, beendet \texttt{get-ships.sh} die Anfrage mit der Antwort \texttt{nicht autorisiert}.
+
+Bei einer gültigen Session liest \texttt{get-ships.sh} zusätzlich den Parameter \texttt{last\_id}. Dieser wird als Integer geprüft und anschließend in der MariaDB-Abfrage verwendet. Die Abfrage liefert nur neue Schiffsmeldungen mit einer \texttt{id} größer als \texttt{last\_id} und berücksichtigt nur Meldungen aus der letzten Stunde. Die Ergebnisse werden nach der ID sortiert und auf maximal 3600 Datensätze begrenzt.
+
+Bei der Abmeldung wird die Funktion \texttt{deletesession} verwendet. Sie entfernt das zugehörige Session-Verzeichnis auf dem Server. Danach kann der Token nicht mehr einer gültigen Session zugeordnet werden. Ein weiterer Aufruf von \texttt{get-ships.sh} mit diesem Cookie wird deshalb als nicht autorisiert abgelehnt.
+
+\subsection{JavaScript und DOM}
+
+Im Frontend ist das Document Object Model (DOM) die Schnittstelle zwischen dem geladenen HTML-Dokument und der JavaScript-Logik dahinter. Es bildet die Struktur der Weboberfläche als Baum ab.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{src/abbildungen/dom_baumstruktur.png}
+    \caption{DOM-Baumstruktur: Hierarchischer Aufbau der HTML-Seitenstruktur}
+\end{figure}
+
+\subsubsection*{Aufbau der DOM-Baumstruktur}
+
+An der Wurzel des Baums steht das \texttt{Document}, über das JavaScript grundsätzlich auf alle untergeordneten Elemente der Seite zugreift. Direkt darunter verzweigt sich das Dokument in \texttt{html}, das wiederum in den Metadaten-Bereich \texttt{head} und den eigentlichen Inhaltsbereich \texttt{body} aufgeteilt ist. Im \texttt{head} liegen Strukturelemente wie \texttt{meta}, der \texttt{title} sowie externe Einbindungen über \texttt{link}, etwa Stylesheets oder die CSS-Dateien von Leaflet. Im sichtbaren \texttt{body} befinden sich die eigentlichen Layout-Container und Textblöcke, realisiert über Elemente wie \texttt{div} oder \texttt{p}. Ganz unten in der Hierarchie stehen schließlich die Blätter: einzelne Elemente wie \texttt{strong} oder Bild-Tags (\texttt{img}) sowie reine Textknoten, zum Beispiel der Text \texttt{"Hello world!"}.
+
+\subsubsection*{Projektbezogener Einsatz}
+
+Über verschiedene JavaScript-Methoden greifen wir laufend auf diesen Baum zu. Kommen über Ajax neue Schiffs- oder Positionsdaten vom Backend an, manipuliert JavaScript gezielt die Knoten im \texttt{body}: Es erzeugt und aktualisiert Karten-Container (\texttt{div}) für die Leaflet-Marker, fügt Zeilen in Datentabellen ein oder ändert sie, und passt Textknoten an, um aktuelle Statusmeldungen anzuzeigen. Das alles passiert, ohne die Seite neu zu laden.
+
+\subsection{Leaflet.js und Echtzeit-Visualisierung}
+
+Für die interaktive Darstellung der Schiffspositionen und ihrer Fahrtverläufe nutzen wir die JavaScript-Bibliothek Leaflet.js. Die clientseitige Logik hält den Zustand aller empfangenen Schiffe im Speicher und rendert sie auf der Karte.
+
+\begin{itemize}
+    \item \textbf{Initialisierung und Layer-Management:} 
+    Wir instanziieren die Karte in einem eigenen DOM-Container namens \texttt{karte-container}, zentriert auf Bremerhaven (\texttt{[53.5357, 8.5745]}). Für eine saubere Trennung von Symbolen und Routenverläufen legen wir zwei getrennte \texttt{L.layerGroup}-Ebenen an: \texttt{markerEbene} für die Schiffs-Marker und \texttt{pfadEbene} für die Trajektorien.
+    
+    \item \textbf{Interaktive Marker und Polylines (\texttt{verarbeiteNeueDaten}):} 
+    Für jedes neue Schiff, identifiziert über die eindeutige \texttt{mmsi}, erzeugen wir einen \texttt{L.marker} mit Popup-Informationen zu Name und MMSI. Den Kurs bilden wir über eine gepunktete Trajektorie (\texttt{L.polyline}) ab. Kommen neue Positionsdaten rein, verschiebt das Skript den Marker mit \texttt{setLatLng()} und erweitert das Koordinatenarray der Polyline.
+    
+    \item \textbf{Periodisches Polling und State Management:} 
+    Über \texttt{setInterval} rufen wir jede Sekunde das CGI-Backend \texttt{get-ships.sh} auf. Da wir dabei immer den Parameter \texttt{last\_id} mitschicken, werden nur die Delta-Updates seit dem letzten Aufruf übertragen, das spart unnötige Datenmengen.
+    
+    \item \textbf{Automatischer Speicher- und Karten-Cleanup (\texttt{cleanupAlteSchiffe}):} 
+    Damit wir nicht unnötig Arbeitsspeicher verbrauchen und die Karte nicht mit veralteten Markierungen zumüllen, prüfen wir laufend die Zeitstempel. Schiffe, von denen seit mehr als fünf Minuten keine Daten mehr eingegangen sind, entfernen wir samt Marker und Polyline komplett von der Karte. Wegpunkte, die älter als eine Stunde sind, filtern wir zusätzlich aus dem Array und löschen sie aus der Polyline.
+\end{itemize}
+
+\subsection{Daten-Streaming und Prozessüberwachung via ncat}
+
+Für den kontinuierlichen Empfang der AIS-Rohdaten vom Rhodes-Server sowie für die Ausfallsicherheit des Hintergrunddienstes setzen wir das Netzwerkwerkzeug \texttt{ncat} zusammen mit einem eigenen Watcher-Skript ein.
+
+\begin{itemize}
+    \item \textbf{Kontinuierliches Daten-Streaming (\texttt{ncat}):} 
+    Mit dem Befehl \texttt{ncat --recv-only --exec "\$AIS"} rhodes 8082 bauen wir eine TCP-Verbindung zum Rhodes-Server auf Port 8082 auf. Der Schalter \texttt{--recv-only} sorgt dafür, dass \texttt{ncat} ausschließlich Daten empfängt, und übergibt den eingehenden Strom direkt an unser Verarbeitungsskript \texttt{ais.sh}.
+    
+    \item \textbf{Prozessentkopplung und PID-Management:} 
+    Damit der Stream-Empfänger auch nach dem Beenden der SSH-Sitzung weiterläuft, starten wir den Prozess mit \texttt{nohup ... \&}. Die Prozess-ID (\texttt{\$!}) speichern wir in einer Datei \texttt{ncat.pid} ab, damit wir den Prozess später eindeutig wiederfinden und steuern können.
+    
+    \item \textbf{Watcher-Mechanismus und Ausfallsicherheit:} 
+    Unser Überwachungsskript prüft regelmäßig, wie alt der letzte Eintrag in \texttt{rhodes.log} ist. Sind seit mehr als 60 Sekunden keine neuen Daten reingekommen (\texttt{diff\_zeit -gt 60}), gehen wir von einem Verbindungsabbruch aus. Ein eventuell noch hängender Altprozess wird zunächst sanft (\texttt{kill -0}) und im Zweifel hart (\texttt{kill -9}) beendet, die Datei \texttt{ncat.pid} wird bereinigt. Über \texttt{rhodes\_start} bauen wir die Verbindung neu auf, das Ereignis landet zur Nachvollziehbarkeit in \texttt{restart.log}.
+\end{itemize}
+
+\subsection{SSH (Secure Shell)}
+
+Für die sichere Fernverwaltung des Servers sowie für Deployment und Wartung der CGI-Skripte setzen wir SSH ein.
+
+\begin{itemize}
+    \item \textbf{Sicherer Systemzugriff und Administration:} 
+    Auf unseren zentralen Projektserver (\texttt{hopper}) greifen wir verschlüsselt über SSH zu. Darüber konfigurieren wir den Apache2-Webserver, verwalten Datenbank-Rechte und führen Diagnose-Befehle direkt auf der Kommandozeile aus.
+    
+    \item \textbf{Versionsabgleich und Code-Deployment:} 
+    Über SSH führen wir auch Git-Operationen wie \texttt{git pull} und \texttt{git push} direkt auf dem Server aus, um den aktuellen Stand ins Produktivverzeichnis (\texttt{/cgi-bin/}) zu bringen.
+    
+    \item \textbf{Hintergrund-Prozesssteuerung:} 
+    Über SSH starten und überwachen wir außerdem langlebige Hintergrundprozesse wie den \texttt{ncat}-Stream-Empfänger und die Watcher-Skripte. In Kombination mit \texttt{nohup} laufen diese Dienste auch nach dem Trennen der SSH-Sitzung ohne Unterbrechung weiter.
+\end{itemize}
+

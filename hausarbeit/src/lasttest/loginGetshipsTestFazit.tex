@@ -1,0 +1,28 @@
+\subsection{Fazit}
+
+Die Lasttests zeigen, dass beide Endpunkte bei niedriger bis mittlerer Last
+funktionieren, sich aber deutlich unterschiedlich verhalten.
+
+Der Login-Endpunkt war bis 350 gleichzeitige Anfragen fehlerfrei, zeigte
+jedoch bereits davor stark steigende Antwortzeiten. Ab 400 Anfragen fiel die
+Erfolgsquote abrupt auf 20.00\,\%. Der Login-Endpunkt erreicht somit unter
+der getesteten Konfiguration bereits bei etwa 350 bis 400 parallelen Anfragen
+seine Kapazitätsgrenze.
+
+Der GetShips-Endpunkt war robuster. Bis 700 gleichzeitige Anfragen lag die
+Erfolgsquote bei 100\,\%. Der erste Fehler trat bei 800 Anfragen auf. Ab
+diesem Bereich wurde das Verhalten instabil, insbesondere bei 900 Anfragen
+mit nur 63.88\,\% erfolgreichen Requests. Die stabile Kapazitätsgrenze liegt
+für GetShips in diesem Test bei ungefähr 700 parallelen Anfragen.
+
+Der wesentliche Grund für den Unterschied ist die Art der Verarbeitung.
+Login benötigt eine vollständige Authentifizierung und Session-Erzeugung,
+während GetShips eine vorhandene Session verwendet und hauptsächlich Daten
+liest. Zusätzlich begrenzt die Apache-Konfiguration mit
+\texttt{MaxRequestWorkers 150} die Anzahl gleichzeitig bearbeiteter Requests.
+Bei darüber liegenden Laststufen entstehen Warteschlangen, hohe Antwortzeiten
+und schließlich Fehler.
+
+Die Messergebnisse liefern eine gute Grundlage für weitere Optimierungen der
+CGI-Skripte, der Datenzugriffe, der Session-Verwaltung und der
+Apache-Konfiguration.

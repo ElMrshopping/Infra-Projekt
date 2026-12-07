@@ -1,0 +1,140 @@
+\section{Architektur und Komponenten}
+
+Die Gesamtarchitektur folgt einem dreischichtigen Modell, Client, Server, Datenbank, das wir bewusst auf hohe Entkopplung, Zuverlässigkeit und Performance bei der Verarbeitung der Echtzeit-AIS-Daten ausgelegt haben. Abbildung~\ref{fig:system_architektur} zeigt, wie die Hauptkomponenten zusammenspielen.
+
+\subsection{Gesamtsystem-Architektur}
+
+Im Kern besteht unser System aus vier funktionalen Bausteinen:
+
+\begin{itemize}
+    \item \textbf{Daten-Ingestion (Empfang und Monitoring):} 
+    Ein dauerhaft laufender \texttt{ncat}-Prozess empfängt den AIS-Datenstrom vom Rhodes-Server. Ein eigener Watcher-Prozess überwacht diesen Stream und startet die Verbindung bei Ausfällen automatisch neu.
+    
+    \item \textbf{Datenverarbeitung und -speicherung (DatenbankManager):} 
+    Das nachgelagerte Parser-Skript liest die Rohdaten, kategorisiert die AIS-Nachrichtentypen (1–3, 5, 18, 24) und schreibt beziehungsweise aktualisiert die entsprechenden Einträge in der MariaDB-Datenbank.
+    
+    \item \textbf{CGI-Backend (Apache2 \& Bash):} 
+    Apache2 nimmt eingehende HTTP-Anfragen entgegen und startet die passenden Bash-CGI-Skripte. Über die wiederverwendbare Bibliothek \texttt{web-lib.sh} führen diese Skripte Session-Validierungen durch, fragen die Datenbank ab und liefern die Daten strukturiert an den Client zurück.
+    
+    \item \textbf{Frontend (HTML, JavaScript, Leaflet):} 
+    Im Browser stößt die Client-Logik periodisch Ajax-Anfragen an, hält den Schiffsstatus im Speicher und visualisiert Positionen sowie Kursverläufe auf der Leaflet-Karte.
+\end{itemize}
+
+\subsection{Datenfluss-Pipeline}
+
+Vom Empfang der Rohdaten bis zur Anzeige auf dem Bildschirm durchläuft ein Datensatz bei uns folgende Schritte:
+
+\begin{enumerate}
+    \item \textbf{Stream-Empfang:} Rhodes-Server $\rightarrow$ \texttt{ncat} (Port 8082) $\rightarrow$ \texttt{ais.sh}.
+    \item \textbf{Parsing und Persistierung:} \texttt{ais.sh} $\rightarrow$ Formatierung der Felder über \texttt{IFS} $\rightarrow$ dynamische SQL-Inserts/Updates $\rightarrow$ MariaDB (\texttt{meldungen} und \texttt{schiffen}).
+    \item \textbf{Client-Request:} Browser (Ajax / \texttt{karte.js}) $\rightarrow$ HTTPS $\rightarrow$ Apache2-Webserver.
+    \item \textbf{CGI-Ausführung:} Apache2 $\rightarrow$ \texttt{get-ships.sh} (inklusive Session-Prüfung über \texttt{web-lib.sh}) $\rightarrow$ SQL-Abfrage an MariaDB.
+    \item \textbf{Response und Rendering:} MariaDB-Ergebnis $\rightarrow$ HTTP-Response $\rightarrow$ JavaScript-Callback (\texttt{onreadystatechange}) $\rightarrow$ Update von Markern und Polylines auf der Leaflet-Karte.
+\end{enumerate}
+
+\subsection{Datenbankmodell und Schemadesign}
+
+Sowohl die AIS-Daten als auch die Benutzerdaten speichern wir in einer MariaDB-Datenbank. Das Schema ist relational aufgebaut und in drei spezialisierte Tabellen aufgeteilt, um dynamische Bewegungsmeldungen von statischen Schiffsdaten zu trennen und die Benutzerverwaltung sauber abzubilden.
+
+\begin{itemize}
+    \item \textbf{Tabelle \texttt{schiffen} (statische Schiffsdaten):}
+    Diese Tabelle ist die Stammdatentabelle für die erfassten Schiffe. Die MMSI (Maritime Mobile Service Identity) ist als \texttt{PRIMARY KEY} definiert, wodurch jedes Schiff eindeutig identifiziert wird. Neben Identifikationsmerkmalen wie \texttt{shipname}, \texttt{callsign} und \texttt{imo} speichern wir hier auch dimensionale Werte (\texttt{to\_bow}, \texttt{to\_stern}, \texttt{to\_port}, \texttt{to\_starboard}), den Schiffstyp (\texttt{shiptype}, \texttt{shiptype\_text}) sowie den aktuellen Tiefgang (\texttt{draught}).
+
+    \item \textbf{Tabelle \texttt{meldungen} (dynamische Positionsdaten):}
+    Hier landen alle eingehenden Positions- und Statusmeldungen der Schiffe. Damit wir eine lückenlose Historie führen können, arbeitet die Tabelle mit einem automatisch hochzählenden Primärschlüssel (\texttt{id AUTO\_INCREMENT}). Über den Fremdschlüssel \texttt{FOREIGN KEY (mmsi) REFERENCES schiffen(mmsi)} ist jede Bewegungsmeldung eindeutig mit dem passenden Schiff aus der Tabelle \texttt{schiffen} verknüpft. Die Positionskoordinaten speichern wir als \texttt{DECIMAL(8,6)} für \texttt{lat} und \texttt{DECIMAL(9,6)} für \texttt{lon}, dazu kommen Geschwindigkeit über Grund (\texttt{speed}), Kurs (\texttt{course}) und Steuerkurs (\texttt{heading}).
+
+    \item \textbf{Tabelle \texttt{user} (Benutzerverwaltung):}
+    Diese Tabelle verwaltet die Anmeldedaten für den Zugriff auf das Web-Frontend, mit den Feldern \texttt{id} als Primärschlüssel sowie \texttt{name}, \texttt{email} und \texttt{passwort}.
+
+    \item \textbf{Performance-Optimierung durch Indexierung:}
+    Da Positionsdaten zeitkritisch und in hoher Frequenz abgefragt werden, haben wir auf der Spalte \texttt{ts} der Tabelle \texttt{meldungen} einen Index angelegt (\verb|CREATE INDEX idx_ts ON meldungen(ts);|). Das beschleunigt zeitbasierte Filterungen bei Abfragen spürbar.
+\end{itemize}
+
+\subsection{Verbindungsüberwachung und Failover-Mechanismus (Rhodes-Watcher)}
+
+Damit der Empfang des AIS-Livestreams vom Rhodes-Server möglichst unterbrechungsfrei läuft, haben wir einen automatisierten Überwachungsdienst gebaut, den Watcher. Bricht die Verbindung ab oder kommen über einen bestimmten Zeitraum keine neuen Daten mehr an, greift der Watcher ein: Er beendet hängende Altprozesse und stellt die Verbindung selbstständig wieder her.
+
+\subsubsection*{Quellcode des Rhodes-Watchers}
+
+\begin{listing}[htbp]
+\begin{minted}[
+    frame=lines,
+    framesep=2mm,
+    baselinestretch=1.2,
+    fontsize=\small,
+    linenos
+]{bash}
+#!/bin/bash
+verzeichnis="$(dirname "$0")"
+pfad="$verzeichnis/rhodes.log"
+ncat_pid="$verzeichnis/ncat.pid"
+restar="$verzeichnis/restart.log"
+AIS="$verzeichnis/ais.sh"
+
+rhodes_start(){
+if test -f "$ncat_pid";then
+    old_pid=$(cat "$ncat_pid")
+
+       if kill -0 "$old_pid" 2>/dev/null;then
+          kill "$old_pid" 2>/dev/null || true
+          sleep 1
+
+          kill -9 "$old_pid" 2>/dev/null || true
+        fi
+        rm -f "$ncat_pid"
+fi
+      # Rhodes Neustart
+    echo "$(date '+%Y-%m-%d  %H:%M:%S') -> Rhodes wird neu gestartet" > "$restar"
+    nohup ncat --recv-only --exec "$AIS" rhodes 8082 >/dev/null 2>&1 &
+      echo "$!" > "$ncat_pid"
+}
+
+if ! test -f "$pfad";then
+  rhodes_start
+  exit 0
+fi
+
+# Letzten Zeitstempel extrahieren
+letzte_zeitstempel=$(tail -n 1 "$pfad" | cut -d "|" -f1)
+if test -z "$letzte_zeitstempel";then
+  exit 0
+fi
+
+# Zeitstempel in Epochensekunden umwandeln
+zeitstempel=$(date -d "$letzte_zeitstempel" +%s)
+aktuel_zeit=$(date +%s)
+diff_zeit=$((aktuel_zeit-zeitstempel))
+
+if test "$diff_zeit" -gt 60;then
+  rhodes_start
+fi
+\end{minted}
+\caption{Bash-Skript zur automatisierten Prozessüberwachung und Wiederherstellung des Rhodes-Streams.}
+\label{lst:rhodes_watcher}
+\end{listing}
+
+\subsubsection*{Funktionsweise und Analyse der Watcher-Logik}
+
+Bevor eine neue Verbindung aufgebaut wird, prüft die Funktion \texttt{rhodes\_start} zunächst, ob in \texttt{ncat.pid} bereits eine Prozess-ID hinterlegt ist. Mit \texttt{kill -0} wird getestet, ob der Altprozess noch läuft. Ist das der Fall, senden wir zuerst ein reguläres \texttt{kill}-Signal. Reagiert der Prozess nach einer Sekunde nicht, beenden wir ihn hart mit \texttt{kill -9}, damit er keine Systemressourcen blockiert.
+
+Den eigentlichen Datenstream bauen wir über \texttt{ncat --recv-only --exec "\$AIS" rhodes 8082} auf, der alle eingehenden Zeilen direkt an \texttt{ais.sh} weiterreicht. Durch den Start mit \texttt{nohup ... \&} läuft der Prozess unabhängig vom Terminal weiter. Die Shell-Variable \texttt{\$!} liefert uns dabei die erzeugte Prozess-ID, die wir für spätere Prüfungen in \texttt{ncat.pid} ablegen.
+
+Zur Inaktivitätserkennung liest das Skript die letzte Zeile von \texttt{rhodes.log} aus (\texttt{tail -n 1}) und isoliert über \texttt{cut -d "|" -f1} den jüngsten Zeitstempel. Fehlt das Logfile oder ist der Eintrag leer, starten wir direkt über \texttt{rhodes\_start} neu. Ansonsten wandeln wir den Zeitstempel mit \texttt{date -d ... +\%s} in Unix-Epochensekunden um und vergleichen ihn mit der aktuellen Systemzeit. Liegt die Differenz \texttt{diff\_zeit} über 60 Sekunden, werten wir das als Verbindungsabbruch und lösen den Failover automatisch aus.
+
+\subsection{Datenverarbeitung und Verteilungslogik (\texttt{ais.sh} und \texttt{insertion.sh})}
+
+Die Aufbereitung der eingehenden AIS-Daten haben wir auf zwei Komponenten aufgeteilt. \texttt{ais.sh} übernimmt als Hauptskript die Kontrolle und das Routing des Datenstroms, während \texttt{insertion.sh} die nachrichtentypspezifische Parsing-Logik sowie die Interaktion mit der Datenbank kapselt.
+
+\subsubsection*{Architektur und Ablauf der Datenverarbeitung}
+
+Das Hauptskript lädt die SQL-Funktionsbibliothek per \texttt{source} direkt in die laufende Shell-Umgebung und verarbeitet die eingehenden Zeilen des Datenstroms fortlaufend in einer Schleife. Zur Nachvollziehbarkeit schreibt es für jede Nachricht Zeitstempel, Nachrichtentyp und MMSI in \texttt{rhodes.log}.
+
+Je nach extrahiertem AIS-Nachrichtentyp verzweigt das Skript dynamisch und übergibt die restlichen Felder an die zuständige Funktion in der Bibliothek. Innerhalb dieser Funktionen trennen wir den verbleibenden Datenstring über \texttt{IFS="|"} und Here-Strings (\texttt{<<<}) auf. Die Werte lesen wir dann in lokale Bash-Variablen ein.
+
+Dabei unterscheiden wir grundsätzlich zwei Arten von Datensätzen. Die erste Art sind Positionsdaten der Typen 1, 3 und 18: Koordinaten, Geschwindigkeit, Kurs und Navigationsstatus von Class-A- und Class-B-Transpondern. Sie landen als historische Einträge in \texttt{meldungen}. Die zweite Art sind Stammdaten der Typen 5 und 24, also statische Informationen wie Schiffsname, Rufzeichen, Abmessungen und Tiefgang. Die schreiben wir dagegen in \texttt{schiffen}. Bei Typ 24 werten wir zusätzlich den Segment-Parameter \texttt{partno} aus, um Schiffsnamen (Part A) und technische Kenndaten (Part B) getrennt zu verarbeiten.
+
+Da Stammdaten von Schiffen immer wieder erneut gesendet werden, nutzen wir bei den Inserts auf \texttt{schiffen} die Klausel \texttt{ON DUPLICATE KEY UPDATE}. So vermeiden wir doppelte Einträge für dieselbe MMSI und aktualisieren stattdessen bestehende Datensätze mit den neuesten Werten und dem aktuellen Zeitstempel.
+
+\subsubsection*{Automatische Datenbereinigung und Data Retention (\texttt{loeschjob.sh})}
+
+Damit die Datenbank nicht unnötig anwächst und die Abfrage-Performance auch bei hohen Ingestion-Raten stabil bleibt, haben wir eine Retention-Policy eingebaut. Das Skript \texttt{loeschjob.sh} übernimmt diese Bereinigung: Über eine direkte SQL-Abfrage löschen wir alle AIS-Meldungen, deren Zeitstempel (\texttt{ts}) älter als sieben Tage ist (\texttt{INTERVAL 7 DAY}). Das Skript läuft regelmäßig im Hintergrund, zum Beispiel per Cronjob. So bleiben in \texttt{meldungen} immer nur die aktuellen Positions- und Navigationsdaten der letzten Woche erhalten, das spart Speicherplatz und beschleunigt Index-Operationen.

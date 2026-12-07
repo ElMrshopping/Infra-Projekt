@@ -1,0 +1,41 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+
+\PYG{n+nv}{DB\PYGZus{}DEFAULTS}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{}\PYGZhy{}defaults\PYGZhy{}file=/var/www/html/private/mariadb\PYGZhy{}defaults\PYGZdq{}}
+
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Neues Userkonto erstellen\PYGZdq{}}
+\PYG{n+nb}{read}\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }\PYGZhy{}p\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Name: \PYGZdq{}}\PYG{+w}{ }name
+\PYG{n+nb}{read}\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }\PYGZhy{}p\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}E\PYGZhy{}Mail: \PYGZdq{}}\PYG{+w}{ }email
+
+\PYG{n+nb}{read}\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }\PYGZhy{}s\PYG{+w}{ }\PYGZhy{}p\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Passwort: \PYGZdq{}}\PYG{+w}{ }passwort
+\PYG{n+nb}{echo}
+\PYG{n+nb}{read}\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }\PYGZhy{}s\PYG{+w}{ }\PYGZhy{}p\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Passwort bestätigen: \PYGZdq{}}\PYG{+w}{ }passwort2
+\PYG{n+nb}{echo}
+
+\PYG{c+c1}{\PYGZsh{} Passwortcheck}
+\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}passwort}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }!\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}passwort2}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Fehler: Passwörter stimmen nicht überein.\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{exit}\PYG{+w}{ }\PYG{l+m}{1}
+\PYG{k}{fi}
+
+\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}z\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}email}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}z\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}passwort}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Fehler: E\PYGZhy{}Mail und Passwort dürfen nicht leer sein.\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{exit}\PYG{+w}{ }\PYG{l+m}{1}
+\PYG{k}{fi}
+
+\PYG{c+c1}{\PYGZsh{} Prüfen ob User bereits existiert}
+\PYG{n+nv}{exists}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}mariadb\PYG{+w}{ }\PYG{n+nv}{\PYGZdl{}DB\PYGZus{}DEFAULTS}\PYG{+w}{ }\PYGZhy{}sNe\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{SELECT COUNT(*) FROM user WHERE email=\PYGZsq{}}\PYG{n+nv}{\PYGZdl{}email}\PYG{l+s+s2}{\PYGZsq{};}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}
+\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}exists}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZhy{}gt\PYG{+w}{ }\PYG{l+m}{0}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Fehler: E\PYGZhy{}Mail bereits registriert.\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{exit}\PYG{+w}{ }\PYG{l+m}{1}
+\PYG{k}{fi}
+
+
+\PYG{k}{if}\PYG{+w}{ }mariadb\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}DB\PYGZus{}DEFAULTS}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{INSERT INTO user (name,email, passwort) VALUES (\PYGZsq{}}\PYG{n+nv}{\PYGZdl{}name}\PYG{l+s+s2}{\PYGZsq{}, \PYGZsq{}}\PYG{n+nv}{\PYGZdl{}email}\PYG{l+s+s2}{\PYGZsq{}, \PYGZsq{}}\PYG{n+nv}{\PYGZdl{}passwort}\PYG{l+s+s2}{\PYGZsq{});}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }
+\PYG{k}{then}
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{Konto erfolgreich erstellt für: }\PYG{n+nv}{\PYGZdl{}email}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{else}
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Fehler beim Erstellen des Kontos.\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{exit}\PYG{+w}{ }\PYG{l+m}{1}
+\PYG{k}{fi}
+\end{MintedVerbatim}

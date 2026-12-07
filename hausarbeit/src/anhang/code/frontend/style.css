@@ -1,0 +1,229 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #eef2f7;
+    color: #1a2a3a;
+    padding: 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /*justify-content: center;*/
+    align-items: flex-start;
+}
+
+/* Akkordeon */
+.accordion {
+    max-width: 860px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid #dce3ed;
+    overflow: hidden;
+}
+
+.block {
+    border-bottom: 1px solid #e6edf4;
+}
+.block:last-child {
+    border-bottom: none;
+}
+
+/* Buttons */
+.opener {
+    width: 100%;
+    padding: 0.9rem 1.3rem;
+    background: #ffffff;
+    border: none;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1a2a3a;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s ease;
+}
+.opener:hover {
+    background: #f4f7fb;
+}
+.opener .pfeil {
+    font-size: 0.8rem;
+    color: #8a9bb5;
+    transition: transform 0.25s ease;
+}
+.opener.offen .pfeil {
+    transform: rotate(180deg);
+}
+.opener .status {
+    font-size: 0.75rem;
+    font-weight: 400;
+    background: #e6edf4;
+    padding: 0.15rem 0.7rem;
+    border-radius: 20px;
+    color: #4a5a72;
+}
+.opener .status.aktiv {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* Panels */
+.panel {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 1.3rem;
+    background: #f9fbfd;
+    transition: max-height 0.35s ease, padding 0.3s ease, opacity 0.25s ease;
+    opacity: 0;
+}
+.panel.offen {
+    max-height: 2500px;
+    padding: 1.3rem;
+    opacity: 1;
+}
+
+/* Formular */
+.form-gruppe {
+    margin-bottom: 1rem;
+}
+.form-gruppe label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2a3a4a;
+}
+.form-gruppe input {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid #dce3ed;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+}
+.form-gruppe input:focus {
+    border-color: #2a6fdb;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(42, 111, 219, 0.12);
+}
+.form-gruppe button {
+    width: 100%;
+    padding: 0.65rem;
+    background: #2a6fdb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+.form-gruppe button:hover {
+    background: #1d5bbf;
+}
+.form-gruppe .abmelden {
+    background: #d93c3c;
+}
+.form-gruppe .abmelden:hover {
+    background: #b02a2a;
+}
+
+.meldung {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+    display: none;
+}
+.meldung.erfolg {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+.meldung.fehler {
+    display: block;
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+.meldung.hinweis {
+    display: block;
+    background: #d1ecf1;
+    color: #0c5460;
+    border-left: 4px solid #17a2b8;
+}
+
+/* Karte */
+#karte-container {
+    height: 450px;
+    border-radius: 8px;
+    border: 1px solid #dce3ed;
+}
+
+/* Tabelle */
+.schiffe-tabelle {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.schiffe-tabelle thead th {
+    background: #1a2a3a;
+    color: #fff;
+    padding: 0.6rem 0.4rem;
+    text-align: center;
+}
+.schiffe-tabelle tbody td {
+    padding: 0.5rem 0.4rem;
+    text-align: center;
+    border-bottom: 1px solid #e6edf4;
+}
+.schiffe-tabelle tbody tr:nth-child(odd) {
+    background: #f8fafc;
+}
+.schiffe-tabelle tbody tr:nth-child(even) {
+    background: #eef3f9;
+}
+.schiffe-tabelle tbody tr:hover {
+    background: #dbe6f5 !important;
+}
+.schiffe-tabelle .leer {
+    text-align: center;
+    color: #8a9bb5;
+    padding: 1.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    body {
+        padding: 0.3rem;
+    }
+    .accordion {
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .opener {
+        padding: 0.7rem 1rem;
+        font-size: 0.95rem;
+    }
+    .panel.offen {
+        padding: 1rem;
+    }
+    #karte-container {
+        height: 300px;
+    }
+    .schiffe-tabelle {
+        font-size: 0.75rem;
+    }
+    .schiffe-tabelle th,
+    .schiffe-tabelle td {
+        padding: 0.25rem 0.2rem;
+    }
+}

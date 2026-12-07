@@ -1,0 +1,75 @@
+\section{Anforderungen}
+
+Die folgenden Anforderungen wurden aus der Aufgabenstellung des Moduls
+abgeleitet und bilden die Grundlage für die Entwicklung der Anwendung.
+
+\subsection{Benutzerverwaltung}
+
+Registrierte Benutzer können sich über ein Login-Formular mit
+E-Mail-Adresse und Passwort anmelden. Das Session-Handling erfolgt
+über Cookies, die serverseitig im Dateisystem verwaltet werden.
+Ein Logout-Mechanismus beendet die Session und invalidiert den Cookie.
+
+\subsection{Frontend}
+
+Das Userinterface besteht aus einem Akkordeon mit genau drei Gruppen:
+Login, Karte und Schiffstabelle. Es ist jeweils nur maximal eine Gruppe
+geöffnet. Solange die Benutzerin nicht eingeloggt ist, sind die Inhalte der anderen Gruppen nicht sichtbar. Das Frontend wird ausschließlich mit
+Vanilla-JavaScript und CSS ohne Frameworks realisiert.
+
+\subsection{Karte und Positionsdaten}
+
+Die Leaflet-Karte zeigt alle Schiffe, von denen innerhalb der letzten
+fünf Minuten mindestens ein AIS-Signal empfangen wurde, als Marker an.
+Zusätzlich wird der Weg jedes Schiffes der vergangenen Stunde als
+Polylinie dargestellt.
+
+\subsection{Ajax-Aktualisierung}
+
+Das Frontend fragt einmal pro Sekunde per Ajax den aktuellen Zustand
+vom Server ab. Um Daten zu sparen, wird dabei nur die ID des zuletzt
+erhaltenen Datensatzes mitgeschickt, sodass der Server ausschließlich
+neue Einträge zurückliefert. Positionen, die älter als eine Stunde sind,
+werden clientseitig aus den Polylinien entfernt. Schiffe ohne Update
+seit mehr als fünf Minuten werden von der Karte entfernt.
+
+\subsection{Datenbank}
+
+Als Datenbankmanagementsystem wird MariaDB eingesetzt. Es existieren
+eigenständige Tabellen für Benutzer, Schiffe und Positionen.
+Die MMSI dient als eindeutiger Schlüssel für Schiffe.
+Veraltete Positionsmeldungen, die älter als sieben Tage sind,
+werden täglich automatisch gelöscht.
+
+\subsection{Backend}
+
+Als Backend-Sprache werden ausschließlich Bash-Skripte über CGI von Apache eingesetzt. Mindestens ein Endpunkt wird in zwei Varianten implementiert: einer einfachen, ressourcenintensiven Version und einer optimierten Version mit minimierten Prozessaufrufen.
+
+\subsection{Simuliertes E-Mail-System}
+
+Beim Login wird das Versenden einer E-Mail simuliert. Dieser Vorgang
+wird nicht direkt im CGI-Skript ausgeführt, sondern als Auftrag in
+eine Warteschlange im Dateisystem geschrieben. Ein dauerhaft laufender
+Hintergrundprozess unter einem eigenen POSIX-Benutzer(workuser) arbeitet diese
+Aufträge ab, wartet 0,3 Sekunden und schreibt das Ergebnis in eine Datei.
+
+\subsection{Warteschlange}
+
+Die Warteschlange wird als verkettete Liste im Dateisystem implementiert.
+Die Atomizität der Lese- und Schreibzugriffe wird durch die Atomizität
+des \texttt{mkdir}-Befehls in Bash sichergestellt. Die Warteschlange
+übersteht einen Neustart des Systems, da sie nicht im Arbeitsspeicher,
+sondern im Dateisystem gespeichert wird.
+
+\subsection{Watcher}
+
+Ein Watcher-Skript überwacht die TCP-Verbindung zu Rhodes und startet
+den Datenstrom-Prozess neu, wenn seit mehr als 60 Sekunden keine
+Daten empfangen wurden.
+
+\subsection{Tests und Monitoring}
+
+Die Anwendung wird mit curl-Skripten getestet. Lasttests simulieren
+viele gleichzeitige Logins und Anfragen. Die Ergebnisse werden mit
+gnuplot visualisiert. Ein Monitoring-Dashboard zeigt die Systemauslastung,
+die Anzahl eingeloggter Benutzer und die Rhodes-Nachrichtenfrequenz.

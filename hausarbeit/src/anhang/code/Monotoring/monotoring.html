@@ -1,0 +1,30 @@
+<!Doctype html>
+<html>
+<head>
+<title> Monotoring </title>
+<link rel="stylesheet" href="monotoring.css">
+
+<script>
+ function image_refresh(){
+const timestamp = new Date().getTime();
+const img = document.getElementById("monotoring");
+const herunter = document.getElementById("herunterladen");
+img.src = "monotoring_rhodes.png?t=" + timestamp;
+herunter.href = "monotoring_rhodes.png?t=" + timestamp:
+}
+window.setInterval(image_refresh , 60000);
+</script>
+
+</head>
+<body>
+<h1>
+  Monotoring : Rhodes Nachrichten und Systembelastung
+</h1>
+<center>
+<img id="monotoring" src="monotoring_rhodes.png" alt="Rhodes Nachrichten und CPU">
+<a id = "herunterladen" href="monotoring_rhodes.png" download="monotoring_rhodes.png">
+  Herunterladen
+  </a>
+</center>
+</body>
+</html>

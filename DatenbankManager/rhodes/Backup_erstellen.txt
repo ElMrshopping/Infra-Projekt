@@ -1,0 +1,5 @@
+mariadb-dump -u [user] -p [database_name] > backup.sql
+
+Wenn den Befehl ausgeführt wird , dann wird dir Passwort gefragt.
+Danach sollst du einfach  "cat ~/.my.cnf 2>/dev/null" machen und einfach den Passwort kopieren.
+Bei Abfrage dem Passwort kannst du diesem kopierten Passwort eingeben.

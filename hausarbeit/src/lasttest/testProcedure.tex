@@ -1,0 +1,44 @@
+\subsection{Testdurchführung}
+Für jede Laststufe wurde eine Test-Runde ausgeführt. Eine Test-Runde bestand
+aus folgenden Schritten:
+\begin{enumerate}
+    \item Schreiben eines eindeutigen Startmarkers in die Logdatei,
+    \item paralleles Starten von $n$ Requests mit \texttt{curl},
+    \item Messen der Dauer jedes Requests in Millisekunden,
+    \item Prüfen, ob die erwartete Antwort empfangen wurde,
+    \item Protokollieren des Ergebnisses als \texttt{OK} oder \texttt{FEHLER},
+    \item Warten auf alle gestarteten Hintergrundprozesse,
+    \item Schreiben eines eindeutigen Endmarkers in die Logdatei.
+\end{enumerate}
+
+Diese Schritte wurden für zwei unterschiedliche Endpunkte umgesetzt: den
+Login-Endpunkt und den \texttt{get-ships}-Endpunkt. Die Struktur der  jeweils zentralen Funktionen sieht sehr ähnlich  aus und deswegen einmal in dem Listing \ref{lst:getships-simulieren-runde} dargestellt.
+
+\begin{listing}[H]
+\inputminted[fontsize=\small,linenos,firstnumber=41,breaklines,firstline=41,lastline=76]{bash}{src/lasttest/lasttest-getships.sh}
+\caption{Ausschnitt aus \texttt{lasttest-getships.sh}: Request-Simulation und Testrunden-Ablauf}
+\label{lst:getships-simulieren-runde}
+\end{listing}
+
+Die Logdateien enthielten strukturierte Blöcke der folgenden Form:
+\begin{verbatim}
+# BEGIN ROUND 100
+...
+TIMESTAMP LOGIN OK REQUEST_ID DAUERms
+...
+# END ROUND 100
+\end{verbatim}
+beziehungsweise:
+\begin{verbatim}
+# BEGIN ROUND 100
+...
+TIMESTAMP GETSHIPS OK REQUEST_ID DAUERms
+...
+# END ROUND 100
+\end{verbatim}
+Die Auswertung wurde anschließend mit Bash-Grundwerkzeugen durchgeführt.
+Dazu wurden unter anderem \texttt{sed}, \texttt{grep}, \texttt{cut},
+\texttt{sort}, \texttt{head}, \texttt{tail}, \texttt{wc}, \texttt{bc} und
+Schleifen verwendet. Für jede Laststufe wurde eine Zeile in einer
+\texttt{.dat}-Datei erzeugt. Diese Datei wurde anschließend mit Gnuplot
+visualisiert.

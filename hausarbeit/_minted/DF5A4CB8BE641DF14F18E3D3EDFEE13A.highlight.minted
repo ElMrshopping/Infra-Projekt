@@ -1,0 +1,4 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{k}{for}\PYG{+w}{ }i\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{o}{\PYGZob{}}\PYG{l+m}{1}..20\PYG{o}{\PYGZcb{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{do}\PYG{+w}{ }./enqueue.sh\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{test}\PYG{n+nv}{\PYGZdl{}i}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{p}{\PYGZam{}}\PYG{+w}{ }\PYG{k}{done}
+\PYG{n+nb}{wait}
+\end{MintedVerbatim}

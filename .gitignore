@@ -1,0 +1,16 @@
+warteschlange/config.sh
+
+# .log Datein
+DatenbankManager/rhodes/*.log
+DatenbankManager/rhodes/ncat.pid
+DatenbankManager/rhodes/file_aufraeumen.sh
+#Monotoring
+Monotoring/*.txt
+Monotoring/*.csv
+Monotoring/*.dat
+
+backup.sql
+infra-2026-team-e
+
+
+DatenbankManager/.sdkman/candidates/java/default/lib/src.zip

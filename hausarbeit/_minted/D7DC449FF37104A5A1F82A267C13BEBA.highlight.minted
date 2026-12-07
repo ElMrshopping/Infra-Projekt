@@ -1,0 +1,7 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{n+nb}{source}\PYG{+w}{ }queuelib.sh
+...
+\PYG{k}{if}\PYG{+w}{ }\PYG{n+nv}{content}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}./dequeue.sh\PYG{k}{)}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+...
+\PYG{+w}{    }./mailsim.sh\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}email}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}betreff}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}inhalt}\PYG{l+s+s2}{\PYGZdq{}}
+\end{MintedVerbatim}

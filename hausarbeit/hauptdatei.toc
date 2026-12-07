@@ -1,0 +1,97 @@
+\acswitchoff 
+\babel@toc {ngerman}{}\relax 
+\contentsline {section}{\numberline {1}Einleitung}{5}{section.3}%
+\contentsline {subsection}{\numberline {1.1}Ziel des Projekts}{5}{subsection.4}%
+\contentsline {subsection}{\numberline {1.2}Zentrale Anwendung}{5}{subsection.5}%
+\contentsline {subsection}{\numberline {1.3}Technische Bausteine}{5}{subsection.6}%
+\contentsline {subsection}{\numberline {1.4}Zentrale Herausforderung}{5}{subsection.7}%
+\contentsline {subsection}{\numberline {1.5}Aufbau der Ausarbeitung}{6}{subsection.8}%
+\contentsline {section}{\numberline {2}Anforderungen}{6}{section.9}%
+\contentsline {subsection}{\numberline {2.1}Benutzerverwaltung}{6}{subsection.10}%
+\contentsline {subsection}{\numberline {2.2}Frontend}{6}{subsection.11}%
+\contentsline {subsection}{\numberline {2.3}Karte und Positionsdaten}{6}{subsection.12}%
+\contentsline {subsection}{\numberline {2.4}Ajax-Aktualisierung}{7}{subsection.13}%
+\contentsline {subsection}{\numberline {2.5}Datenbank}{7}{subsection.14}%
+\contentsline {subsection}{\numberline {2.6}Backend}{7}{subsection.15}%
+\contentsline {subsection}{\numberline {2.7}Simuliertes E-Mail-System}{7}{subsection.16}%
+\contentsline {subsection}{\numberline {2.8}Warteschlange}{7}{subsection.17}%
+\contentsline {subsection}{\numberline {2.9}Watcher}{8}{subsection.18}%
+\contentsline {subsection}{\numberline {2.10}Tests und Monitoring}{8}{subsection.19}%
+\contentsline {section}{\numberline {3}Ablaufumgebung und Infrastruktur}{8}{section.20}%
+\contentsline {subsection}{\numberline {3.1}Entwicklungsumgebung}{8}{subsection.21}%
+\contentsline {subsection}{\numberline {3.2}Produktionsumgebung}{8}{subsection.22}%
+\contentsline {subsection}{\numberline {3.3}Betriebssystem und Webserver}{8}{subsection.23}%
+\contentsline {subsection}{\numberline {3.4}Datenbank}{9}{subsection.24}%
+\contentsline {subsection}{\numberline {3.5}Browser}{9}{subsection.25}%
+\contentsline {subsection}{\numberline {3.6}Git und Gruppenrepository}{9}{subsection.26}%
+\contentsline {subsection}{\numberline {3.7}Deployment}{9}{subsection.27}%
+\contentsline {subsection}{\numberline {3.8}Benutzer und Gruppen}{10}{subsection.28}%
+\contentsline {subsection}{\numberline {3.9}Verzeichnisstruktur}{10}{subsection.29}%
+\contentsline {subsection}{\numberline {3.10}Schnittstellen zwischen den Komponenten}{10}{subsection.30}%
+\contentsline {section}{\numberline {4}Technologie}{11}{section.31}%
+\contentsline {subsection}{\numberline {4.1}Bash}{11}{subsection.32}%
+\contentsline {subsection}{\numberline {4.2}CGI und Apache}{12}{subsection.33}%
+\contentsline {subsection}{\numberline {4.3}HTTP, Cookies und Sessionhandling}{13}{subsection.34}%
+\contentsline {subsection}{\numberline {4.4}Ablauf der Anmeldung (\texttt {login.sh}) und Session-Verwaltung (\texttt {web-lib.sh})}{14}{subsection.40}%
+\contentsline {subsection}{\numberline {4.5}JavaScript und DOM}{15}{subsection.41}%
+\contentsline {subsection}{\numberline {4.6}Leaflet.js und Echtzeit-Visualisierung}{17}{subsection.45}%
+\contentsline {subsection}{\numberline {4.7}Daten-Streaming und Prozessüberwachung via ncat}{17}{subsection.46}%
+\contentsline {subsection}{\numberline {4.8}SSH (Secure Shell)}{18}{subsection.47}%
+\contentsline {subsection}{\numberline {4.9}Versionsgeschichte}{18}{subsection.48}%
+\contentsline {subsection}{\numberline {4.10}Git als Arbeitsprozess}{19}{subsection.50}%
+\contentsline {section}{\numberline {5}Anwendung aus Nutzersicht}{20}{section.51}%
+\contentsline {subsection}{\numberline {5.1}Login}{20}{subsection.52}%
+\contentsline {subsection}{\numberline {5.2}Kartenansicht öffnen}{20}{subsection.53}%
+\contentsline {subsection}{\numberline {5.3}Schiffe anzeigen}{20}{subsection.54}%
+\contentsline {subsection}{\numberline {5.4}Aktualisierung der Positionen}{20}{subsection.55}%
+\contentsline {subsection}{\numberline {5.5}Schiffstabelle nutzen}{20}{subsection.56}%
+\contentsline {subsection}{\numberline {5.6}Logout}{21}{subsection.57}%
+\contentsline {section}{\numberline {6}Architektur und Komponenten}{21}{section.58}%
+\contentsline {subsection}{\numberline {6.1}Gesamtsystem-Architektur}{21}{subsection.59}%
+\contentsline {subsection}{\numberline {6.2}Datenfluss-Pipeline}{21}{subsection.60}%
+\contentsline {subsection}{\numberline {6.3}Datenbankmodell und Schemadesign}{22}{subsection.66}%
+\contentsline {subsection}{\numberline {6.4}Verbindungsüberwachung und Failover-Mechanismus (Rhodes-Watcher)}{23}{subsection.67}%
+\contentsline {subsection}{\numberline {6.5}Datenverarbeitung und Verteilungslogik (\texttt {ais.sh} und \texttt {insertion.sh})}{23}{subsection.71}%
+\contentsline {subsection}{\numberline {6.6}Architektur: Warteschlange, Worker und E-Mail-Simulation}{25}{subsection.74}%
+\contentsline {subsubsection}{\numberline {6.6.1}Die Warteschlange}{26}{subsubsection.75}%
+\contentsline {subsubsection}{\numberline {6.6.2}Der Worker}{26}{subsubsection.76}%
+\contentsline {subsubsection}{\numberline {6.6.3}Die E-Mail-Simulation}{27}{subsubsection.80}%
+\contentsline {section}{\numberline {7}Monitoring und Lasttests}{28}{section.81}%
+\contentsline {subsection}{\numberline {7.1}Lasttests Login und GetShips}{28}{subsection.82}%
+\contentsline {subsection}{\numberline {7.2}Zielsetzung}{28}{subsection.83}%
+\contentsline {subsection}{\numberline {7.3}Testumgebung und technische Rahmenbedingungen}{28}{subsection.84}%
+\contentsline {subsection}{\numberline {7.4}Testdurchführung}{29}{subsection.85}%
+\contentsline {subsection}{\numberline {7.5}Login-Lasttest - Testergebnisse}{32}{subsection.94}%
+\contentsline {subsection}{\numberline {7.6}Analyse der Login-Ergebnisse}{33}{subsection.97}%
+\contentsline {subsection}{\numberline {7.7}Get-ships Lasttest - Testergebnisse}{34}{subsection.98}%
+\contentsline {subsection}{\numberline {7.8}Analyse der GetShips-Ergebnisse}{35}{subsection.101}%
+\contentsline {subsection}{\numberline {7.9}Technische Erklärung des GetShips-Verhaltens}{36}{subsection.102}%
+\contentsline {subsection}{\numberline {7.10}Vergleich und Gesamtbewertung}{36}{subsection.103}%
+\contentsline {subsection}{\numberline {7.11}Grenzen der Messung}{37}{subsection.105}%
+\contentsline {subsection}{\numberline {7.12}Fazit}{37}{subsection.106}%
+\contentsline {subsection}{\numberline {7.13}Nebenläufigkeitstest der Warteschlange}{38}{subsection.107}%
+\contentsline {subsection}{\numberline {7.14}Lasttest der Warteschlange mit gnuplot-Visualisierung}{39}{subsection.110}%
+\contentsline {subsection}{\numberline {7.15}Zuverlässigkeit des Workers im Dauerbetrieb}{41}{subsection.114}%
+\contentsline {subsection}{\numberline {7.16}System-Monitoring und Ressourcen-Überwachung}{42}{subsection.118}%
+\contentsline {section}{\numberline {8}Fazit}{44}{section.125}%
+\contentsline {subsection}{\numberline {8.1}Erreichtes}{44}{subsection.126}%
+\contentsline {subsection}{\numberline {8.2}Technische Erkenntnisse}{44}{subsection.127}%
+\contentsline {subsection}{\numberline {8.3}Teamarbeit und Git}{44}{subsection.128}%
+\contentsline {subsection}{\numberline {8.4}Ausblick}{44}{subsection.129}%
+\contentsline {section}{\numberline {9}Selbstreflexion}{45}{section.130}%
+\contentsline {subsection}{\numberline {9.1}Brunelle Ymele}{45}{subsection.131}%
+\contentsline {subsection}{\numberline {9.2}Mohamed Albahri}{46}{subsection.132}%
+\contentsline {subsection}{\numberline {9.3}Mamadou Dian Sow}{47}{subsection.133}%
+\contentsline {subsection}{\numberline {9.4}Selbstreflexion von Tetsa Djou Boby Tresor}{48}{subsection.134}%
+\contentsline {section}{Literaturverzeichnis}{50}{section*.135}%
+\contentsline {section}{Abbildungsverzeichnis}{50}{section*.136}%
+\contentsline {section}{Tabellenverzeichnis}{51}{section*.138}%
+\contentsline {section}{Listingverzeichnis}{52}{section*.140}%
+\contentsline {section}{Anhang}{53}{section*.142}%
+\contentsline {section}{\numberline {I}Quellcode der Anwendung}{54}{section.143}%
+\contentsline {subsection}{\numberline {I}CGI-Skripte}{54}{subsection.144}%
+\contentsline {subsection}{\numberline {II}DatenbankManager}{59}{subsection.151}%
+\contentsline {subsection}{\numberline {III}Frontend}{65}{subsection.158}%
+\contentsline {subsection}{\numberline {IV}Warteschlange}{92}{subsection.168}%
+\contentsline {subsection}{\numberline {V}Monitoring}{96}{subsection.176}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

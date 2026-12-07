@@ -1,0 +1,73 @@
+\subsection{Login-Lasttest - Testergebnisse}
+
+Die Tabelle zeigt die Ergebnisse des Login-Lasttests.
+
+\begin{table}[H]
+\centering
+\caption{Ergebnisse des Login-Lasttests}
+\label{tab:login-lasttest}
+\begin{tabular}{r r r r r r r}
+\hline
+Benutzer & OK & Fehler & Erfolgsquote & Durchschnitt & Minimum & Maximum \\
+         &    &        & in \% & in ms & in ms & in ms \\
+\hline
+1   & 1   & 0   & 100.00 & 1214.00  & 1214.00 & 1214.00 \\
+50  & 50  & 0   & 100.00 & 4218.50  & 559.00  & 6172.00 \\
+100 & 100 & 0   & 100.00 & 3087.39  & 1299.00 & 6147.00 \\
+150 & 150 & 0   & 100.00 & 4406.86  & 1668.00 & 7377.00 \\
+200 & 200 & 0   & 100.00 & 7056.51  & 2184.00 & 10679.00 \\
+250 & 250 & 0   & 100.00 & 8448.17  & 2514.00 & 13592.00 \\
+300 & 300 & 0   & 100.00 & 11199.93 & 2012.00 & 16528.00 \\
+350 & 350 & 0   & 100.00 & 11638.06 & 2021.00 & 19037.00 \\
+400 & 80  & 320 & 20.00  & 73156.50 & 2361.00 & 92933.00 \\
+500 & 210 & 290 & 42.00  & 47961.03 & 1716.00 & 73194.00 \\
+600 & 243 & 357 & 40.50  & 52293.24 & 1294.00 & 87181.00 \\
+700 & 380 & 320 & 54.28  & 40804.05 & 1800.00 & 78204.00 \\
+\hline
+\end{tabular}
+\end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{src/abbildungen/lasttest-login.png}
+    \caption{Login-Lasttest: Antwortzeiten, Erfolgsquote und Anzahl der Fehler}
+    \label{fig:login-lasttest}
+\end{figure}
+
+
+\subsection{Analyse der Login-Ergebnisse}
+
+Bis einschließlich 350 gleichzeitige Benutzer waren alle Login-Anfragen
+erfolgreich. Die Erfolgsquote betrug in diesem Bereich 100\,\%.
+Die Antwortzeiten nahmen mit steigender Last jedoch deutlich zu.
+
+Bei einem Benutzer betrug die gemessene Antwortzeit 1214\,ms. Bei
+50 gleichzeitigen Benutzern lag die durchschnittliche Antwortzeit bereits bei
+4218.50\,ms. Bei 200 Benutzern stieg sie auf 7056.51\,ms und bei
+350 Benutzern auf 11638.06\,ms. Obwohl bis 350 Benutzer keine Requests
+fehlschlugen, zeigt dieser Anstieg, dass der Login-Endpunkt bereits vor dem
+ersten sichtbaren Fehler stark belastet war.
+
+Der erste deutliche Einbruch trat bei 400 gleichzeitigen Benutzern auf.
+Von 400 Login-Anfragen waren nur 80 erfolgreich und 320 fehlerhaft.
+Die Erfolgsquote fiel damit auf 20.00\,\%. Gleichzeitig stieg die
+durchschnittliche Antwortzeit auf 73156.50\,ms, also auf ungefähr
+73.16 Sekunden. Die maximale Antwortzeit betrug 92933\,ms, also ungefähr
+92.93 Sekunden.
+
+Bei den Laststufen 500, 600 und 700 blieb der Login-Endpunkt in einem
+instabilen Überlastungsbereich. Die Erfolgsquoten betrugen:
+
+\begin{itemize}
+    \item 42.00\,\% bei 500 Benutzern,
+    \item 40.50\,\% bei 600 Benutzern,
+    \item 54.28\,\% bei 700 Benutzern.
+\end{itemize}
+
+Die Erfolgsquote steigt bei 700 Benutzern gegenüber 400 oder 600 Benutzern
+wieder an. 
+Die zuverlässige Kapazitätsgrenze des Login-Endpunkts liegt in diesem Test
+bei maximal etwa 350 gleichzeitigen Anfragen. Bereits bei 300 und 350
+Benutzern sind Antwortzeiten von etwa 11 bis 12 Sekunden nicht mehr als
+performant einzustufen. Ab 400 gleichzeitigen Anfragen treten zusätzlich
+massive Fehler auf.
+

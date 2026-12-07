@@ -1,0 +1,22 @@
+
+\subsection{System-Monitoring und Ressourcen-Überwachung}
+
+Um die Systemstabilität im Blick zu behalten, Leistungskennzahlen zu erfassen und den AIS-Datendurchsatz zu überwachen, haben wir ein mehrstufiges Monitoring-System aufgebaut. Es umfasst die automatische Ressourcenerfassung, den sicheren Remote-Transfer, die zeilenbasierte Datenaufbereitung, eine Ingestion-Analyse im gleitenden Zeitfenster, automatisierte Diagramme sowie Mechanismen zur Datenbereinigung.
+
+\subsubsection*{1. Container-Ressourcen-Monitoring (\texttt{dockerstatswatch.sh})}
+Das Skript \texttt{dockerstatswatch.sh} ist der Einstiegspunkt für die Erfassung der Docker-Container-Auslastung. Über \texttt{pgrep} stellen wir sicher, dass keine zwei Messinstanzen gleichzeitig laufen, das würde sonst zu Ressourcenkonflikten bei kurzen Ausführungsintervallen führen. Ist die Bahn frei, lesen wir die Leistungskennzahlen über \texttt{hbv\_dockerstatswatch} aus und schreiben sie fortlaufend in eine zentrale CSV-Datei.
+
+\subsubsection*{2. Remote-Datentransfer (\texttt{send.sh})}
+Für die zentrale Auswertung übernimmt \texttt{send.sh} den Transport der Daten: Die CSV-Protokolldatei wird per \texttt{scp} über einen verschlüsselten SSH-Kanal an die Zielinfrastruktur übertragen.
+
+\subsubsection*{3. Differential-Parsing und Prozess-Sperre (\texttt{docker\_leistung\_arbeiten.sh})}
+Damit die übertragenen Leistungsdaten performant aufbereitet werden, verarbeitet dieses Skript sie inkrementell. Ein temporäres Steuerungsverzeichnis (\texttt{mkdir}) dient dabei als atomare Sperre gegen parallele Aufrufe, die über \texttt{trap} beim Beenden zuverlässig wieder aufgelöst wird. Eine Positionsdatei merkt sich den aktuellen Verarbeitungsstand, sodass wir mit \texttt{tail} nur die neuen Datensätze auslesen und unnötige Leseoperationen vermeiden. Störende Sonderzeichen wie Prozentzeichen bei CPU- und RAM-Angaben entfernen wir dabei gleich mit, am Ende bleibt ein sauberes Fließkommaformat für die Weiterverarbeitung übrig.
+
+\subsubsection*{4. AIS-Durchsatz-Analyse im Zeitfenster (\texttt{rhodes\_nachricht.sh})}
+Um die Ingestion-Rate des AIS-Empfängers zu bestimmen, analysiert \texttt{rhodes\_nachricht.sh} die eingehenden Protokolle im gleitenden Zeitfenster. Für die aktuellsten Log-Einträge wird jeweils die Differenz zwischen Nachrichten-Zeitstempel und aktueller Systemzeit berechnet. Alle Nachrichten innerhalb eines 60-Sekunden-Fensters summieren wir auf und legen das Ergebnis zusammen mit dem aktuellen Zeitstempel für die spätere Visualisierung ab.
+
+\subsubsection*{5. Visualisierung und Web-Deployment (\texttt{gnuplot.sh} \& \texttt{rhodes\_nachricht.gp})}
+Die grafische Aufbereitung übernimmt ein Zusammenspiel aus Shell-Skript und Gnuplot. Damit das Rendering schnell bleibt und die Diagramme übersichtlich sind, extrahieren wir jeweils nur die aktuellsten 500 Datenpunkte. Das Gnuplot-Skript erzeugt daraus ein PNG mit zwei Y-Achsen: Die primäre Achse zeigt die AIS-Nachrichten pro Sekunde, die sekundäre die CPU-Auslastung in Prozent, beide auf einer gemeinsamen Zeitachse. Die fertige Grafik legen wir direkt im öffentlichen Webserver-Verzeichnis ab, sodass sie im Frontend zur Verfügung steht.
+
+\subsubsection*{6. Automatische Datenbereinigung und Fail-Safe (\texttt{loeschen.sh})}
+Damit Protokolldateien nicht unkontrolliert anwachsen und veraltete Zustände bereinigt werden, prüft \texttt{loeschen.sh} das Alter der vorhandenen Messdaten. Dazu vergleicht es den Zeitstempel des ältesten Datensatzes mit der aktuellen Systemzeit. Überschreitet das Alter einen festgelegten Schwellenwert, löschen wir die lokalen und entfernten Statusdateien und beenden gegebenenfalls noch hängende Messprozesse.

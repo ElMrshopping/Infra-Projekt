@@ -1,0 +1,42 @@
+\section{Fazit}
+
+Das Semesterprojekt hat gezeigt, dass es möglich ist, eine vollständige,
+zustandsbasierte Webanwendung ausschließlich mit grundlegenden
+Systemwerkzeugen zu realisieren, ohne Frameworks, ohne
+Hochsprachen-Backend und ohne externe Abhängigkeiten.
+
+\subsection{Erreichtes}
+
+Die entwickelte Anwendung erfüllt alle wesentlichen Anforderungen
+der Aufgabenstellung: Benutzer können sich anmelden, eine interaktive
+Schiffskarte mit Echtzeit-Positionsdaten einsehen und die Daten
+werden sekündlich aktualisiert. Die Warteschlange funktioniert
+nebenläufigkeitssicher und übersteht einen Systemneustart.
+Der Watcher stellt die Verbindung zu Rhodes stabil sicher.
+
+\subsection{Technische Erkenntnisse}
+Insgesamt wurde gezeigt, wie verschiedene Komponenten einer Webanwendung
+zusammenwirken: Datenbankabfragen, Sessions, Cookies, CGI-Skripte,
+AJAX-Kommunikation, Kartenvisualisierung, Warteschlangen, Worker-Prozesse,
+Lasttests und Monitoring. Besonders wichtig war die Erkenntnis, dass nicht nur
+die funktionale Korrektheit entscheidend ist. Ebenso wichtig sind
+Nebenläufigkeit, Antwortzeiten, Warteschlangen, Servergrenzen,
+Fehlerbehandlung und die Beobachtung des Systems unter Last
+Die Implementierung der Warteschlange verdeutlicht die Herausforderungen
+der Nebenläufigkeit auch ohne klassische Threads allein
+mit der Atomizität von \texttt{mkdir} lässt sich ein korrekter
+kritischer Abschnitt realisieren.
+
+\subsection{Teamarbeit und Git}
+
+Die Zusammenarbeit über ein gemeinsames Git-Repository auf dem
+Hochschulserver hat sich bewährt. Die klare Aufteilung in Unterordner
+ermöglichte weitgehend konfliktfreies Arbeiten.
+Herausforderungen entstanden vor allem beim Deployment, da Pfade
+und Benutzerrechte je nach Umgebung unterschiedlich konfiguriert sind.
+
+\subsection{Ausblick}
+
+Für eine produktionsreife Anwendung wären folgende Verbesserungen
+sinnvoll: Passwort-Hashing mit SHA-256 oder bcrypt, ein automatisiertes
+Deployment-Skript sowie eine Skalierungsstrategie für höhere Lasten.

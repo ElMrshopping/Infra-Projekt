@@ -1,0 +1,70 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+
+\PYG{n+nv}{LOG}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}HOME}\PYG{l+s+s2}{/lasttest\PYGZhy{}getships\PYGZhy{}ergebnis.log}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{DAT}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}HOME}\PYG{l+s+s2}{/lasttest\PYGZhy{}getships.dat}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{TMP}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{/tmp/getships\PYGZhy{}lasttest\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}\PYGZdl{}}\PYG{l+s+s2}{\PYGZdq{}}
+
+mkdir\PYG{+w}{ }\PYGZhy{}p\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}TMP}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nb}{trap}\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}rm \PYGZhy{}rf \PYGZdq{}\PYGZdl{}TMP\PYGZdq{}\PYGZsq{}}\PYG{+w}{ }EXIT
+
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}\PYGZsh{} users ok error success\PYGZus{}percent avg\PYGZus{}ms min\PYGZus{}ms max\PYGZus{}ms\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}DAT}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{n+nv}{USERS\PYGZus{}LIST}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}1 50 100 150 200 250 300 350 400 500 600 700 800 900 1000\PYGZdq{}}
+
+sum\PYGZus{}file\PYG{o}{(}\PYG{o}{)}\PYG{+w}{ }\PYG{o}{\PYGZob{}}
+\PYG{+w}{    }\PYG{n+nb}{local}\PYG{+w}{ }\PYG{n+nv}{file}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{local}\PYG{+w}{ }\PYG{n+nv}{sum}\PYG{o}{=}\PYG{l+m}{0}
+\PYG{+w}{    }\PYG{n+nb}{local}\PYG{+w}{ }number
+
+\PYG{+w}{    }\PYG{k}{while}\PYG{+w}{ }\PYG{n+nb}{read}\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }number\PYG{p}{;}\PYG{+w}{ }\PYG{k}{do}
+\PYG{+w}{        }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}z\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}number}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{o}{\PYGZam{}\PYGZam{}}\PYG{+w}{ }\PYG{k}{continue}
+\PYG{+w}{        }\PYG{n+nv}{sum}\PYG{o}{=}\PYG{k}{\PYGZdl{}((}\PYG{n+nv}{sum}\PYG{+w}{ }\PYG{o}{+}\PYG{+w}{ }\PYG{n+nv}{number}\PYG{k}{))}
+\PYG{+w}{    }\PYG{k}{done}\PYG{+w}{ }\PYGZlt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}file}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}sum}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{o}{\PYGZcb{}}
+
+extract\PYGZus{}round\PYG{o}{(}\PYG{o}{)}\PYG{+w}{ }\PYG{o}{\PYGZob{}}
+\PYG{+w}{    }\PYG{n+nb}{local}\PYG{+w}{ }\PYG{n+nv}{users}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{local}\PYG{+w}{ }\PYG{n+nv}{log}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}2}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{local}\PYG{+w}{ }\PYG{n+nv}{output}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}3}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{+w}{    }sed\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{/\PYGZca{}\PYGZsh{} BEGIN ROUND }\PYG{n+nv}{\PYGZdl{}users}\PYGZdl{}\PYG{l+s+s2}{/,/\PYGZca{}\PYGZsh{} END ROUND }\PYG{n+nv}{\PYGZdl{}users}\PYGZdl{}\PYG{l+s+s2}{/p}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}log}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+se}{\PYGZbs{}}
+\PYG{+w}{        }\PYG{p}{|}\PYG{+w}{ }grep\PYG{+w}{ }\PYGZhy{}E\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}GETSHIPS (OK|FEHLER)\PYGZsq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}output}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{o}{\PYGZcb{}}
+
+\PYG{k}{for}\PYG{+w}{ }users\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{n+nv}{\PYGZdl{}USERS\PYGZus{}LIST}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{do}
+\PYG{+w}{    }\PYG{n+nv}{round}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}TMP}\PYG{l+s+s2}{/round\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}users}\PYG{l+s+s2}{.log}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nv}{durations}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}TMP}\PYG{l+s+s2}{/durations\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}users}\PYG{l+s+s2}{.txt}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{+w}{    }extract\PYGZus{}round\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}users}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}LOG}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}round}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{+w}{    }\PYG{n+nv}{total}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}wc\PYG{+w}{ }\PYGZhy{}l\PYG{+w}{ }\PYGZlt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}round}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}
+
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{o}{[}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}total}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZhy{}eq\PYG{+w}{ }\PYG{l+m}{0}\PYG{+w}{ }\PYG{o}{]}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{        }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{Warning: no requests found for }\PYG{n+nv}{\PYGZdl{}users}\PYG{l+s+s2}{ users.}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{        }\PYG{k}{continue}
+\PYG{+w}{    }\PYG{k}{fi}
+
+\PYG{+w}{    }\PYG{n+nv}{ok}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}grep\PYG{+w}{ }\PYGZhy{}c\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}GETSHIPS OK\PYGZsq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}round}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nb}{true}\PYG{k}{)}
+\PYG{+w}{    }\PYG{n+nv}{error}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}grep\PYG{+w}{ }\PYGZhy{}c\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}GETSHIPS FEHLER\PYGZsq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}round}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nb}{true}\PYG{k}{)}
+
+\PYG{+w}{    }tr\PYG{+w}{ }\PYGZhy{}s\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{} \PYGZsq{}}\PYG{+w}{ }\PYGZlt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}round}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+se}{\PYGZbs{}}
+\PYG{+w}{        }\PYG{p}{|}\PYG{+w}{ }cut\PYG{+w}{ }\PYGZhy{}d\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{} \PYGZsq{}}\PYG{+w}{ }\PYGZhy{}f5\PYG{+w}{  }\PYG{p}{|}\PYG{+w}{ }sed\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}s/ms\PYGZdl{}//\PYGZsq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}durations}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{+w}{    }\PYG{n+nv}{min}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}sort\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}durations}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{p}{|}\PYG{+w}{ }head\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }\PYG{l+m}{1}\PYG{k}{)}
+\PYG{+w}{    }\PYG{n+nv}{max}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}sort\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}durations}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{p}{|}\PYG{+w}{ }tail\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }\PYG{l+m}{1}\PYG{k}{)}
+
+\PYG{+w}{    }\PYG{n+nv}{sum}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}sum\PYGZus{}file\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}durations}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}
+
+\PYG{+w}{    }\PYG{n+nv}{average}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{scale=2; }\PYG{n+nv}{\PYGZdl{}sum}\PYG{l+s+s2}{ / }\PYG{n+nv}{\PYGZdl{}total}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{p}{|}\PYG{+w}{ }bc\PYG{+w}{ }\PYGZhy{}l\PYG{k}{)}
+\PYG{+w}{    }\PYG{n+nv}{success}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{scale=2; }\PYG{n+nv}{\PYGZdl{}ok}\PYG{l+s+s2}{ * 100 / }\PYG{n+nv}{\PYGZdl{}total}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{p}{|}\PYG{+w}{ }bc\PYG{+w}{ }\PYGZhy{}l\PYG{k}{)}
+
+\PYG{+w}{    }\PYG{n+nb}{printf}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}\PYGZpc{}d \PYGZpc{}d \PYGZpc{}d \PYGZpc{}.2f \PYGZpc{}.2f \PYGZpc{}.2f \PYGZpc{}.2f\PYGZbs{}n\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+se}{\PYGZbs{}}
+\PYG{+w}{        }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}users}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ok}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}error}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}success}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+se}{\PYGZbs{}}
+\PYG{+w}{        }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}average}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}min}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}max}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}DAT}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{done}
+
+column\PYG{+w}{ }\PYGZhy{}t\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}DAT}\PYG{l+s+s2}{\PYGZdq{}}
+\end{MintedVerbatim}

@@ -1,0 +1,95 @@
+\subsection{Get-ships Lasttest - Testergebnisse}
+
+Tabelle \ref{tab:getships-lasttest} zeigt die Ergebnisse des
+GetShips-Lasttests.
+
+\begin{table}[H]
+\centering
+\caption{Ergebnisse des GetShips-Lasttests}
+\label{tab:getships-lasttest}
+\begin{tabular}{r r r r r r r}
+\hline
+Benutzer & OK & Fehler & Erfolgsquote & Durchschnitt & Minimum & Maximum \\
+         &    &        & in \% & in ms & in ms & in ms \\
+\hline
+1    & 1   & 0   & 100.00 & 188.00   & 188.00  & 188.00 \\
+50   & 50  & 0   & 100.00 & 3788.98  & 486.00  & 5632.00 \\
+100  & 100 & 0   & 100.00 & 1718.69  & 884.00  & 2476.00 \\
+150  & 150 & 0   & 100.00 & 2782.83  & 1466.00 & 5744.00 \\
+200  & 200 & 0   & 100.00 & 3670.49  & 1391.00 & 5008.00 \\
+250  & 250 & 0   & 100.00 & 3783.18  & 465.00  & 7686.00 \\
+300  & 300 & 0   & 100.00 & 5057.67  & 1809.00 & 8964.00 \\
+350  & 350 & 0   & 100.00 & 5367.37  & 1431.00 & 9106.00 \\
+400  & 400 & 0   & 100.00 & 6867.21  & 836.00  & 12905.00 \\
+500  & 500 & 0   & 100.00 & 3473.43  & 1011.00 & 7403.00 \\
+600  & 600 & 0   & 100.00 & 5144.39  & 701.00  & 17296.00 \\
+700  & 700 & 0   & 100.00 & 3860.35  & 1140.00 & 11286.00 \\
+800  & 717 & 83  & 89.62  & 11643.08 & 505.00  & 33350.00 \\
+900  & 575 & 325 & 63.88  & 35278.24 & 1199.00 & 65496.00 \\
+1000 & 961 & 39  & 96.10  & 10303.00 & 1203.00 & 25833.00 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{src/abbildungen/lasttest-getships.png}
+    \caption{GetShips-Lasttest: Antwortzeiten, Erfolgsquote und Anzahl der Fehler}
+    \label{fig:getships-lasttest}
+\end{figure}
+
+
+\subsection{Analyse der GetShips-Ergebnisse}
+
+Der GetShips-Endpunkt zeigte eine deutlich höhere Stabilität als der
+Login-Endpunkt. Von 1 bis einschließlich 700 gleichzeitigen Anfragen wurden
+alle Requests erfolgreich verarbeitet. Die Erfolgsquote betrug in diesem
+Bereich konstant 100\,\%.
+
+Die Antwortzeiten stiegen unter Last an, blieben jedoch wesentlich niedriger
+als beim Login-Test. Bei einer Anfrage betrug die Antwortzeit 188\,ms.
+Bei 400 gleichzeitigen Benutzern betrug die durchschnittliche Antwortzeit
+6867.21\,ms. Auch bei 700 gleichzeitigen Benutzern wurden alle Anfragen
+erfolgreich beantwortet. Die durchschnittliche Antwortzeit lag dort bei
+3860.35\,ms, das Maximum bei 11286\,ms.
+
+Der erste Fehler trat bei 800 gleichzeitigen Benutzern auf. Von 800 Requests
+waren 717 erfolgreich und 83 fehlerhaft. Die Erfolgsquote sank damit auf
+89.62\,\%. Gleichzeitig stieg die durchschnittliche Antwortzeit auf
+11643.08\,ms. Die maximale Antwortzeit betrug 33350\,ms.
+
+Bei 900 gleichzeitigen Benutzern trat eine deutliche Überlastung auf.
+Nur 575 von 900 Anfragen waren erfolgreich. Die Erfolgsquote fiel auf
+63.88\,\%. Die durchschnittliche Antwortzeit stieg auf 35278.24\,ms und die
+maximale Antwortzeit auf 65496\,ms.
+
+Bei 1000 gleichzeitigen Anfragen stieg die Erfolgsquote wieder auf
+96.10\,\%. Dennoch traten weiterhin 39 Fehler auf. Die durchschnittliche
+Antwortzeit lag bei 10303\,ms. Dieses Ergebnis zeigt ebenfalls einen
+instabilen Überlastungsbereich. 
+Die stabile Grenze des GetShips-Endpunkts liegt  bei
+etwa 700 gleichzeitigen Anfragen. Ab 800 Anfragen sinkt die Erfolgsquote
+unter 100\,\%, während gleichzeitig die Antwortzeiten deutlich ansteigen.
+
+\subsection{Technische Erklärung des GetShips-Verhaltens}
+
+Der GetShips-Endpunkt verwendet eine bereits vorhandene Session. Der Client
+sendet ein gültiges Cookie mit dem Namen \texttt{mysession}. Der Server muss
+dadurch keinen neuen Benutzer authentifizieren und kein neues Token erzeugen.
+Der Endpunkt prüft die Session, führt anschließend überwiegend eine lesende
+Datenabfrage aus und liefert die Schiffsdaten zurück.
+
+Die Antwort enthielt pro Schiff unter anderem eine Schiffs-ID, eine MMSI,
+lat und lon sowie einen Schiffsnamen. Ein gültiger Request wurde
+im Test daran erkannt, dass die Antwort mindestens eine Zeile mit einer
+numerischen Schiffs-ID enthielt.
+
+Im Vergleich zum Login benötigt GetShips deshalb wahrscheinlich weniger
+Rechenzeit pro Request. Der Endpunkt führt keine Passwortprüfung und keine
+Session-Erzeugung aus. Dies ist eine Erklärung, warum alle Requests bis 700 parallele
+Anfragen erfolgreich waren, während der Login-Endpunkt bereits bei 400
+Anfragen stark einbrach.
+
+Trotzdem steigt die Antwortzeit bei hoher Last, weil der Endpunkt weiterhin
+Apache-Worker, Netzwerkverbindungen und Datenbank  benötigt. Da Apache höchstens 150 Requests gleichzeitig bearbeiten kann, werden bei Lastwerten über 150 zusätzliche Anfragen
+zwischengespeichert beziehungsweise warten auf freie Worker.

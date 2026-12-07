@@ -1,0 +1,5 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+./enqueue.sh\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}test@check.de|Test|Test\PYGZdq{}}
+sleep\PYG{+w}{ }\PYG{l+m}{1}
+tail\PYG{+w}{ }\PYGZhy{}1\PYG{+w}{ }\PYGZti{}/mail.log
+\end{MintedVerbatim}

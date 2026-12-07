@@ -1,0 +1,484 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                                                 %
+%                 Packages / Grundeinstellungen                   %
+%                                                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Erstellen eines PDF/A 4 
+\DocumentMetadata{
+    pdfversion=2.0,
+    pdfstandard=A-4,
+    lang=de,
+   }
+  %Festlegung des Allgemeinen Dokumentformat 
+% Festlegung des Allgemeinen Dokumentenformat
+\documentclass[a4paper,12pt,parskip=half,headsepline,DIV=12,numbers=noenddot]{scrartcl}
+
+%%%%%% Muss in die documentclass %%%%%%%%
+%BCOR=12mm, Korrektur fuer die Bindung
+%DIV12 DIV-Wert fuer die Erstellung des Satzspiegels
+
+% Keine floats in andere Sections
+\usepackage[section]{placeins}
+% Weitere Pakete
+\usepackage{microtype}
+\usepackage{caption}
+\captionsetup[listing]{
+  aboveskip=0.25cm, % Abstand direkt vor dem Float
+  belowskip=0.2cm  % Abstand direkt nach dem Float
+}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{dirtree}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage[export]{adjustbox}
+% Booktabs Tabellen
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\DefTblrTemplate{contfoot-text}{normal}{Fortsetzung auf nächster Seite}
+\SetTblrTemplate{contfoot-text}{normal}
+\DefTblrTemplate{conthead-text}{normal}{}
+\SetTblrTemplate{conthead-text}{normal}
+
+% Um Captions in Tabellen zu deaktivieren 
+%\DefTblrTemplate{caption-tag}{default}{}
+%\DefTblrTemplate{caption-sep}{default}{}
+%\DefTblrTemplate{caption-text}{default}{}
+
+% Grafiken aus PNG Dateien einbinden
+\usepackage{graphicx}
+
+% Deutsche Sonderzeichen und Silbentrennung nutzen
+\usepackage[ngerman]{babel}
+\usepackage{blindtext}
+
+% Eurozeichen einbinden
+\usepackage[right]{eurosym}
+
+% Kopf- und Fußzeilen
+\usepackage[headsepline,autooneside=false]{scrlayer-scrpage}
+\clearpairofpagestyles
+
+% Schriftart 
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Adventor}
+
+% Floatende Bilder ermöglichen
+\usepackage{floatflt}
+
+% tikz
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows,math}
+\usetikzlibrary{shapes.geometric,positioning}
+
+%% Schaltpläne nach europäischen Richtlinien
+\usepackage[european]{circuitikz}
+\tikzset{x=1mm,y=1mm}
+
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,},detect-all}
+
+% Bricht lange URLs "schön" um
+\usepackage[hyphens,obeyspaces,spaces]{xurl}
+
+% Paket für Textfarben
+\usepackage{xcolor} 
+\definecolor{LightGray}{gray}{0.9}
+\usepackage[pagecolor=white]{pagecolor}
+
+% Mathematische Symbole importieren
+\usepackage{amssymb}
+
+% Paket für Zeilenabstand
+\usepackage{setspace}
+
+% Für if und while
+\usepackage{etoolbox}
+
+% Konfiguriere das Inhaltsverzeichnis
+\usepackage{tocbasic}
+\DeclareTOCStyleEntries[
+  raggedentrytext,
+  %numwidth=0pt, if numbers=noenddot is not set
+  numsep=1ex,
+  dynnumwidth,
+]{tocline}{chapter,section}
+\DeclareTOCStyleEntries[
+  linefill=\TOCLineLeaderFill,
+]{tocline}{section,subsection,subsubsection,paragraph,subparagraph}
+
+\newcommand*\tocentryformat[1]{{\rmfamily#1}}
+\RedeclareSectionCommands
+  [tocentryformat=\tocentryformat,tocpagenumberformat=\tocentryformat]{subsection,subsubsection,paragraph,subparagraph}
+
+\newcommand*\tocentrysectionformat[1]{{\rmfamily\bfseries#1}}
+\RedeclareSectionCommands
+  [tocentryformat=\tocentrysectionformat,tocpagenumberformat=\tocentrysectionformat]{section}  
+  
+\DeclareTOCStyleEntries[
+  pagenumberbox=\hbox,
+  dynnumwidth]{tocline}{chapter,section,subsection,subsubsection,paragraph,subparagraph,figure,table}
+
+% Für schönere Listings
+%\usepackage[newfloat,outputdir=log]{minted}
+\usepackage[newfloat]{minted}
+\setminted{
+  frame=lines,
+  framesep=2mm,
+  baselinestretch=1.2,
+  bgcolor=LightGray,
+  fontsize=\footnotesize,
+  linenos,
+  breaklines=true,
+  breakanywhere=true,
+  autogobble,
+  tabsize=2,
+  listparameters=
+    \setlength{\topsep}{0pt}
+    \setlength{\partopsep}{0pt}
+    \setlength{\parsep}{0pt}
+}
+
+%% Mehrzeilige inline Codeblöcke können nur mit bgcolor=none umgesetzt werden.
+\setmintedinline{breakanywhere=false, breaklines=true, bgcolor=LightGray}
+
+% Keine Floats bei Listings
+\newenvironment{code}[2]
+  {\captionsetup{type=listing}
+  \providecommand{\captiontitle}{#1}
+  \providecommand{\labeltitle}{#2}
+  }
+  {
+  \caption{\captiontitle}
+  \label{\labeltitle}
+  }
+\SetupFloatingEnvironment{listing}{}
+
+% Nummerierung inkl. Section
+\usepackage{chngcntr}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\counterwithin{listing}{section}
+
+% Abkürzungsverzeichnis
+% array und longtable werden vom Listen-Layout (list/template) benötigt
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{acro}
+
+% Längste Kurzform des Verzeichnisses eintragen, entspricht dem früheren
+% \begin{acronym}[HTTPS]. Daraus wird die Breite der ersten Spalte berechnet.
+\newcommand{\acrolongestshort}{HTTPS}
+\newlength{\acroshortwidth}
+
+% Schriftbreiten und em-Werte erst im Dokument auswerten, in der Präambel
+% steht die endgültige Schriftgröße noch nicht fest.
+\AtBeginDocument{%
+    \settowidth{\acroshortwidth}{\textbf{\acrolongestshort}}%
+    % Verzeichnis um 1.5em einrücken wie die übrigen Verzeichnisse,
+    % statt die longtable mittig zu setzen
+    \setlength{\LTleft}{1.5em}%
+    \setlength{\LTright}{\fill}%
+}
+
+\acsetup{
+    % Abkürzungen im Fließtext auf ihren Eintrag im Verzeichnis verlinken.
+    % acro benutzt dafür intern \hyperlink und funktioniert daher trotz
+    % \DocumentMetadata (siehe Workaround weiter unten).
+    make-links    = true,
+    % Nur tatsächlich im Text verwendete Abkürzungen auflisten
+    list/display  = used,
+    % Verzeichnis alphabetisch sortieren
+    list/sort     = true,
+    % Layout als seitenübergreifende Tabelle, damit die Spalten ausgerichtet sind
+    list/template = longtable,
+    % Überschrift als unnummerierter Abschnitt; erzeugt zusätzlich den Eintrag
+    % im Inhaltsverzeichnis und die Kopfzeile automatisch
+    list/heading  = addsec,
+    list/name     = Abkürzungsverzeichnis,
+    % Seitenzahl der ersten Verwendung, Punktführung ist voreingestellt
+    pages/display = first,
+    pages/name    = false,
+    % Kurzform links, Langform rechts, Seitenzahl randgenau rechts. Die zweite
+    % Spalte füllt den Rest der Zeile: Textbreite minus Kurzform, minus
+    % Einrückung (1.5em), minus Abstand zwischen den Spalten (1.5em).
+    templates/colspec =
+        {@{}>{\bfseries}l@{\hspace{1.5em}}p{\dimexpr\linewidth-\acroshortwidth-1.5em-1.5em\relax}@{}},
+}
+
+% Die Abkürzungen müssen in der Präambel definiert werden
+\input{src/basic_structure/abkuerzungen.tex}
+
+% Erzeugt Inhaltsverzeichnis mit Querverweisen zu den Abschnitten (PDF Version)
+\usepackage[bookmarksnumbered,hyperfootnotes=false,hypertexnames=false]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=blue,
+    citecolor = black,      
+    urlcolor=blue,
+    linktoc=all,
+    pdftitle={Ship-Tracking-Webanwendung},
+    pdfauthor={
+        Brunelle Ymele -- bruymele (43176);
+        Mamadou Dian Sow -- mamsow (43023);
+        Tetsa Djou Boby Tresor -- bobtetsadjou (43570);
+        Mohamed Albahri -- mohalbahri (41995)
+      }
+}
+\usepackage{bookmark} % Direkt nach hyperref/hypersetup einfügen
+
+% Darf erst hier eingebunden werden! 
+\usepackage{fancyvrb}
+\usepackage{subfiles}
+\usepackage{csquotes}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                                                 %                    
+%                   Definition Zitierstil                         %
+%                                                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Zitierung nach IEEE
+
+\usepackage[
+backend=biber,
+style=ieee,
+autocite=inline,
+]{biblatex}
+\addbibresource{bibtex/hauptdatei.bib}
+
+% Zitierung nach APA
+
+%\usepackage[
+%backend=biber,
+%style=apa,
+%autocite=inline,
+%]{biblatex}
+%\addbibresource{bibtex/hauptdatei.bib}
+\addbibresource{bibtex/person1.bib}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                                                 %                    
+%                    Definition Deckblatt                         %
+%                                                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% true für Bachelorarbeit / false für Hausarbeit
+\newbool{bachelorarbeit}
+\setbool{bachelorarbeit}{false}
+
+% Setze Fachbereich
+\newcommand{\department}{Fachbereich II \\ Management und Informationssysteme}
+
+% Setze Studiengang
+\newcommand{\studyprogram}{Informatik B.Sc.}
+
+% Setze Modulname (bachelorarbeit muss false sein)
+\newcommand{\modulname}{Infrastruktur}
+
+% Setze Dozent:in (bachelorarbeit muss false sein)
+% Gender muss im Deckblatt angepasst werden
+\newcommand{\auditor}{Prof. Dr. Oliver Radfelder}
+
+% Setze Gutachter:innen (bachelorarbeit muss true sein)
+% Gender muss im Deckblatt angepasst werden
+%\newcommand{\firstauditor}{Prof. Dr.-Ing. Maxi Mustermann}
+%\newcommand{\secondauditor}{Prof. Dr.-Ing Maxi Musterfrau}
+
+% Setze E-Mail-Adressen der Gutachter:innen (bachelorarbeit muss true sein)
+\newcommand{\firstauditoremail}{oradfelder@hs-bremerhaven.de}
+%\newcommand{\secondauditoremail}{mmusterfrau@hs-bremerhaven.de}
+
+% Setze Titel und Untertitel der Abreit
+\newcommand{\thetitle}{Ship-Tracking-Webanwendung}
+\newcommand{\thesubtitle}{Ausarbeitung zum Modul Infrastruktur, Team e}
+% Setze Autor:in und MatNr.
+\newcommand{\theauthor}{Brunelle Ymele -- bruymele}
+\newcommand{\matriculationnumber}{43176}
+
+% Muss in src/basic_structure/deckblatt.tex einkommentiert werden!
+
+\newcommand{\secondauthor}{Mamadou Dian Sow -- mamsow}
+\newcommand{\secondmatriculationnumber}{43023}
+\newcommand{\thirdauthor}{Tetsa Djou Boby Tresor -- bobtetsadjou}
+\newcommand{\thirdmatriculationnumber}{43570}
+\newcommand{\fourthauthor}{Mohamed Albahri -- mohalbahri}
+\newcommand{\fourthmatriculationnumber}{41995}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                                                                 %                    
+%                     Beginn des Inhalts                          %
+%                                                                 %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Special Characters:                                            %
+%                                                                 %
+%             \& \% \$ \# \_ \{ \}                                %
+%             \textasciitilde (~)                                 %
+%             \textasciicircum (^)                                %     
+%             \textbackslash (\)                                  %                    
+%      \glqq Text\grqq{} für Anführungszeichen                    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+
+
+% Definition Header Sections sollen in der Kopfzeile stehen; Kopfzeile mit Unterstrich
+\automark[subsection]{section}
+\KOMAoptions{headsepline=true}
+%\ihead{Kopfzeile innen}
+%\chead{Kopfzeile außen}
+\ohead{\headmark}
+
+% Definition footer \pagemark steht für Seitennummer
+%\ifoot{Fußzeile innen}
+%\cfoot{Fußzeile Mitte}
+\ofoot{\pagemark}
+
+% Hier werden die Trennvorschläge inkludiert
+\input{src/basic_structure/trennung.tex}
+
+% Leere Seite am Anfang
+%\thispagestyle{empty} % erzeugt Seite ohne Kopf- / Fusszeile
+%\mbox{}
+%\newpage
+
+% Titelseite 
+\input{src/basic_structure/deckblatt.tex}
+\newpage
+
+% Singlespacing (Zeilenabstand) (Default)
+\singlespacing
+\normalsize
+
+% Abstract falls gewünscht
+%\thispagestyle{empty}
+%\input{abstract}
+%\newpage
+
+% Inhaltsverzeichnis anzeigen
+\pagestyle{empty}
+\tableofcontents
+\newpage
+\pagestyle{headings}
+
+% Header für den Inhalt 
+\KOMAoptions{headsepline=true}
+\ohead{\headmark}
+
+\input{src/einleitung_anforderungen/einleitung.tex}
+\input{src/einleitung_anforderungen/anforderungen.tex}
+\input{src/einleitung_anforderungen/ablaufumgebung.tex}
+\newpage
+
+\input{src/technologie.tex}
+\input{src/git.tex}
+\input{src/latGit.tex}
+\input{src/architektur.tex}
+\input{src/meinTeilYB.tex}
+
+\newpage
+
+\section{Monitoring und Lasttests}\label{lasttest}
+
+\input{src/lasttest/zielLoginAndGetshipsTest.tex}
+\input{src/lasttest/testUmgebung.tex}
+\input{src/lasttest/testProcedure.tex}
+\input{src/lasttest/loginAnalyse.tex}
+\input{src/lasttest/getshipsAnalyse.tex}
+\input{src/lasttest/vergleichLoginAndGetships.tex}
+\input{src/lasttest/loginGetshipsTestFazit.tex}
+\input{src/lasttest/nebenlaufichkeit.tex}
+\input{src/monitoring.tex}
+\input{src/fazit.tex}
+\newpage
+\input{src/reflexionYB.tex}
+\input{src/selbstreflexionM.tex}
+\input{src/reflexionMamadou.tex}
+\input{src/reflexionBoby.tex}
+\newpage
+% Literaturverzeichnis anzeigen
+\ohead{Literaturverzeichnis} % Korrektur für Header 
+\phantomsection
+\addcontentsline{toc}{section}{Literaturverzeichnis}
+\renewcommand\refname{Literaturverzeichnis}
+\printbibliography
+\newpage
+
+% Abbildungsverzeichnis anzeigen
+\ohead{\headmark}
+\phantomsection
+\addcontentsline{toc}{section}{Abbildungsverzeichnis}
+\listoffigures
+\newpage
+
+
+% Tabellenverzeichnis anzeigen
+\phantomsection
+\addcontentsline{toc}{section}{Tabellenverzeichnis}
+\listoftables
+\newpage
+
+
+% Listingverzeichnis anzeigen
+\renewcommand{\listlistingname}{Listingverzeichnis}
+\phantomsection
+\addcontentsline{toc}{section}{Listingverzeichnis}
+\listoflistings
+\newpage
+
+
+
+% erzeugt (siehe list/heading in der Präambel), daher genügt ein Befehl.
+%\printacronyms
+%\newpage
+
+
+% Kein Header für Anhang (Deckblatt) 
+\KOMAoptions{headsepline=false}
+\ohead{}
+
+% Beginn Anhang
+\input{src/anhang/anhang_deckblatt.tex}
+
+% Anhang römisch 
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Roman{subsection}}
+\setcounter{section}{0}
+\counterwithin{table}{subsection}
+\counterwithin{figure}{subsection}
+\counterwithin{listing}{subsection}
+
+% Header Anhang (Inhalt)
+\KOMAoptions{headsepline=true}
+\ohead{\headmark}
+\automark{subsection}
+
+% Input Anhang 
+\input{src/anhang/anhang.tex}
+\newpage
+
+% Selbstständigkeits Erklärung
+%\phantomsection
+%\addcontentsline{toc}{section}{Selbstständigkeitserklärung}
+
+% Header für Erklärung
+%\ohead{Selbstständigkeitserklärung}
+
+% Input Erklärung
+%\input{src/basic_structure/erklaerung.tex}
+
+% Leere Abschlussseite
+%\newpage
+%\thispagestyle{empty} % erzeugt Seite ohne Kopf- / Fusszeile
+%\mbox{}
+
+\end{document}

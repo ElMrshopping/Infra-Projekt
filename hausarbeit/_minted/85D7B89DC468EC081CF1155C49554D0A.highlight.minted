@@ -1,0 +1,30 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+
+\PYG{n+nb}{set}\PYG{+w}{ }\PYGZhy{}e
+
+\PYG{n+nv}{PROJECT}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}HOME}\PYG{l+s+s2}{/infraProjekt\PYGZhy{}2026}\PYG{l+s+s2}{\PYGZdq{}}
+
+sudo\PYG{+w}{ }\PYGZhy{}u\PYG{+w}{ }infra\PYGZhy{}2026\PYGZhy{}team\PYGZhy{}e\PYG{+w}{ }\PYG{l+s+se}{\PYGZbs{}}
+\PYG{+w}{    }\PYG{n+nv}{PROJECT}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}PROJECT}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+se}{\PYGZbs{}}
+\PYG{+w}{    }bash\PYG{+w}{ }\PYGZhy{}c\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}}
+\PYG{l+s+s1}{        set \PYGZhy{}e}
+\PYG{l+s+s1}{        cd \PYGZdq{}\PYGZdl{}PROJECT\PYGZdq{}}
+
+\PYG{l+s+s1}{        scp \PYGZhy{}r cgi warteschlange \PYGZbs{}}
+\PYG{l+s+s1}{            mydocker:/usr/lib/cgi\PYGZhy{}bin/infra\PYGZhy{}Projekt\PYGZhy{}Team\PYGZhy{}e/}
+
+\PYG{l+s+s1}{        scp \PYGZhy{}r frontend/* \PYGZbs{}}
+\PYG{l+s+s1}{            mydocker:/var/www/html/docker\PYGZhy{}infra\PYGZhy{}2026\PYGZhy{}team\PYGZhy{}e\PYGZhy{}web/}
+
+\PYG{l+s+s1}{        scp \PYGZhy{}r DatenbankManager \PYGZbs{}}
+\PYG{l+s+s1}{            mydocker:infra\PYGZhy{}2026/}
+
+\PYG{l+s+s1}{        scp \PYGZhy{}r Monotoring \PYGZbs{}}
+\PYG{l+s+s1}{            mydocker:infra\PYGZhy{}2026/}
+\PYG{l+s+s1}{        scp \PYGZhy{}r hausarbeit \PYGZbs{}}
+\PYG{l+s+s1}{                mydocker:/var/www/html/docker\PYGZhy{}infra\PYGZhy{}2026\PYGZhy{}team\PYGZhy{}e\PYGZhy{}web/}
+\PYG{l+s+s1}{    \PYGZsq{}}
+
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Deployment erfolgreich.\PYGZdq{}}
+\end{MintedVerbatim}

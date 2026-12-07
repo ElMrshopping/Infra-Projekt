@@ -1,0 +1,58 @@
+\subsection{Vergleich und Gesamtbewertung}
+
+Tabelle \ref{tab:vergleich-endpunkte} fasst die wichtigsten Ergebnisse
+zusammen.
+
+\begin{table}[H]
+\centering
+\caption{Vergleich von Login und GetShips}
+\label{tab:vergleich-endpunkte}
+\begin{tabular}{l r r r}
+\hline
+Endpunkt & 100\,\% Erfolgsquote bis & erster Fehler bei & Verhalten unter hoher Last \\
+\hline
+Login     & 350 Benutzer & 400 Benutzer & starke Überlastung und viele Fehler \\
+GetShips  & 700 Benutzer & 800 Benutzer & späterer und weniger starker Einbruch \\
+\hline
+\end{tabular}
+\end{table}
+Der Login-Endpunkt erreicht seine Kapazitätsgrenze deutlich früher als
+GetShips. Dies ist technisch nachvollziehbar, weil Login eine vollständige
+Authentifizierung mit Passwortprüfung sowie die Erzeugung einer Session oder
+eines Tokens erfordert. GetShips verwendet dagegen bereits eine gültige
+Session und führt hauptsächlich einen Datenabruf aus.
+
+Die Ergebnisse dürfen nicht so interpretiert werden, dass die Systeme bis zur
+ersten Fehlergrenze uneingeschränkt performant sind. Bereits vor dem Auftreten
+von Fehlern steigen die Antwortzeiten deutlich an. Beispielsweise hatte der
+Login-Endpunkt bei 350 Benutzern zwar eine Erfolgsquote von 100\,\%, aber eine
+durchschnittliche Antwortzeit von über 10s. Beim GetShips-Endpunkt waren
+bis 700 Benutzer alle Requests erfolgreich, jedoch lagen einzelne
+Antwortzeiten bei bis zu 17s bei 600 Benutzern und 11s bei
+700 Benutzern.
+
+Für eine produktive Anwendung wäre daher nicht nur die Erfolgsquote,
+sondern auch eine Zielantwortzeit relevant. Wenn beispielsweise eine maximale
+akzeptable durchschnittliche Antwortzeit von fünf Sekunden angenommen wird,
+liegt die sinnvolle Betriebsgrenze niedriger als die reine Fehlergrenze.
+
+\subsection{Grenzen der Messung}
+
+Die Ergebnisse stellen eine Momentaufnahme der getesteten Umgebung dar.
+Folgende Einschränkungen müssen in Zukunft berücksichtigt werden:
+
+\begin{itemize}
+    \item Für belastbarere Aussagen sollten kritische Laststufen mehrfach wiederholt und anschließend
+    Mittelwerte gebildet werden.
+    \item Die Antwortzeiten sind nicht streng monoton. Eine höhere Laststufe
+    kann in einem einzelnen Durchlauf bessere Werte als eine niedrigere
+    Laststufe liefern.
+    \item Für GetShips wurde ein gemeinsames gültiges Session-Cookie für alle
+    Requests verwendet. Damit wurde die Belastbarkeit des Endpunkts mit einer
+    gültigen Session getestet, nicht die Verwaltung von vielen verschiedenen
+    Sessions.
+    \item Apache verarbeitet in der aktuellen \texttt{prefork}-Konfiguration
+    höchstens 150 Requests gleichzeitig. Laststufen über 150 erzeugen daher
+    Warteschlangen und messen nicht ausschließlich die reine Bearbeitungszeit
+    des CGI-Skripts.
+\end{itemize}

@@ -1,0 +1,11 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+\PYG{n+nv}{email}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{betreff}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}2}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{inhalt}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}3}\PYG{l+s+s2}{\PYGZdq{}}
+
+sleep\PYG{+w}{ }\PYG{l+m}{0}.3
+
+\PYG{n+nv}{ts}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{EPOCHREALTIME}\PYG{p}{/[.,]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ts}\PYG{l+s+s2}{ E\PYGZhy{}Mail simuliert an }\PYG{n+nv}{\PYGZdl{}email}\PYG{l+s+s2}{ | Betreff: }\PYG{n+nv}{\PYGZdl{}betreff}\PYG{l+s+s2}{ | Inhalt: }\PYG{n+nv}{\PYGZdl{}inhalt}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}HOME}\PYG{l+s+s2}{/mail.log}\PYG{l+s+s2}{\PYGZdq{}}
+\end{MintedVerbatim}

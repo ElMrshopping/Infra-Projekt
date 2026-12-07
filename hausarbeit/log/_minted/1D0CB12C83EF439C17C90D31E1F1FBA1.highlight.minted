@@ -1,0 +1,82 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+\PYG{n+nv}{BASE}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}/var/www/data/sessions\PYGZdq{}}
+\PYG{n+nv}{DB\PYGZus{}DEFAULTS}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}\PYGZhy{}\PYGZhy{}defaults\PYGZhy{}file=/var/www/html/private/mariadb\PYGZhy{}defaults\PYGZdq{}}
+parsequerystring\PYG{o}{(}\PYG{o}{)}\PYG{o}{\PYGZob{}}
+\PYG{n+nv}{q}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}QUERY\PYGZus{}STRING}\PYG{l+s+s2}{\PYGZam{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{	}\PYG{k}{while}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}q}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }!\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{do}
+\PYG{+w}{	}\PYG{n+nv}{kv}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{q}\PYG{p}{\PYGZpc{}\PYGZpc{}\PYGZam{}*}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{	}\PYG{n+nv}{k}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{kv}\PYG{p}{\PYGZpc{}\PYGZpc{}=*}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{	}\PYG{n+nv}{v}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{kv}\PYG{p}{\PYGZsh{}*=}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{+w}{	}\PYG{k}{for}\PYG{+w}{ }i\PYG{+w}{ }\PYG{k}{in}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}@}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{do}
+\PYG{+w}{	  }\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}i}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}k}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{	    }\PYG{n+nb}{printf}\PYG{+w}{ }\PYGZhy{}v\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{get\PYGZus{}}\PYG{n+nv}{\PYGZdl{}i}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}\PYGZpc{}s\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}v}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{	  	}
+\PYG{+w}{          }\PYG{k}{fi}
+
+\PYG{+w}{	}\PYG{k}{done}
+
+\PYG{+w}{	}\PYG{n+nv}{q}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{q}\PYG{p}{\PYGZsh{}*\PYGZam{}}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{done}
+\PYG{o}{\PYGZcb{}}
+
+createsession\PYG{o}{(}\PYG{o}{)}\PYG{+w}{ }\PYG{o}{\PYGZob{}}
+\PYG{+w}{	}\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{BASE=}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYGZgt{}\PYG{+w}{ }/var/www/html/private/debug.log
+\PYG{+w}{    }\PYG{n+nv}{cookie}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}pwgen\PYG{+w}{ }\PYG{l+m}{40}\PYG{+w}{ }\PYG{l+m}{1}\PYG{k}{)}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }mkdir\PYG{+w}{ }\PYGZhy{}p\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{/mysession\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{/mysession\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{/user}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }setsessionvalue\PYG{+w}{ }begin\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{EPOCHREALTIME}\PYG{p}{/[.,]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{o}{\PYGZcb{}}
+deletesession\PYG{o}{(}\PYG{o}{)}\PYG{+w}{ }\PYG{o}{\PYGZob{}}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }!\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{        }rm\PYG{+w}{ }\PYGZhy{}rf\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{/mysession\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }\PYG{k}{fi}
+\PYG{o}{\PYGZcb{}}
+
+getsession\PYG{o}{(}\PYG{o}{)}\PYG{o}{\PYGZob{}}
+\PYG{n+nv}{user}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}\PYGZdq{}}
+\PYG{n+nv}{cookie}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{HTTP\PYGZus{}COOKIE}\PYG{p}{\PYGZsh{}*=}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}e\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{/mysession\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{/user}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{	}\PYG{n+nb}{read}\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }user\PYG{+w}{ }\PYGZlt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{/mysession\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{/user}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{fi}
+\PYG{o}{\PYGZcb{}}
+
+getsessionvalue\PYG{o}{(}\PYG{o}{)}\PYG{o}{\PYGZob{}}
+\PYG{+w}{	}\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}f\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{/mysession\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{/}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{	}\PYG{n+nb}{read}\PYG{+w}{ }\PYGZhy{}r\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZlt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{/mysession\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{/}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{	}\PYG{k}{else}\PYG{+w}{ }
+\PYG{+w}{	}\PYG{n+nb}{printf}\PYG{+w}{ }\PYGZhy{}v\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}0\PYGZdq{}}
+\PYG{+w}{	}\PYG{k}{fi}
+\PYG{o}{\PYGZcb{}}
+
+setsessionvalue\PYG{o}{(}\PYG{o}{)}\PYG{o}{\PYGZob{}}
+\PYG{+w}{	}\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}2}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}BASE}\PYG{l+s+s2}{/mysession\PYGZhy{}}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{/}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}
+
+\PYG{o}{\PYGZcb{}}
+logaction\PYG{o}{(}\PYG{o}{)}\PYG{o}{\PYGZob{}}
+\PYG{+w}{  	}\PYG{n+nv}{ts}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{EPOCHREALTIME}\PYG{p}{/[,.]}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{	}\PYG{n+nv}{action}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{n+nv}{0}\PYG{p}{\PYGZsh{}\PYGZsh{}*/}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{	}\PYG{n+nv}{log}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ts}\PYG{l+s+s2}{ user: }\PYG{n+nv}{\PYGZdl{}user}\PYG{l+s+s2}{ action: }\PYG{n+nv}{\PYGZdl{}action}\PYG{l+s+s2}{ }\PYG{l+s+si}{\PYGZdl{}\PYGZob{}}\PYG{p}{@}\PYG{l+s+si}{\PYGZcb{}}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{	}\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}log}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYGZgt{}\PYG{+w}{ }\PYG{n+nv}{\PYGZdl{}BASE}/web.log
+\PYG{o}{\PYGZcb{}}
+checkuser\PYG{o}{(}\PYG{o}{)}\PYG{o}{\PYGZob{}}
+\PYG{+w}{    }\PYG{n+nb}{local}\PYG{+w}{ }\PYG{n+nv}{u}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}1}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nb}{local}\PYG{+w}{ }\PYG{n+nv}{p}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}2}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }\PYG{n+nv}{result}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}mariadb\PYG{+w}{ }\PYGZhy{}\PYGZhy{}defaults\PYGZhy{}file\PYG{o}{=}/var/www/html/private/mariadb\PYGZhy{}defaults\PYG{+w}{ }\PYGZhy{}sNe\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{SELECT name FROM user WHERE email=\PYGZsq{}}\PYG{n+nv}{\PYGZdl{}u}\PYG{l+s+s2}{\PYGZsq{} AND passwort=\PYGZsq{}}\PYG{n+nv}{\PYGZdl{}p}\PYG{l+s+s2}{\PYGZsq{} LIMIT 1;}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}
+\PYG{+w}{    }\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}result}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }!\PYG{o}{=}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+\PYG{+w}{        }\PYG{n+nv}{user}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}result}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{        }\PYG{k}{return}\PYG{+w}{ }\PYG{l+m}{0}
+\PYG{+w}{    }\PYG{k}{fi}
+\PYG{+w}{    }\PYG{k}{return}\PYG{+w}{ }\PYG{l+m}{1}
+\PYG{o}{\PYGZcb{}}
+
+
+redirect\PYG{o}{(}\PYG{o}{)}\PYG{o}{\PYGZob{}}
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Status: 303 See Other\PYGZdq{}}
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Erneut versuchen\PYGZdq{}}
+\PYG{n+nb}{echo}
+
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Deine Daten sind nicht Korrekt\PYGZdq{}}
+\PYG{o}{\PYGZcb{}}
+\end{MintedVerbatim}

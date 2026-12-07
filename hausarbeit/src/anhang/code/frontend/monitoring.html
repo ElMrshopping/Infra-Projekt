@@ -1,0 +1,151 @@
+<!Doctype html>
+<html>
+<head>
+<title> Monitoring </title>
+<link rel="stylesheet" href="monitoring.css">
+
+
+<script>
+  function image_refresh() {
+    const timestamp = new Date().getTime();
+    const img = document.getElementById("monotoring");
+    const herunter = document.getElementById("herunterladen");
+
+    img.src = "monotoring_rhodes.png?t=" + timestamp;
+    herunter.href = "monotoring_rhodes.png?t=" + timestamp;
+  }
+
+  function monitoring_refresh() {
+    let xhr = new XMLHttpRequest();
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          const data = xhr.responseText.trim().split("\t");
+
+          if (data.length === 5) {
+            document.getElementById("users_total").textContent = data[0];
+            document.getElementById("active_sessions").textContent = data[1];
+            document.getElementById("ships_total").textContent = data[2];
+            document.getElementById("login_today").textContent = data[4];
+
+            document.getElementById("monitoring_status").textContent = "Online";
+            document.getElementById("monitoring_status").className = "online";
+          } else {
+            document.getElementById("monitoring_status").textContent = "Invalid data";
+            document.getElementById("monitoring_status").className = "offline";
+          }
+        } else {
+          document.getElementById("monitoring_status").textContent = "Not reachable";
+          document.getElementById("monitoring_status").className = "offline";
+        }
+      }
+    };
+
+    xhr.open("GET","/docker-infra-2026-team-e-web/cgi-bin/infra-Projekt-Team-e/cgi/complementMonitoring.sh?t=" + new Date().getTime());
+
+    xhr.send();
+  }
+
+  window.onload = function () {
+    image_refresh();
+    monitoring_refresh();
+
+    window.setInterval(image_refresh, 60000);
+    window.setInterval(monitoring_refresh, 10000);
+  }
+</script>
+
+</head>
+<body>
+<h1>
+  Monotoring : Rhodes Nachrichten und Systembelastung
+</h1>
+<section class="monitoring_dashboard">
+  <p>
+    Monitoring status:
+    <strong id="monitoring_status">Loading...</strong>
+  </p>
+
+  <div class="monitoring_cards">
+    <div class="monitoring_card">
+      <h2>Benutzer</h2>
+      <p id="users_total">--</p>
+      <span>Registrierte Benutzer</span>
+    </div>
+
+    <div class="monitoring_card">
+      <h2>Sessions</h2>
+      <p id="active_sessions">--</p>
+      <span>Aktive Sessions</span>
+    </div>
+
+    <div class="monitoring_card">
+      <h2>Schiffe</h2>
+      <p id="ships_total">--</p>
+      <span>Gespeicherte Schiffe</span>
+    </div>
+
+    <div class="monitoring_card">
+      <h2>Logins heute</h2>
+      <p id="login_today">--</p>
+      <span>Erfolgreiche Logins heute</span>
+    </div>
+  </div>
+</section>
+
+<section class="rhodes_section">
+  <h2>Rhodes Nachrichten und Systembelastung</h2>
+
+  <img
+    id="monotoring"
+    src="monotoring_rhodes.png"
+    alt="Rhodes Nachrichten und CPU-Auslastung"
+  >
+
+  <p>
+    <a
+      id="herunterladen"
+      href="monotoring_rhodes.png"
+      download="monotoring_rhodes.png"
+    >
+      Rhodes-Diagramm herunterladen
+    </a>
+  </p>
+</section>
+
+<section class="lasttest_section">
+  <h2>Lasttest Ergebnisse</h2>
+
+  <article class="lasttest_card">
+    <h3>Login Lasttest</h3>
+
+    <img
+      src="lasttest-login.png"
+      alt="Login Lasttest: Antwortzeiten, Erfolgsquote und Fehler"
+    >
+
+    <p>
+      <a href="lasttest-login.png" download="lasttest-login.png">
+        Login Lasttest herunterladen
+      </a>
+    </p>
+  </article>
+
+  <article class="lasttest_card">
+    <h3>GetShips Lasttest</h3>
+
+    <img
+      src="lasttest-getship.png"
+      alt="GetShips Lasttest: Antwortzeiten, Erfolgsquote und Fehler"
+    >
+
+    <p>
+      <a href="lasttest-getship.png" download="lasttest-getship.png">
+        GetShips Lasttest herunterladen
+      </a>
+    </p>
+  </article>
+</section>
+</body>
+</html>

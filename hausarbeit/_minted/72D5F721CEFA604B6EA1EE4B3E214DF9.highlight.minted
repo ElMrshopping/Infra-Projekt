@@ -1,0 +1,20 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+
+\PYG{n+nb}{source}\PYG{+w}{ }web\PYGZhy{}lib.sh
+parsequerystring\PYG{+w}{ }user\PYG{+w}{ }password
+
+\PYG{k}{if}\PYG{+w}{ }checkuser\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}get\PYGZus{}user}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}get\PYGZus{}password}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}\PYG{+w}{ }
+createsession\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}get\PYGZus{}user}\PYG{l+s+s2}{\PYGZdq{}}
+./increment\PYGZhy{}login\PYGZhy{}counter.sh
+logaction
+\PYG{l+s+s2}{\PYGZdq{}../warteschlange/enqueue.sh\PYGZdq{}}\PYG{+w}{  }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}get\PYGZus{}user}\PYG{l+s+s2}{|Willkommen|Sie haben sich erfolgreich angemeldet}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}Content\PYGZhy{}Type: text/plain\PYGZdq{}}
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{Set\PYGZhy{}cookie: mysession=}\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nb}{echo}
+
+\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{l+s+s2}{Du hast token: }\PYG{n+nv}{\PYGZdl{}cookie}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{else}\PYG{+w}{ }
+\PYG{+w}{	}redirect
+\PYG{k}{fi}
+\end{MintedVerbatim}

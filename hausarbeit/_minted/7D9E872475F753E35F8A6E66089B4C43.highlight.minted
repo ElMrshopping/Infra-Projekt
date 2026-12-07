@@ -1,0 +1,42 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{c+ch}{\PYGZsh{}!/bin/bash}
+\PYG{n+nv}{verzeichnis}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}dirname\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}0}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{pfad}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/rhodes.log}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{ncat\PYGZus{}pid}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/ncat.pid}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{restar}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/restart.log}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nv}{AIS}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/ais.sh}\PYG{l+s+s2}{\PYGZdq{}}
+
+rhodes\PYGZus{}start\PYG{o}{(}\PYG{o}{)}\PYG{o}{\PYGZob{}}
+\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}f\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ncat\PYGZus{}pid}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{k}{then}
+\PYG{+w}{    }\PYG{n+nv}{old\PYGZus{}pid}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}cat\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ncat\PYGZus{}pid}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}
+
+\PYG{+w}{       }\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{kill}\PYG{+w}{ }\PYGZhy{}0\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}old\PYGZus{}pid}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+m}{2}\PYGZgt{}/dev/null\PYG{p}{;}\PYG{k}{then}
+\PYG{+w}{          }\PYG{n+nb}{kill}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}old\PYGZus{}pid}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+m}{2}\PYGZgt{}/dev/null\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nb}{true}
+\PYG{+w}{          }sleep\PYG{+w}{ }\PYG{l+m}{1}
+
+\PYG{+w}{          }\PYG{n+nb}{kill}\PYG{+w}{ }\PYGZhy{}9\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}old\PYGZus{}pid}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+m}{2}\PYGZgt{}/dev/null\PYG{+w}{ }\PYG{o}{||}\PYG{+w}{ }\PYG{n+nb}{true}
+\PYG{+w}{        }\PYG{k}{fi}
+\PYG{+w}{        }rm\PYG{+w}{ }\PYGZhy{}f\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ncat\PYGZus{}pid}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{k}{fi}
+\PYG{+w}{      }\PYG{c+c1}{\PYGZsh{}Rhodes Neustart}
+\PYG{+w}{    }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}date\PYG{+w}{ }\PYG{l+s+s1}{\PYGZsq{}+\PYGZpc{}Y\PYGZhy{}\PYGZpc{}m\PYGZhy{}\PYGZpc{}d  \PYGZpc{}H:\PYGZpc{}M:\PYGZpc{}S\PYGZsq{}}\PYG{k}{)}\PYG{l+s+s2}{ \PYGZhy{}\PYGZgt{} Rhodes wird neu gestartet}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}restar}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{+w}{    }nohup\PYG{+w}{ }ncat\PYG{+w}{ }\PYGZhy{}\PYGZhy{}recv\PYGZhy{}only\PYG{+w}{ }\PYGZhy{}\PYGZhy{}exec\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}AIS}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }rhodes\PYG{+w}{ }\PYG{l+m}{8082}\PYG{+w}{ }\PYGZgt{}/dev/null\PYG{+w}{ }\PYG{l+m}{2}\PYGZgt{}\PYG{p}{\PYGZam{}}\PYG{l+m}{1}\PYG{+w}{ }\PYG{p}{\PYGZam{}}
+\PYG{+w}{      }\PYG{n+nb}{echo}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}!}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZgt{}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}ncat\PYGZus{}pid}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{o}{\PYGZcb{}}
+\PYG{k}{if}\PYG{+w}{ }!\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}f\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}pfad}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{k}{then}
+\PYG{+w}{  }rhodes\PYGZus{}start
+\PYG{+w}{  }\PYG{n+nb}{exit}\PYG{+w}{ }\PYG{l+m}{0}
+\PYG{k}{fi}
+\PYG{c+c1}{\PYGZsh{}letzte Zeitstempel extrahieren}
+\PYG{n+nv}{letzte\PYGZus{}zeitstempel}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}tail\PYG{+w}{ }\PYGZhy{}n\PYG{+w}{ }\PYG{l+m}{1}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}pfad}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{p}{|}\PYG{+w}{ }cut\PYG{+w}{ }\PYGZhy{}d\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}|\PYGZdq{}}\PYG{+w}{ }\PYGZhy{}f1\PYG{k}{)}
+\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYGZhy{}z\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}letzte\PYGZus{}zeitstempel}\PYG{l+s+s2}{\PYGZdq{}}\PYG{p}{;}\PYG{k}{then}
+\PYG{+w}{  }\PYG{n+nb}{exit}\PYG{+w}{ }\PYG{l+m}{0}
+\PYG{k}{fi}
+\PYG{+w}{  }\PYG{c+c1}{\PYGZsh{}Wandeln wir die letzte zeitstempel in sekunde um}
+\PYG{+w}{  }\PYG{n+nv}{zeitstempel}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}date\PYG{+w}{ }\PYGZhy{}d\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}letzte\PYGZus{}zeitstempel}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }+\PYGZpc{}s\PYG{k}{)}
+\PYG{+w}{  }\PYG{n+nv}{aktuel\PYGZus{}zeit}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}date\PYG{+w}{ }+\PYGZpc{}s\PYG{k}{)}
+\PYG{+w}{  }\PYG{n+nv}{diff\PYGZus{}zeit}\PYG{o}{=}\PYG{k}{\PYGZdl{}((}\PYG{n+nv}{aktuel\PYGZus{}zeit}\PYG{o}{\PYGZhy{}}\PYG{n+nv}{zeitstempel}\PYG{k}{))}
+\PYG{+w}{  }\PYG{k}{if}\PYG{+w}{ }\PYG{n+nb}{test}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}diff\PYGZus{}zeit}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYGZhy{}gt\PYG{+w}{ }\PYG{l+m}{60}\PYG{p}{;}\PYG{k}{then}
+\PYG{+w}{    }rhodes\PYGZus{}start
+\PYG{+w}{ }\PYG{k}{fi}
+\end{MintedVerbatim}

@@ -1,0 +1,36 @@
+\subsection{Architektur: Warteschlange, Worker und E-Mail-Simulation}\label{architekturwarteschlange}
+
+Diese drei Teile gehören zusammen. Sie sorgen dafür, dass beim Login eine E-Mail simuliert wird, ohne dass der Webserver selbst (\texttt{www-data}) das direkt macht.
+
+\subsubsection{Die Warteschlange}\label{architekturwarteschlange2}
+
+Die Warteschlange speichert jeden Auftrag als eigene Datei im Dateisystem. Der Dateiname ist ein eindeutiger Zeitstempel. Zwei zusätzliche  Dateien, \texttt{head} und \texttt{tail}, zeigen auf den ältesten und den neuesten Eintrag. Jeder Knoten selbst enthält drei Felder: seinen eigenen Zeitstempel, den Zeitstempel des nächsten Knotens.Jede Auftrags-Datei weiß außerdem, welcher Eintrag als Nächstes kommt (oder \texttt{-}, wenn sie die letzte ist). So entsteht eine Kette von Einträgen.
+
+Zwei Skripte greifen auf diese Struktur zu:
+\begin{itemize}
+  \item \texttt{enqueue.sh} : hängt einen neuen Auftrag ans Ende der Kette an (aktualisiert \texttt{tail}).
+  \item \texttt{dequeue.sh} :entnimmt den ältesten Auftrag (FIFO-Prinzip, First In First Out) und rückt \texttt{head} weiter..
+\end{itemize}
+
+Da mehrere Prozesse gleichzeitig auf dieselbe Warteschlange zugreifen können(zum Beispiel bei vielen Logins auf einmal), gibt es eine Sperre. Die Hilfsdatei \texttt{queuelib.sh} stellt dafür \texttt{lock} und \texttt{unlock} bereit. Diese Sperre nutzt \texttt{mkdir}(\textbf{Atomizität}): Einen Ordner anzulegen ist in Linux ein einziger Schritt, der nicht unterbrochen werden kann. Deshalb  garantiert es ,dass immer nur ein Prozess gleichzeitig innerhalb des kritischen Bereichs schreibt.
+
+Der genaue Pfad zur Warteschlange ist nicht fest im Code einprogrammiert, sondern steht in einer lokalen, nicht versionierten \texttt{config.sh} (Variable \texttt{queue\_ordner}) . So kann jede Umgebung (eigene VM, eigenes Docker, Team-Container) ihren eigenen Pfad haben, ohne dass man den Code ändern muss.
+
+\subsubsection{Der Worker}\label{architekturworker}
+
+Der Worker (\texttt{worker.sh}) ist ein Programm, das dauerhaft im Hintergrund läuft. Er läuft unter einem eigenen User (\texttt{workuser}), nicht unter \texttt{www-data}. Er besteht im Kern aus einer Endlosschleife:
+
+\begin{enumerate}
+	\item Ruft \texttt{dequeue.sh} auf, um den ältesten Auftrag zu holen.(Gibt es einen Auftrag?)
+  \item Falls ein Auftrag vorhanden ist: Die Daten (Format \texttt{email|betreff|inhalt}) werden per Parameter-Substitution in ihre drei Bestandteile zerlegt, dann wird \texttt{mailsim.sh} damit aufgerufen.
+  \item Falls kein Auftrag vorhanden ist: Das Skript wartet kurz (\texttt{sleep 0.5}), um die CPU nicht unnötig zu belasten, und versucht es erneut.
+\end{enumerate}
+
+Damit der Worker automatisch nach jedem Neustart des Systems wieder verfügbar ist, wird er über einen \texttt{@reboot}-Cronjob gestartet. Wichtig für diese Betriebsart: Alle Pfadangaben im Skript müssen unabhängig vom Startort funktionieren, weshalb sie über \texttt{\$(dirname "\$0")} relativ zum eigenen Speicherort des Skripts aufgelöst werden, statt sich auf das aktuelle Arbeitsverzeichnis zu verlassen.
+\subsubsection{Die E-Mail-Simulation}\label{architekturemailsim}
+
+\texttt{mailsim.sh} tut so, als würde es eine E-Mail verschicken. Es verschickt aber wirklich keine (das ist laut Aufgabenstellung genau so gewollt). Es bekommt drei Angaben: E-Mail-Adresse, Betreff und Inhalt. Es wartet 0,3 Sekunden (wie eine echte E-Mail, die auch etwas Zeit zum Versenden braucht) und schreibt danach eine Zeile mit Zeitstempel in die Datei \texttt{mail.log}.
+
+Ein wichtiger Punkt: \texttt{www-data} (der Webserver, der \texttt{login.sh} ausführt) darf \texttt{mailsim.sh} nie selbst aufrufen. Das steht so in der Aufgabenstellung. Stattdessen macht \texttt{login.sh} beim Login nur eins: Es reiht einen Auftrag über \texttt{enqueue.sh} ein. Die eigentliche Arbeit (die E-Mail simulieren) passiert getrennt davon, später, und von einem anderen User, nämlich: \texttt{workuser}, unter dem der Worker-Prozess läuft.
+
+

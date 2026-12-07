@@ -1,0 +1,28 @@
+\subsection{Lasttests Login und GetShips}
+
+\subsection{Zielsetzung}
+
+Ziel dieser Tests war es, das Verhalten der beiden CGI-Endpunkte
+\texttt{login.sh} und \texttt{get-ships.sh} unter steigender paralleler Last zu
+untersuchen. Dabei wurde analysiert, bis zu welcher Anzahl gleichzeitiger
+Anfragen die Endpunkte stabil arbeiten und ab welcher Last Fehler oder deutlich
+erhöhte Antwortzeiten auftreten.
+
+Für jeden Lastwert wurden folgende Kennzahlen erfasst:
+
+\begin{itemize}
+    \item Anzahl gleichzeitiger Benutzer beziehungsweise Requests,
+    \item Anzahl erfolgreicher Requests (\texttt{ok}),
+    \item Anzahl fehlgeschlagener Requests (\texttt{error}),
+    \item Erfolgsquote in Prozent,
+    \item durchschnittliche Antwortzeit,
+    \item minimale Antwortzeit,
+    \item maximale Antwortzeit.
+\end{itemize}
+
+Die Erfolgsquote wurde wie folgt berechnet:
+
+
+Ein Request wurde im Log als erfolgreich gezählt, wenn die erwartete Antwort
+des jeweiligen Endpunkts erkannt wurde. Andernfalls wurde er als Fehler
+protokolliert.

@@ -1,0 +1,8 @@
+\begin{MintedVerbatim}[commandchars=\\\{\}]
+\PYG{n+nv}{verzeichnis}\PYG{o}{=}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{\PYGZdl{}(}dirname\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}0}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}\PYG{l+s+s2}{\PYGZdq{}}
+\PYG{n+nb}{source}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/queuelib.sh}\PYG{l+s+s2}{\PYGZdq{}}
+...
+\PYG{k}{if}\PYG{+w}{ }\PYG{n+nv}{content}\PYG{o}{=}\PYG{k}{\PYGZdl{}(}\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/dequeue.sh}\PYG{l+s+s2}{\PYGZdq{}}\PYG{k}{)}\PYG{p}{;}\PYG{+w}{ }\PYG{k}{then}
+...
+\PYG{+w}{    }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}verzeichnis}\PYG{l+s+s2}{/mailsim.sh}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}email}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}betreff}\PYG{l+s+s2}{\PYGZdq{}}\PYG{+w}{ }\PYG{l+s+s2}{\PYGZdq{}}\PYG{n+nv}{\PYGZdl{}inhalt}\PYG{l+s+s2}{\PYGZdq{}}
+\end{MintedVerbatim}

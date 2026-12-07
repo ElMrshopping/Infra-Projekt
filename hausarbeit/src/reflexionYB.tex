@@ -1,0 +1,28 @@
+\section{Selbstreflexion}
+\subsection{Brunelle Ymele}
+
+Unser Projekt, bei dem wir eine visuelle Ansicht von Schiffpositionsdaten sowohl in einer Tabelle
+als auch auf einer Karte erstellen sollten, hat mir die Möglichkeit gegeben, was ich
+in  den Vorlesungen kennengelernt habe zu vertiefen.
+Zu Beginn des Semesters war mir nicht ganz klar, wie viel praktische Erfahrung dieses Modul wirklich verlangt. Mit Bash und einfachen Skripten kannte ich mich schon einigermaßen aus, auch einfache CGI-Skripte sowohl zu lesen als auch zu schreiben, fiel mir nicht schwer. Herausfordernd war aber die logische Planung der Systemarchitektur und die logische Planung des Ganzen Projekts: Wie hängen die Warteschlange, der Hintergrundprozess und die Datenbank wirklich zusammen, und was passiert, wenn mehrere Dinge gleichzeitig passieren und wie wir uns im Team organisieren können, um alles zu schaffen.
+\\
+Die Zusammenarbeit im Team war für mich gut organisiert. Durch regelmäßige Absprachen und klare Kommunikation konnten wir gut zusammenarbeiten. Besonders hilfreich fand ich, dass wir uns gegenseitig Rückmeldung zu unserem Code gegeben haben. Dadurch hatten alle im Team ein gemeinsames Verständnis für die einzelnen Komponenten der Anwendung, und offene Fragen konnten wir meistens direkt in der Gruppe, vor Ort oder in einem online-Meeting klären. \\ Zu Beginn des Projekts hatte ich nur noch ein oberflächliches Verständnis über JavaScript, DOM und Ajax. Mit HTML, CSS und Bash konnte ich weiterhin gut mit den Kenntnissen aus dem vorherigen und dem aktuellen Semester umgehen.
+Um mich für das Projekt vorzubereiten, habe ich mich auf Google dokumentiert und wie
+üblich ein paar Erläuterungen auf YouTube angeschaut. Dies alles nachdem ich mit allen Zusammenfassungen des Profs fertig war. Dieses Projekt war ein guter Weg, um Weiterbildung zu fördern, denn ich bin manchmal in Vorlesungen abgelenkt und eine Sekunde Ablenkung kann dir ein wichtiges Detail kosten, das dir ermöglichen kann eine große Struktur zu verstehen und manchmal ist auch der Rhythmus so schnell, dass ich nicht alles richtig verfolgen kann. Daher schätze ich sehr die Zusammenfassungen nach Vorlesungen. \\
+Bevor wir mit dem Programmieren angefangen haben, haben wir die Aufgabenstellung vor
+Ort gelesen, um alles zu verstehen und Missverständnisse zu klären, in mehreren Meetings  unsere Vorgehensweise geplant und das Projekt gut strukturiert.
+Ich habe am meisten beim genauen Testen gelernt. Ein Test, der ohne Fehler durchläuft, heißt noch nicht, dass alles richtig funktioniert, besonders wenn mehrere Prozesse
+gleichzeitig auf dieselben Daten zugreifen. Ein Programm, das beim manuellen Starten
+einwandfrei läuft, kann sich unter automatischen Bedingungen wie einem Neustart plötzlich anders verhalten, das habe ich an einer Stelle im Projekt sehr deutlich gemerkt. Ein Beispiel davon ist: Am Anfang wurde die Warteschlange gebaut, wie sie in der Aufgabenstellung beschrieben war: Jeder Auftrag ist eine eigene Datei, verkettet über \texttt{head} und \texttt{tail}.
+Das hat beim einfachen Test auch sofort funktioniert. Erst als wir 20 Aufrufe gleichzeitig gestartet haben, sind Einträge verschwunden. Ich dachte zuerst, zwei Prozesse hätten zufällig denselben Zeitstempel bekommen, aber das war bei einem Test ohne Kollision nicht zu sehen. Erst als ich genau verglichen habe, wann welcher Prozess seine Sperre bekommen hat, habe ich verstanden: Zwei Prozesse hatten wirklich denselben Zeitstempel, nur zu unterschiedlichen Zeiten benutzt. Die Lösung war einfach, die Prozess-ID an den Zeitstempel anzuhängen.
+
+Auch mit \texttt{git} habe ich im Laufe des Semesters deutlich sicherer umgehen gelernt.
+Am Anfang habe ich öfter Änderungen verloren oder überschrieben, weil ich vorher nicht
+richtig geprüft hatte, was gerade in welcher Umgebung offen war. Wir haben mit mehreren Umgebungen gleichzeitig gearbeitet:
+eigene virtuelle Maschine, hopper, eigener Docker-Container und der gemeinsame
+Team-Container. Jetzt weiß ich: ich sollte immer den Status prüfen und alle Änderungen holen, bevor ich etwas pusche. Ich fühle  mich dabei viel sicherer. Besonders interessant fand ich im Projekt, wie die Warteschlange, die CGI-Skripte, die
+Datenbank und das Frontend zusammenspielen. Jeder Teil kennt nur seine eigene, kleine Aufgabe: Das Frontend kennt nur HTTP-Aufrufe, die CGI-Skripte kennen nur SQL und die Warteschlange, und die Warteschlange selbst kennt nur Dateien im Dateisystem. Trotzdem entsteht daraus ein Gesamtsystem, das zuverlässig funktioniert. Auch die Idee, eine Sperre allein über die Atomizität von \texttt{mkdir} umzusetzen, fand ich sehr elegant.
+Am sichersten fühle ich mich mittlerweile bei der Warteschlange, dem Hintergrundprozess für die E-Mail-Simulation und bei \texttt{git}, Akkordeon, CGI-Skripte, TCP-Verbindung zu Rhodes. Weniger sicher fühle ich mich dagegen beim Datenbank-Design selbst, also beim Entwurf der Tabellen und komplexeren SQL-Abfragen mit mehreren Verknüpfungen (Umgang  mit Schlüsseln). Aber einfache gründliche Basis der Datenbank wie \texttt{Create Table}, \texttt{show tables} beherrsche ich.
+Insgesamt bin ich mit dem Ergebnis sehr zufrieden. Das Projekt hat mir gezeigt, dass
+Verständnis oft erst durch Ausprobieren und Scheitern entsteht, und dass gute Kommunikation im Team mindestens so wichtig ist wie die technische Umsetzung selbst. Es war
+ebenfalls sehr interessant, dass wir Oliver unsere Fragen  stellen konnten, um Unsicherheit zu beseitigen. Ich freue mich in der Zukunft, mehr über was ich noch nicht beherrsche zu verstehen.  Das beste kommt noch.

@@ -1,0 +1,35 @@
+\section{Anwendung aus Nutzersicht}
+In diesem Abschnitt beschreiben wir wie ein Benutzer die
+Anwendung nutzt.
+\subsection{Login}
+Der Benutzer öffnet die Webseite und sieht das Akkordeon
+mit dem Bereich Anmelden. Er gibt seine E-Mail und sein
+Passwort ein und klickt auf Einloggen. Nach erfolgreichem
+Login ändert sich die Oberfläche. Der Login-Button zeigt 
+jetzt den Namen des Benutzers und es erscheint ein 
+Abmelden-Button.
+\subsection{Kartenansicht öffnen}
+Der Benutzer klickt auf den Bereich Karte. Die Karte wird 
+dann sichtbar und zeigt die aktuelle Position von Schiffen in
+Bremerhaven. Schiff ist als Marker mit einem Popup (Name + MMSI) dargestellt.
+\subsection{Schiffe anzeigen}
+Die Karte aktualisiert sich automatisch jede Sekunde. Schiffe,
+die in den letzten 5 Minuten ein Signal gesendet haben, werden
+als Marker angezeigt. Die Routen der letzten Stunde sind als
+orange Linien sichtbar.
+\subsection{Aktualisierung der Positionen}
+Der Benutzer sieht, wie sich die Marker auf der Karte bewegen,
+wenn neue Positionsdaten eintreffen. Die Routen werden 
+automatisch um neue Punkte ergänzt. Schiffe, die älter als 5 
+Minuten sind, verschwinden von der Karte.
+\subsection{Schiffstabelle nutzen}
+Der Benutzer klickt auf den Bereich Schiffstabelle. Es 
+erscheint eine Tabelle mit allen Schiffen, die aktuell auf der
+Karte sichtbar sind. Die Tabelle zeigt MMSI, Name, Position 
+und letztes Update. Die Tabelle aktualisiert sich automatisch.
+\subsection{Logout}
+Der Benutzer klickt auf Abmelden. Die Seite wird neu geladen
+und der Benutzer sieht wieder das Login-Formular. Karte und 
+Tabelle sind nicht mehr zugänglich.
+
+

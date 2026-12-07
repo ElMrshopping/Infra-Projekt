@@ -1,0 +1,2640 @@
+This is LuaHBTeX, Version 1.18.0 (TeX Live 2025/dev/Debian)  (format=lualatex 2025.3.20)  1 SEP 2026 20:56
+ restricted system commands enabled.
+**hauptdatei.tex
+(./hauptdatei.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
+Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
+Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended 
+collection.
+luaotfload | conf : Root cache directory is "/home/mamsow/.texlive2025/texmf-var
+/luatex-cache/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-res
+olved path "/usr/share/texlive/texmf-dist/tex/luatex/luaotfload/fontloader-2023-
+12-28.lua".
+Lua-only attribute luaotfload@noligature = 1
+luaotfload | init : Context OpenType loader version 3.134
+Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
+Inserting `luaotfload.node_processor' in `hpack_filter'.
+Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
+Inserting `luaotfload.define_font' in `define_font'.
+Lua-only attribute luaotfload_color_attribute = 2
+luaotfload | conf : Root cache directory is "/home/mamsow/.texlive2025/texmf-var
+/luatex-cache/generic/names".
+Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
+Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
+Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
+Inserting `luaotfload.harf.glyphstream' in `glyph_stream_provider'.
+Inserting `luaotfload.harf.finalize_vlist' in `post_linebreak_filter'.
+Inserting `luaotfload.harf.finalize_hlist' in `hpack_filter'.
+Inserting `luaotfload.cleanup_files' in `wrapup_run'.
+Inserting `luaotfload.harf.finalize_unicode' in `finish_pdffile'.
+Inserting `luaotfload.glyphinfo' in `glyph_info'.
+Lua-only attribute luaotfload.letterspace_done = 3
+Inserting `luaotfload.aux.set_sscale_dimens' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_font_index' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.patch_cambria_domh' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
+Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
+Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
+Inserting `tracingstacklevels' in `input_level_string'.
+(/usr/share/texlive/texmf-dist/tex/latex/latex-lab/documentmetadata-support.ltx
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/pdfmanagement-
+testphase.sty
+Package: pdfmanagement-testphase 2025-02-15 v0.96p LaTeX PDF management testpha
+se bundle
+ (/usr/share/texlive/texmf-dist/tex/latex/tagpdf/tagpdf-base.sty
+Package: tagpdf-base 2025-03-05 v0.99o part of tagpdf - provide base, no-op ver
+sions of the user commands 
+\c@g__tag_MCID_abs_int=\count194
+\c@g__tag_struct_abs_int=\count195
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/pdfmanagement-
+testphase.ltx
+File: pdfmanagement-testphase.ltx 2025-02-15 v0.96p PDF management code (testph
+ase)
+\g__pdfmanagement_EmbeddedFiles_int=\count196
+\l__pdfmeta_xmp_indent_int=\count197
+\g_pdffile_embed_pdfa_int=\count198
+\g_pdffile_embed_nonpdfa_int=\count199
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def
+File: l3backend-luatex.def 2024-05-08 L3 backend support: PDF output (LuaTeX)
+\l__color_backend_stack_int=\count266
+Inserting `l3color' in `luaotfload.parse_color'.
+Inserting `l3opacity' in `luaotfload.parse_transparent'.
+\l__pdf_internal_box=\box52
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/l3backend-test
+phase-luatex.def
+File: l3backend-testphase-luatex.def 2025-02-15 LaTeX PDF management testphase 
+bundle backend support:PDFoutput(LuaTeX)
+\l__pdf_backend_tmpa_box=\box53
+\l__pdf_backend_tmpb_box=\box54
+\g__pdf_backend_resourceid_int=\count267
+\g__pdf_backend_name_int=\count268
+\g__pdf_backend_page_int=\count269
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/pdfmanagement-
+firstaid.sty
+Package: pdfmanagement-firstaid 2025-02-15 v0.96p LaTeX PDF management testphas
+e bundle / firstaid-patches
+
+Package pdfmanagement Info: loading pdfmanagement firstaid code for pgf
+
+) (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrartcl.cls
+Document Class: scrartcl 2024/10/24 v3.43 KOMA-Script document class (article)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrkbase.sty
+Package: scrkbase 2024/10/24 v3.43 KOMA-Script package (KOMA-Script-dependent b
+asics and keyval usage)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+Package: scrbase 2024/10/24 v3.43 KOMA-Script package (KOMA-Script-independent 
+basics and keyval usage)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+Package: scrlfile 2024/10/24 v3.43 KOMA-Script package (file load hooks)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+Package: scrlfile-hook 2024/10/24 v3.43 KOMA-Script package (using LaTeX hooks)
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty
+Package: scrlogo 2024/10/24 v3.43 KOMA-Script package (logo)
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+Applying: [2021/05/01] Usage of raw or classic option list on input line 254.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line
+ 370.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/tocbasic.sty
+Package: tocbasic 2024/10/24 v3.43 KOMA-Script package (handling toc-files)
+\scr@dte@tocline@numberwidth=\skip49
+\scr@dte@tocline@numbox=\box55
+)
+Package tocbasic Info: omitting babel extension for `toc'
+(tocbasic)             because of feature `nobabel' available
+(tocbasic)             for `toc' on input line 135.
+Package scrartcl Info: You've used standard option `12pt'.
+(scrartcl)             This is correct!
+(scrartcl)             Internally I'm using `fontsize=12pt'.
+(scrartcl)             If you'd like to set the option with \KOMAoptions,
+(scrartcl)             you'd have to use `fontsize=12pt' there
+(scrartcl)             instead of `12pt', too.
+Class scrartcl Info: File `scrsize12pt.clo' used to setup font sizes on input l
+ine 2466.
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrsize12pt.clo
+File: scrsize12pt.clo 2024/10/24 v3.43 KOMA-Script font size class option (12pt
+)
+luaotfload | db : Font names database loaded from /home/mamsow/.texlive2025/texm
+f-var/luatex-cache/generic/names/luaotfload-names.luc.gz)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/typearea.sty
+Package: typearea 2024/10/24 v3.43 KOMA-Script package (type area)
+\ta@bcor=\skip50
+\ta@div=\count270
+Package typearea Info: You've used standard option `a4paper'.
+(typearea)             This is correct!
+(typearea)             Internally I'm using `paper=a4'.
+(typearea)             If you'd like to set the option with \KOMAoptions,
+(typearea)             you'd have to use `paper=a4' there
+(typearea)             instead of `a4paper', too.
+\ta@hblk=\skip51
+\ta@vblk=\skip52
+\ta@temp=\skip53
+\footheight=\skip54
+Package typearea Info: These are the values describing the layout:
+(typearea)             DIV  = 12
+(typearea)             BCOR = 0.0pt
+(typearea)             \paperwidth      = 597.50793pt
+(typearea)              \textwidth      = 448.13095pt
+(typearea)              DIV departure   = -6%
+(typearea)              \evensidemargin = 2.4185pt
+(typearea)              \oddsidemargin  = 2.4185pt
+(typearea)             \paperheight     = 845.04694pt
+(typearea)              \textheight     = 606.5pt
+(typearea)              \topmargin      = -1.84941pt
+(typearea)              \headheight     = 18.125pt
+(typearea)              \headsep        = 21.75pt
+(typearea)              \topskip        = 12.0pt
+(typearea)              \footskip       = 50.75pt
+(typearea)              \baselineskip   = 14.5pt
+(typearea)              on input line 1802.
+)
+\c@part=\count271
+\c@section=\count272
+\c@subsection=\count273
+\c@subsubsection=\count274
+\c@paragraph=\count275
+\c@subparagraph=\count276
+\scr@dte@section@maxnumwidth=\skip55
+Class scrartcl Info: using compatibility default `runin=bysign'
+(scrartcl)           for `\section on input line 5107.
+Class scrartcl Info: using compatibility default `afterindent=bysign'
+(scrartcl)           for `\section on input line 5107.
+\scr@dte@part@maxnumwidth=\skip56
+Class scrartcl Info: using compatibility default `afterindent=false'
+(scrartcl)           for `\part on input line 5115.
+\scr@dte@subsection@maxnumwidth=\skip57
+Class scrartcl Info: using compatibility default `runin=bysign'
+(scrartcl)           for `\subsection on input line 5125.
+Class scrartcl Info: using compatibility default `afterindent=bysign'
+(scrartcl)           for `\subsection on input line 5125.
+\scr@dte@subsubsection@maxnumwidth=\skip58
+Class scrartcl Info: using compatibility default `runin=bysign'
+(scrartcl)           for `\subsubsection on input line 5135.
+Class scrartcl Info: using compatibility default `afterindent=bysign'
+(scrartcl)           for `\subsubsection on input line 5135.
+\scr@dte@paragraph@maxnumwidth=\skip59
+Class scrartcl Info: using compatibility default `runin=bysign'
+(scrartcl)           for `\paragraph on input line 5146.
+Class scrartcl Info: using compatibility default `afterindent=bysign'
+(scrartcl)           for `\paragraph on input line 5146.
+\scr@dte@subparagraph@maxnumwidth=\skip60
+Class scrartcl Info: using compatibility default `runin=bysign'
+(scrartcl)           for `\subparagraph on input line 5156.
+Class scrartcl Info: using compatibility default `afterindent=bysign'
+(scrartcl)           for `\subparagraph on input line 5156.
+\abovecaptionskip=\skip61
+\belowcaptionskip=\skip62
+\c@pti@nb@sid@b@x=\box56
+Package tocbasic Info: omitting babel extension for `lof'
+(tocbasic)             because of feature `nobabel' available
+(tocbasic)             for `lof' on input line 6337.
+\scr@dte@figure@maxnumwidth=\skip63
+\c@figure=\count277
+Package tocbasic Info: omitting babel extension for `lot'
+(tocbasic)             because of feature `nobabel' available
+(tocbasic)             for `lot' on input line 6353.
+\scr@dte@table@maxnumwidth=\skip64
+\c@table=\count278
+Class scrartcl Info: Redefining `\numberline' on input line 6523.
+\bibindent=\dimen140
+)
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2025/02/11 v3.2a Micro-typographical refinements (RS)
+
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count279
+)
+\MT@toks=\toks18
+\MT@tempbox=\box57
+\MT@count=\count280
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1087.
+LaTeX Info: Redefining \leftprotrusion on input line 1088.
+\MT@prot@toks=\toks19
+LaTeX Info: Redefining \rightprotrusion on input line 1107.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen141
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count281
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-luatex.def
+File: microtype-luatex.def 2025/02/11 v3.2a Definitions specific to luatex (RS)
+
+Lua module: microtype 2025/02/11 v3.2a microtype module.
+Module microtype Info: overwriting function `keepligature' on input line 63
+LaTeX Info: Redefining \lsstyle on input line 779.
+LaTeX Info: Redefining \lslig on input line 779.
+\MT@outer@space=\skip65
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2025/02/11 v3.2a microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen142
+\captionmargin=\dimen143
+\caption@leftmargin=\dimen144
+\caption@rightmargin=\dimen145
+\caption@width=\dimen146
+\caption@indent=\dimen147
+\caption@parindent=\dimen148
+\caption@hangindent=\dimen149
+Package caption Info: KOMA-Script document class detected.
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption-koma.sto
+File: caption-koma.sto 2023/09/08 v2.0e Adaption of the caption package to the 
+KOMA-Script document classes (AR)
+))
+\c@caption@flags=\count282
+\c@continuedfloat=\count283
+Package caption Info: KOMA-Script scrextend package detected.
+\caption@addmargin@hsize=\dimen150
+\caption@addmargin@linewidth=\dimen151
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: luatex.def on input line 106.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def
+File: luatex.def 2024/04/13 v1.2e Graphics/color driver for luatex
+))))
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count284
+\float@exts=\toks20
+\float@box=\box58
+\@float@everytoks=\toks21
+\@floatcapt=\box59
+)
+(/usr/share/texlive/texmf-dist/tex/generic/dirtree/dirtree.sty
+Package: dirtree 2012/12/11 v0.32 package wrapper for dirtree
+
+(/usr/share/texlive/texmf-dist/tex/generic/dirtree/dirtree.tex
+`dirtree' v0.32, 2012/12/11 (jcc)
+\DT@offset=\dimen152
+\DT@width=\dimen153
+\DT@sep=\dimen154
+\DT@all=\dimen155
+\DT@rulewidth=\dimen156
+\DT@dotwidth=\dimen157
+\DTbaselineskip=\dimen158
+\DT@counti=\count285
+\DT@countii=\count286
+\DT@countiii=\count287
+\DT@countiv=\count288
+\DT@indent=\dimen159
+\DT@parskip=\dimen160
+\DT@baselineskip=\dimen161
+)
+File: dirtree.tex 2012/12/11 v0.32 `dirtree' (jcc)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count289
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count290
+)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip66
+\enit@outerparindent=\dimen162
+\enit@toks=\toks22
+\enit@inbox=\box60
+\enit@count@id=\count291
+\enitdp@description=\count292
+)
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjustbox.sty
+Package: adjustbox 2025/02/26 v1.3c Adjusting TeX boxes (trim, clip, ...)
+
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks23
+\XKV@tempa@toks=\toks24
+)
+\XKV@depth=\count293
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjcalc.sty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/trimclip.sty
+Package: trimclip 2025/02/21 v1.2a Trim and clip general TeX material
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+\Gin@req@height=\dimen163
+\Gin@req@width=\dimen164
+)
+(/usr/share/texlive/texmf-dist/tex/latex/collectbox/collectbox.sty
+Package: collectbox 2022/10/17 v0.4c Collect macro arguments as boxes
+\collectedbox=\box61
+)
+\tc@llx=\dimen165
+\tc@lly=\dimen166
+\tc@urx=\dimen167
+\tc@ury=\dimen168
+Package trimclip Info: Using driver 'tc-luatex.def'.
+
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/tc-luatex.def
+File: tc-luatex.def 2025/02/26 v1.1 Clipping driver for luatex
+
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/tc-pdftex.def
+File: tc-pdftex.def 2025/02/26 v2.3 Clipping driver for pdftex
+)))
+\adjbox@Width=\dimen169
+\adjbox@Height=\dimen170
+\adjbox@Depth=\dimen171
+\adjbox@Totalheight=\dimen172
+\adjbox@pwidth=\dimen173
+\adjbox@pheight=\dimen174
+\adjbox@pdepth=\dimen175
+\adjbox@ptotalheight=\dimen176
+
+(/usr/share/texlive/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count294
+)
+(/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box62
+\sift@deathcycles=\count295
+\@vwid@loff=\dimen177
+\@vwid@roff=\dimen178
+))
+(/usr/share/texlive/texmf-dist/tex/latex/tabularray/tabularray.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2025-01-18 L3 programming layer (loader) 
+)
+Package: tabularray 2024-02-16 v2024A Typeset tabulars and arrays with LaTeX3
+\l__tblr_a_int=\count296
+\l__tblr_c_int=\count297
+\l__tblr_r_int=\count298
+\l__tblr_d_dim=\dimen179
+\l__tblr_h_dim=\dimen180
+\l__tblr_o_dim=\dimen181
+\l__tblr_p_dim=\dimen182
+\l__tblr_q_dim=\dimen183
+\l__tblr_r_dim=\dimen184
+\l__tblr_s_dim=\dimen185
+\l__tblr_t_dim=\dimen186
+\l__tblr_v_dim=\dimen187
+\l__tblr_w_dim=\dimen188
+\l__tblr_a_box=\box63
+\l__tblr_b_box=\box64
+\l__tblr_c_box=\box65
+\l__tblr_d_box=\box66
+\g__tblr_table_count_int=\count299
+\c@rownum=\count300
+\c@colnum=\count301
+\c@rowcount=\count302
+\c@colcount=\count303
+\abovesep=\dimen189
+\belowsep=\dimen190
+\leftsep=\dimen191
+\rightsep=\dimen192
+\g_tblr_level_int=\count304
+\g__tblr_data_row_key_count_int=\count305
+\g__tblr_data_column_key_count_int=\count306
+\g__tblr_data_cell_key_count_int=\count307
+\g__tblr_array_int=\count308
+\l__tblr_key_count_int=\count309
+\l__tblr_key_quotient_int=\count310
+\l__tblr_key_quotient_two_int=\count311
+\l__tblr_key_remainder_int=\count312
+\g__tblr_data_str_value_count_int=\count313
+\rulewidth=\dimen193
+\l__tblr_strut_dp_dim=\dimen194
+\l__tblr_strut_ht_dim=\dimen195
+\g__tblr_cell_wd_dim=\dimen196
+\g__tblr_cell_ht_dim=\dimen197
+\g__tblr_cell_head_dim=\dimen198
+\g__tblr_cell_foot_dim=\dimen199
+\l__column_target_dim=\dimen256
+\l__tblr_caption_box=\box67
+\l__tblr_caption_left_box=\box68
+\l__tblr_row_head_box=\box69
+\l__tblr_row_foot_box=\box70
+\l__tblr_row_head_foot_dim=\dimen257
+\tablewidth=\dimen258
+\l__tblr_table_firsthead_box=\box71
+\l__tblr_table_middlehead_box=\box72
+\l__tblr_table_lasthead_box=\box73
+\l__tblr_table_firstfoot_box=\box74
+\l__tblr_table_middlefoot_box=\box75
+\l__tblr_table_lastfoot_box=\box76
+\l__tblr_remain_height_dim=\dimen259
+\l__tblr_long_from_int=\count314
+\l__tblr_long_to_int=\count315
+\l__tblr_curr_i_int=\count316
+\l__tblr_prev_i_int=\count317
+\l__tblr_table_page_int=\count318
+\l__tblr_table_head_box=\box77
+\l__tblr_table_foot_box=\box78
+\l__tblr_table_head_foot_dim=\dimen260
+\l__tblr_table_head_body_foot_dim=\dimen261
+\l__tblr_table_box=\box79
+\l__tblr_table_hlines_box=\box80
+\l__tblr_hline_box=\box81
+\l__tblr_row_box=\box82
+\l__tblr_col_o_wd_dim=\dimen262
+\l__tblr_col_b_wd_dim=\dimen263
+\l__tblr_hline_leftskip_dim=\dimen264
+\l__tblr_hline_rightskip_dim=\dimen265
+\l__tblr_row_ht_dim=\dimen266
+\l__tblr_row_dp_dim=\dimen267
+\l__tblr_row_abovesep_dim=\dimen268
+\l__tblr_row_belowsep_dim=\dimen269
+\l__tblr_row_vlines_box=\box83
+\l__tblr_vline_box=\box84
+\l__tblr_cell_box=\box85
+\l__row_upper_dim=\dimen270
+\l__row_lower_dim=\dimen271
+\l__row_vpace_dim=\dimen272
+\l__tblr_vline_aboveskip_dim=\dimen273
+\l__tblr_vline_belowskip_dim=\dimen274
+\l__tblr_cell_wd_dim=\dimen275
+\l__tblr_cell_ht_dim=\dimen276
+\l__tblr_diag_box=\box86
+)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen277
+\lightrulewidth=\dimen278
+\cmidrulewidth=\dimen279
+\belowrulesep=\dimen280
+\belowbottomsep=\dimen281
+\aboverulesep=\dimen282
+\abovetopsep=\dimen283
+\cmidrulesep=\dimen284
+\cmidrulekern=\dimen285
+\defaultaddspace=\dimen286
+\@cmidla=\count319
+\@cmidlb=\count320
+\@aboverulesep=\dimen287
+\@belowrulesep=\dimen288
+\@thisruleclass=\count321
+\@lastruleclass=\count322
+\@thisrulewidth=\dimen289
+)
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2025/02/14 v25.4 The multilingual framework for pdfLaTeX, LuaLaT
+eX and XeLaTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def
+\bbl@readstream=\read2
+\l@dumylang=\language2
+Package babel Info: Non-standard hyphenation setup on input line 118.
+\l@nohyphenation=\language3
+\l@french=\language4
+\l@schoolfinnish=\language5
+\l@ancientgreek=\language6
+\l@friulan=\language7
+\l@armenian=\language8
+\l@kannada=\language9
+\l@ukenglish=\language10
+\l@romanian=\language11
+\l@hebrew=\language12
+\l@arabic=\language13
+\l@latvian=\language14
+\l@icelandic=\language15
+\l@hindi=\language16
+\l@usenglishmax=\language17
+\l@bokmal=\language18
+\l@polish=\language19
+\l@piedmontese=\language20
+\l@italian=\language21
+\l@catalan=\language22
+\l@afrikaans=\language23
+\l@czech=\language24
+\l@malayalam=\language25
+\l@ukrainian=\language26
+\l@latin=\language27
+\l@oriya=\language28
+\l@basque=\language29
+\l@belarusian=\language30
+\l@indonesian=\language31
+\l@bengali=\language32
+\l@thai=\language33
+\l@irish=\language34
+\l@telugu=\language35
+\l@croatian=\language36
+\l@greek=\language37
+\l@slovak=\language38
+\l@mongolianlmc=\language39
+\l@gujarati=\language40
+\l@turkish=\language41
+\l@pali=\language42
+\l@danish=\language43
+\l@marathi=\language44
+\l@slovenian=\language45
+\l@dutch=\language46
+\l@spanish=\language47
+\l@bulgarian=\language48
+\l@german=\language49
+\l@estonian=\language50
+\l@finnish=\language51
+\l@panjabi=\language52
+\l@liturgicallatin=\language53
+\l@nynorsk=\language54
+\l@vietnamese=\language55
+\l@mongolian=\language56
+\l@swedish=\language57
+\l@georgian=\language58
+\l@hungarian=\language59
+\l@german-x-2024-02-28=\language60
+\l@farsi=\language61
+\l@romansh=\language62
+\l@swissgerman=\language63
+\l@lithuanian=\language64
+\l@esperanto=\language65
+\l@albanian=\language66
+\l@welsh=\language67
+\l@monogreek=\language68
+\l@sanskrit=\language69
+\l@coptic=\language70
+\l@ibycus=\language71
+\l@serbianc=\language72
+\l@churchslavonic=\language73
+\l@kurmanji=\language74
+\l@portuguese=\language75
+\l@galician=\language76
+\l@tamil=\language77
+\l@classiclatin=\language78
+\l@serbian=\language79
+\l@ethiopic=\language80
+\l@pinyin=\language81
+\l@assamese=\language82
+\l@ngerman-x-2024-02-28=\language83
+\l@russian=\language84
+\l@macedonian=\language85
+\l@uppersorbian=\language86
+\l@ngerman=\language87
+\l@turkmen=\language88
+\l@occitan=\language89
+\l@interlingua=\language90
+\babelcatcodetablenum=\catcodetable14
+\bbl@pattcodes=\catcodetable15
+)
+\babel@savecnt=\count323
+\U@D=\dimen290
+\l@unhyphenated=\language91
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/luababel.def
+\bbl@attr@locale=\attribute4
+)
+(/usr/share/texlive/texmf-dist/tex/generic/babel-german/ngerman.ldf
+Language: ngerman 2024/12/10 v2.15 German support for babel (post-1996 orthogra
+phy)
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel-german/ngermanb.ldf
+Language: ngermanb 2024/12/10 v2.15 German support for babel (post-1996 orthogr
+aphy)
+Package babel Info: Making " an active character on input line 122.
+
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/loadhyph/loadhyph-de-1996.
+tex UTF-8 German hyphenation patterns (reformed orthography)
+(/usr/share/texlive/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-de-1996.
+tex
+German Hyphenation Patterns (Reformed Orthography, 2006) `dehyphn-x' 2024-02-28
+ (WL))))))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/de/babel-ngerman.tex
+Package babel Info: Importing font and identification data for ngerman
+(babel)             from babel-de.ini. Reported on input line 11.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/blindtext/blindtext.sty
+Package: blindtext 2012/01/06 V2.0 blindtext-Package
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+)
+\c@blindtext=\count324
+\c@Blindtext=\count325
+\c@blind@countparstart=\count326
+\blind@countxx=\count327
+\blindtext@numBlindtext=\count328
+\blind@countyy=\count329
+\c@blindlist=\count330
+\c@blindlistlevel=\count331
+\c@blindlist@level=\count332
+\blind@listitem=\count333
+\c@blind@listcount=\count334
+\c@blind@levelcount=\count335
+\blind@mathformula=\count336
+\blind@Mathformula=\count337
+\c@blind@randomcount=\count338
+\c@blind@randommax=\count339
+\c@blind@pangramcount=\count340
+\c@blind@pangrammax=\count341
+)
+(/usr/share/texlive/texmf-dist/tex/latex/eurosym/eurosym.sty
+Package: eurosym 1998/08/06 v1.1 European currency symbol ``Euro''
+\@eurobox=\box87
+)
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer-scrpage.sty
+Package: scrlayer-scrpage 2024/10/24 v3.43 KOMA-Script package (end user interf
+ace for scrlayer)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer.sty
+Package: scrlayer 2024/10/24 v3.43 KOMA-Script package (defining layers and pag
+e styles)
+Package scrlayer Info: patching LaTeX kernel macro \pagestyle on input line 218
+2.
+)
+Package scrlayer-scrpage Info: Makeing stand-alone element `pagehead' from
+(scrlayer-scrpage)             alias to `pageheadfoot' on input line 1106.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2024-08-16 L3 Experimental document command parser
+)
+Package: fontspec 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaTeX
+Lua module: fontspec 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaTeX
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+Package: fontspec-luatex 2024/05/11 v2.9e Font selection for XeLaTeX and LuaLaT
+eX
+\l__fontspec_script_int=\count342
+\l__fontspec_language_int=\count343
+\l__fontspec_strnum_int=\count344
+\l__fontspec_tmp_int=\count345
+\l__fontspec_tmpa_int=\count346
+\l__fontspec_tmpb_int=\count347
+\l__fontspec_tmpc_int=\count348
+\l__fontspec_em_int=\count349
+\l__fontspec_emdef_int=\count350
+\l__fontspec_strong_int=\count351
+\l__fontspec_strongdef_int=\count352
+\l__fontspec_tmpa_dim=\dimen291
+\l__fontspec_tmpb_dim=\dimen292
+\l__fontspec_tmpc_dim=\dimen293
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+luaotfload | cache : Lookup cache loaded from /home/mamsow/.texlive2025/texmf-va
+r/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
+
+Package fontspec Info: 
+(fontspec)             Font family 'TeXGyreTermes(0)' created for font 'TeX
+(fontspec)             Gyre Termes' with options [Ligatures=TeX].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Termes:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: <->"name:TeX
+(fontspec)             Gyre
+(fontspec)             Termes:mode=node;script=latn;language=dflt;+tlig;+smcp;"
+
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Termes/B:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Termes/B:mode=node;script=latn;language=dflt;+tlig;+smcp
+;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Termes/I:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Termes/I:mode=node;script=latn;language=dflt;+tlig;+smcp
+;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"name:TeX
+(fontspec)             Gyre
+(fontspec)             Termes/BI:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Termes/BI:mode=node;script=latn;language=dflt;+tlig;+smc
+p;"
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'TeXGyreAdventor(0)' created for font 'TeX
+(fontspec)             Gyre Adventor' with options [Ligatures=TeX].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: <->"name:TeX
+(fontspec)             Gyre
+(fontspec)             Adventor:mode=node;script=latn;language=dflt;+tlig;+smcp
+;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor/B:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/B:mode=node;script=latn;language=dflt;+tlig;+sm
+cp;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"name:TeX Gyre
+(fontspec)             Adventor/I:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/I:mode=node;script=latn;language=dflt;+tlig;+sm
+cp;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"name:TeX
+(fontspec)             Gyre
+(fontspec)             Adventor/BI:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"name:TeX Gyre
+(fontspec)             Adventor/BI:mode=node;script=latn;language=dflt;+tlig;+s
+mcp;"
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/floatflt/floatflt.sty
+Package: floatflt 1997/07/16 v. 1.31
+\c@OptionTest=\count353
+\figbox=\box88
+\tabbox=\box89
+\pagebox=\box90
+\ffigcount=\count354
+\ftabcount=\count355
+\fftest=\count356
+\hangcount=\count357
+\nosuccesstryfig=\count358
+\nosuccesstrytab=\count359
+\figgutter=\dimen294
+\tabgutter=\dimen295
+\htdone=\dimen296
+\pageht=\dimen297
+\startpageht=\dimen298
+\tabbredd=\dimen299
+\floatfltwidth=\dimen300
+\fltitemwidth=\dimen301
+\outputpretest=\toks25
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks26
+\pgfutil@tempdima=\dimen302
+\pgfutil@tempdimb=\dimen303
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box91
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks27
+\pgfkeys@temptoks=\toks28
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex
+\pgfkeys@tmptoks=\toks29
+))
+\pgf@x=\dimen304
+\pgf@y=\dimen305
+\pgf@xa=\dimen306
+\pgf@ya=\dimen307
+\pgf@xb=\dimen308
+\pgf@yb=\dimen309
+\pgf@xc=\dimen310
+\pgf@yc=\dimen311
+\pgf@xd=\dimen312
+\pgf@yd=\dimen313
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count360
+\c@pgf@countb=\count361
+\c@pgf@countc=\count362
+\c@pgf@countd=\count363
+\t@pgf@toka=\toks30
+\t@pgf@tokb=\toks31
+\t@pgf@tokc=\toks32
+\pgf@sys@id@count=\count364
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-luatex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+File: pgfsys-luatex.def 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count365
+\pgfsyssoftpath@bigbuffer@items=\count366
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: luatex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/xcolor-patches
+-tmp-ltx.sty
+Package: xcolor-patches-tmp-ltx 2025-02-15 v0.96p patch xcolor for l3color
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen314
+\pgfmath@count=\count367
+\pgfmath@box=\box92
+\pgfmath@toks=\toks33
+\pgfmath@stack@operand=\toks34
+\pgfmath@stack@operation=\toks35
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count368
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen315
+\pgf@picmaxx=\dimen316
+\pgf@picminy=\dimen317
+\pgf@picmaxy=\dimen318
+\pgf@pathminx=\dimen319
+\pgf@pathmaxx=\dimen320
+\pgf@pathminy=\dimen321
+\pgf@pathmaxy=\dimen322
+\pgf@xx=\dimen323
+\pgf@xy=\dimen324
+\pgf@yx=\dimen325
+\pgf@yy=\dimen326
+\pgf@zx=\dimen327
+\pgf@zy=\dimen328
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen329
+\pgf@path@lasty=\dimen330
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen331
+\pgf@shorten@start@additional=\dimen332
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box93
+\pgf@hbox=\box94
+\pgf@layerbox@main=\box95
+\pgf@picture@serial@count=\count369
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen333
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen334
+\pgf@pt@y=\dimen335
+\pgf@pt@temp=\dimen336
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen337
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen338
+\pgf@sys@shading@range@num=\count370
+\pgf@shadingcount=\count371
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box96
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box97
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen339
+\pgf@nodesepend=\dimen340
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen341
+\pgffor@skip=\dimen342
+\pgffor@stack=\toks36
+\pgffor@toks=\toks37
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count372
+\pgfplotmarksize=\dimen343
+)
+\tikz@lastx=\dimen344
+\tikz@lasty=\dimen345
+\tikz@lastxsaved=\dimen346
+\tikz@lastysaved=\dimen347
+\tikz@lastmovetox=\dimen348
+\tikz@lastmovetoy=\dimen349
+\tikzleveldistance=\dimen350
+\tikzsiblingdistance=\dimen351
+\tikz@figbox=\box98
+\tikz@figbox@bg=\box99
+\tikz@tempbox=\box100
+\tikz@tempbox@bg=\box101
+\tikztreelevel=\count373
+\tikznumberofchildren=\count374
+\tikznumberofcurrentchild=\count375
+\tikz@fig@count=\count376
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count377
+\pgfmatrixcurrentcolumn=\count378
+\pgf@matrix@numberofcolumns=\count379
+)
+\tikz@expandcount=\count380
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.code.
+tex
+File: pgflibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\arrowsize=\dimen352
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarymath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryfpu.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+))
+\tikz@math@for@depth=\count381
+\tikz@math@dimen=\dimen353
+\tikz@math@toks=\toks38
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/circuitikz/circuitikz.sty
+Package: circuitikz 2025/01/10{} The CircuiTikz circuit drawing package version
+ 1.7.1
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex
+File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowinset=\dimen354
+\pgfarrowlength=\dimen355
+\pgfarrowwidth=\dimen356
+\pgfarrowlinewidth=\dimen357
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybending.code.tex
+File: tikzlibrarybending.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulebending.code.te
+x
+File: pgfmodulebending.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulenonlineartransf
+ormations.code.tex
+File: pgfmodulenonlineartransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgftransformnonlinearflatness=\dimen358
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibrarycurvilinear.
+code.tex
+File: pgflibrarycurvilinear.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@curvilinear@time@a=\dimen359
+\pgf@curvilinear@length@a=\dimen360
+\pgf@curvilinear@length@b=\dimen361
+\pgf@curvilinear@length@c=\dimen362
+\pgf@curvilinear@length@d=\dimen363
+)
+\pgf@arrows@the@rigidity=\dimen364
+))
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcirc.defines.tex
+\pgf@circ@count@a=\count382
+\pgf@circ@count@b=\count383
+\pgf@circ@count@c=\count384
+\pgf@circ@res@up=\dimen365
+\pgf@circ@res@down=\dimen366
+\pgf@circ@res@zero=\dimen367
+\pgf@circ@res@left=\dimen368
+\pgf@circ@res@right=\dimen369
+\pgf@circ@res@other=\dimen370
+\pgf@circ@res@step=\dimen371
+\pgf@circ@res@temp=\dimen372
+\pgf@circ@Rlen=\dimen373
+\pgf@circ@scaled@Rlen=\dimen374
+\pgfstartlinewidth=\dimen375
+)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircutils.tex
+\ctikz@scratchbox=\box102
+)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircpath.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircshapes.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircmonopoles.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircbipoles.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcirctripoles.tex
+\pgf@circ@res@count=\count385
+)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircquadpoles.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircmultipoles.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcirclabel.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircvoltage.tex
+\pgfcirc@labelshift=\dimen376
+)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcirccurrent.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/circuitikz/pgfcircflow.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/siunitx/siunitx.sty
+Package: siunitx 2025-02-27 v3.4.6 A comprehensive (SI) units package
+\l__siunitx_number_uncert_offset_int=\count386
+\l__siunitx_number_exponent_fixed_int=\count387
+\l__siunitx_number_min_decimal_int=\count388
+\l__siunitx_number_min_integer_int=\count389
+\l__siunitx_number_round_precision_int=\count390
+\l__siunitx_number_lower_threshold_int=\count391
+\l__siunitx_number_upper_threshold_int=\count392
+\l__siunitx_number_group_first_int=\count393
+\l__siunitx_number_group_size_int=\count394
+\l__siunitx_number_group_minimum_int=\count395
+\l__siunitx_angle_tmp_dim=\dimen377
+\l__siunitx_angle_marker_box=\box103
+\l__siunitx_angle_unit_box=\box104
+\l__siunitx_compound_count_int=\count396
+
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations.sty
+Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
+ (CN)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+\pdftexcmds@toks=\toks39
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks40
+\ex@=\dimen378
+))
+\l__siunitx_table_tmp_box=\box105
+\l__siunitx_table_tmp_dim=\dimen379
+\l__siunitx_table_column_width_dim=\dimen380
+\l__siunitx_table_integer_box=\box106
+\l__siunitx_table_decimal_box=\box107
+\l__siunitx_table_uncert_box=\box108
+\l__siunitx_table_before_box=\box109
+\l__siunitx_table_after_box=\box110
+\l__siunitx_table_before_dim=\dimen381
+\l__siunitx_table_carry_dim=\dimen382
+\l__siunitx_unit_tmp_int=\count397
+\l__siunitx_unit_position_int=\count398
+\l__siunitx_unit_total_int=\count399
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
+\col@sep=\dimen383
+\ar@mcellbox=\box111
+\extrarowheight=\dimen384
+\NC@list=\toks41
+\extratabsurround=\skip67
+\backup@length=\skip68
+\ar@cellbox=\box112
+))
+
+Package siunitx Info: Option "detect-all" has been deprecated in this release.
+(siunitx)             
+(siunitx)             Use "mode = match, propagate-math-font = true,
+(siunitx)             reset-math-version = false, reset-text-family = false,
+(siunitx)             reset-text-series = false, reset-text-shape = false,
+(siunitx)             text-family-to-math = true, text-series-to-math = true"
+(siunitx)             as a replacement.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/pagecolor/pagecolor.sty
+Package: pagecolor 2025-01-28 v1.2d Provides thepagecolor (HMM)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+\scr@dte@chapter@maxnumwidth=\skip69
+
+(/usr/share/texlive/texmf-dist/tex/latex/minted/minted.sty
+Package: minted 2025/03/06 v3.6.0 Yet another Pygments shim for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/catchfile/catchfile.sty
+Package: catchfile 2019/12/09 v1.8 Catch the contents of a file (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/etexcmds/etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/fvextra/fvextra.sty
+Package: fvextra 2025/03/04 v1.12.0 fvextra - extensions and patches for fancyv
+rb
+
+(/usr/share/texlive/texmf-dist/tex/latex/fancyvrb/fancyvrb.sty
+Package: fancyvrb 2024/01/20 4.5c verbatim text (tvz,hv)
+\FV@CodeLineNo=\count400
+\FV@InFile=\read4
+\FV@TabBox=\box113
+\c@FancyVerbLine=\count401
+\FV@StepNumber=\count402
+\FV@OutFile=\write4
+)
+(/usr/share/texlive/texmf-dist/tex/latex/upquote/upquote.sty
+Package: upquote 2012/04/19 v1.3 upright-quote and grave-accent glyphs in verba
+tim
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+))
+(/usr/share/texlive/texmf-dist/tex/latex/lineno/lineno.sty
+Package: lineno 2025/01/29 line numbers on paragraphs v5.4
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+))
+\linenopenalty=\count403
+\output=\toks42
+\linenoprevgraf=\count404
+\linenumbersep=\dimen385
+\linenumberwidth=\dimen386
+\c@linenumber=\count405
+\c@pagewiselinenumber=\count406
+\c@LN@truepage=\count407
+\c@internallinenumber=\count408
+\c@internallinenumbers=\count409
+\quotelinenumbersep=\dimen387
+\bframerule=\dimen388
+\bframesep=\dimen389
+\bframebox=\box114
+LaTeX Info: Redefining \\ on input line 3187.
+)
+\c@FancyVerbWriteLine=\count410
+\c@FancyVerbBufferLine=\count411
+\c@FV@TrueTabGroupLevel=\count412
+\c@FV@TrueTabCounter=\count413
+\FV@TabBox@Group=\box115
+\FV@bgcolorstructbox=\box116
+\FV@TmpLength=\skip70
+\c@FV@HighlightLinesStart=\count414
+\c@FV@HighlightLinesStop=\count415
+\FV@LoopCount=\count416
+\FV@NCharsBox=\box117
+\FV@BreakIndent=\dimen390
+\FV@BreakIndentNChars=\count417
+\FV@BreakSymbolSepLeft=\dimen391
+\FV@BreakSymbolSepLeftNChars=\count418
+\FV@BreakSymbolSepRight=\dimen392
+\FV@BreakSymbolSepRightNChars=\count419
+\FV@BreakSymbolIndentLeft=\dimen393
+\FV@BreakSymbolIndentLeftNChars=\count420
+\FV@BreakSymbolIndentRight=\dimen394
+\FV@BreakSymbolIndentRightNChars=\count421
+\c@FancyVerbLineBreakLast=\count422
+\FV@LineBox=\box118
+\FV@LineIndentBox=\box119
+\c@FV@BreakBufferDepth=\count423
+\FV@LineWidth=\dimen395
+)
+(/usr/share/texlive/texmf-dist/tex/latex/latex2pydata/latex2pydata.sty
+Package: latex2pydata 2025/03/03 v0.5.0 latex2pydata - write data to file in Py
+thon literal format
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgfopts/pgfopts.sty
+Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
+\pgfopts@list@add@a@toks=\toks43
+\pgfopts@list@add@b@toks=\toks44
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/newfloat/newfloat.sty
+Package: newfloat 2023/10/01 v1.2 Defining new floating environments (AR)
+)
+\c@minted@FancyVerbLineTemp=\count424
+Package newfloat Info: New float `listing' with options `fileext=lol,placement=
+tbp' on input line 1939.
+\c@listing=\count425
+Package newfloat Info: float type `listing'=4 on input line 1939.
+Package tocbasic Info: setting babel extension for `lol' on input line 1939.
+Package caption Info: New subtype `sublisting' on input line 1939.
+\c@sublisting=\count426
+)
+(/usr/share/texlive/texmf-dist/tex/latex/chngcntr/chngcntr.sty
+Package: chngcntr 2018/04/09 v1.1a change counter resetting
+Package chngcntr Info: \counterwithout already defined.
+(chngcntr)             Quitting chngcntr on input line 21.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2024-10-27 v4.22 Multi-page Table package (DPC)
+\LTleft=\skip71
+\LTright=\skip72
+\LTpre=\skip73
+\LTpost=\skip74
+\LTchunksize=\count427
+\LTcapwidth=\dimen396
+\LT@head=\box120
+\LT@firsthead=\box121
+\LT@foot=\box122
+\LT@lastfoot=\box123
+\LT@gbox=\box124
+\LT@cols=\count428
+\LT@rows=\count429
+\c@LT@tables=\count430
+\c@LT@chunks=\count431
+\LT@p@ftn=\toks45
+)
+Class scrartcl Info: longtable captions redefined on input line 169.
+
+(/usr/share/texlive/texmf-dist/tex/latex/acro/acro.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+Package: l3keys2e 2024-08-16 LaTeX2e option processing using LaTeX3 keys
+)
+Package: acro 2022/04/01 v3.8 typeset acronyms and other abbreviations (CN)
+\l__acro_tmpa_int=\count432
+\l__acro_tmpb_int=\count433
+\l__acro_tmpc_int=\count434
+\l__acro_tmpd_int=\count435
+Loading module `base' ...
+Loading module `interface' ...
+Loading module `aux' ...
+Loading module `properties' ...
+Loading module `acronyms' ...
+Loading module `formatting' ...
+Loading module `ppfixes' ...
+Loading module `tools' ...
+\l__acro_minimal_usage_int=\count436
+\l__acro_nest_int=\count437
+\g_acro_barrier_int=\count438
+\g_acro_barrier_total_int=\count439
+Loading module `commands' ...
+\l_acro_nest_level_int=\count440
+Loading module `templates' ...
+Loading module `list' ...
+Loading module `pages' ...
+\l__acro_pages_seq_threshold_int=\count441
+Loading module `locale' ...
+Loading module `pdfsupport' ...
+Loading module `patch' ...
+Loading module `definitions' ...
+Loading module `upgrade' ...
+)
+\acroshortwidth=\skip75
+
+(./src/basic_structure/abkuerzungen.tex
+\c@g@acro@eugh@int=\count442
+\c@g@acro@eu@int=\count443
+\c@g@acro@https@int=\count444
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-11-05 v7.01l Hypertext links for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count445
+)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen397
+\Hy@linkcounter=\count446
+\Hy@pagecounter=\count447
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-11-05 v7.01l Hyperref: PDFDocEncoding definition (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count448
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-11-05 v7.01l Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 4040
+.
+Package hyperref Info: Option `hyperfootnotes' set `false' on input line 4040.
+Package hyperref Info: Option `hypertexnames' set `false' on input line 4040.
+Package hyperref Info: Hyper figures OFF on input line 4157.
+Package hyperref Info: Link nesting OFF on input line 4162.
+Package hyperref Info: Hyper index ON on input line 4165.
+Package hyperref Info: Plain pages OFF on input line 4172.
+Package hyperref Info: Backreferencing OFF on input line 4177.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4424.
+\c@Hy@tempcnt=\count449
+LaTeX Info: Redefining \url on input line 4763.
+\XeTeXLinkMargin=\dimen398
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count450
+\Field@Width=\dimen399
+\Fld@charsize=\dimen400
+Package hyperref Info: Hyper figures OFF on input line 6042.
+Package hyperref Info: Link nesting OFF on input line 6047.
+Package hyperref Info: Hyper index ON on input line 6050.
+Package hyperref Info: backreferencing OFF on input line 6057.
+Package hyperref Info: Link coloring OFF on input line 6062.
+Package hyperref Info: Link coloring with OCG OFF on input line 6067.
+Package hyperref Info: PDF/A mode OFF on input line 6072.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count451
+\c@Item=\count452
+)
+Package hyperref Info: Driver (custom): hgeneric-testphase.
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/hgeneric-testp
+hase.def
+File: hgeneric-testphase.def 2025-02-15 v0.96p generic Hyperref driver for the 
+LaTeX PDF management testphase bundle
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/hyperref-color
+schemes.def)
+LaTeX Info: Redefining \href on input line 275.
+LaTeX Info: Redefining \url on input line 361.
+\l__hyp_tmpa_box=\box125
+\l__hyp_tmpa_int=\count453
+\l__hyp_dest_box=\box126
+\g__hyp_linknestlevel_int=\count454
+\HyAnn@Count=\count455
+\Fld@listcount=\count456
+\Hy@SectionHShift=\skip76
+LaTeX Info: Redefining \Hy__hypSectionAnchor on input line 3559.
+) (/usr/share/texlive/texmf-dist/tex/latex/bookmark/bookmark.sty
+Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
+File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO
+)
+\BKM@id=\count457
+))
+(/usr/share/texlive/texmf-dist/tex/latex/subfiles/subfiles.sty
+Package: subfiles 2020/11/14 v2.2 Multi-file projects (package)
+
+(/usr/share/texlive/texmf-dist/tex/latex/import/import.sty
+Package: import 2020/04/01  v 6.2
+))
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty
+Package: csquotes 2024-04-04 v5.2o context-sensitive quotations (JAW)
+\csq@reset=\count458
+\csq@gtype=\count459
+\csq@glevel=\count460
+\csq@qlevel=\count461
+\csq@maxlvl=\count462
+\csq@tshold=\count463
+\csq@ltx@everypar=\toks46
+
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.def
+File: csquotes.def 2024-04-04 v5.2o csquotes generic definitions (JAW)
+)
+Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
+Package csquotes Info: ... configuration file loaded successfully.
+
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.cfg
+File: csquotes.cfg 
+))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2024/03/21 v3.20 programmable bibliographies (PK/MW)
+
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count464
+
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+))
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\c@tabx@nest=\count465
+\c@listtotal=\count466
+\c@listcount=\count467
+\c@liststart=\count468
+\c@liststop=\count469
+\c@citecount=\count470
+\c@citetotal=\count471
+\c@multicitecount=\count472
+\c@multicitetotal=\count473
+\c@instcount=\count474
+\c@maxnames=\count475
+\c@minnames=\count476
+\c@maxitems=\count477
+\c@minitems=\count478
+\c@citecounter=\count479
+\c@maxcitecounter=\count480
+\c@savedcitecounter=\count481
+\c@uniquelist=\count482
+\c@uniquename=\count483
+\c@refsection=\count484
+\c@refsegment=\count485
+\c@maxextratitle=\count486
+\c@maxextratitleyear=\count487
+\c@maxextraname=\count488
+\c@maxextradate=\count489
+\c@maxextraalpha=\count490
+\c@abbrvpenalty=\count491
+\c@highnamepenalty=\count492
+\c@lownamepenalty=\count493
+\c@maxparens=\count494
+\c@parenlevel=\count495
+\blx@tempcnta=\count496
+\blx@tempcntb=\count497
+\blx@tempcntc=\count498
+\c@blx@maxsection=\count499
+\blx@maxsegment@0=\count500
+\blx@notetype=\count501
+\blx@parenlevel@text=\count502
+\blx@parenlevel@foot=\count503
+\blx@sectionciteorder@0=\count504
+\blx@sectionciteorderinternal@0=\count505
+\blx@entrysetcounter=\count506
+\blx@biblioinstance=\count507
+\labelnumberwidth=\skip77
+\labelalphawidth=\skip78
+\biblabelsep=\skip79
+\bibitemsep=\skip80
+\bibnamesep=\skip81
+\bibinitsep=\skip82
+\bibparsep=\skip83
+\bibhang=\skip84
+\blx@bcfin=\read5
+\blx@bcfout=\write5
+\blx@langwohyphens=\language92
+\c@mincomprange=\count508
+\c@maxcomprange=\count509
+\c@mincompwidth=\count510
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2024/03/21 v3.20 biblatex datamodel (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'ieee.dbx' not found.
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count511
+\c@savedafterword=\count512
+\c@annotator=\count513
+\c@savedannotator=\count514
+\c@author=\count515
+\c@savedauthor=\count516
+\c@bookauthor=\count517
+\c@savedbookauthor=\count518
+\c@commentator=\count519
+\c@savedcommentator=\count520
+\c@editor=\count521
+\c@savededitor=\count522
+\c@editora=\count523
+\c@savededitora=\count524
+\c@editorb=\count525
+\c@savededitorb=\count526
+\c@editorc=\count527
+\c@savededitorc=\count528
+\c@foreword=\count529
+\c@savedforeword=\count530
+\c@holder=\count531
+\c@savedholder=\count532
+\c@introduction=\count533
+\c@savedintroduction=\count534
+\c@namea=\count535
+\c@savednamea=\count536
+\c@nameb=\count537
+\c@savednameb=\count538
+\c@namec=\count539
+\c@savednamec=\count540
+\c@translator=\count541
+\c@savedtranslator=\count542
+\c@shortauthor=\count543
+\c@savedshortauthor=\count544
+\c@shorteditor=\count545
+\c@savedshorteditor=\count546
+\c@labelname=\count547
+\c@savedlabelname=\count548
+\c@institution=\count549
+\c@savedinstitution=\count550
+\c@lista=\count551
+\c@savedlista=\count552
+\c@listb=\count553
+\c@savedlistb=\count554
+\c@listc=\count555
+\c@savedlistc=\count556
+\c@listd=\count557
+\c@savedlistd=\count558
+\c@liste=\count559
+\c@savedliste=\count560
+\c@listf=\count561
+\c@savedlistf=\count562
+\c@location=\count563
+\c@savedlocation=\count564
+\c@organization=\count565
+\c@savedorganization=\count566
+\c@origlocation=\count567
+\c@savedoriglocation=\count568
+\c@origpublisher=\count569
+\c@savedorigpublisher=\count570
+\c@publisher=\count571
+\c@savedpublisher=\count572
+\c@language=\count573
+\c@savedlanguage=\count574
+\c@origlanguage=\count575
+\c@savedoriglanguage=\count576
+\c@pageref=\count577
+\c@savedpageref=\count578
+\shorthandwidth=\skip85
+\shortjournalwidth=\skip86
+\shortserieswidth=\skip87
+\shorttitlewidth=\skip88
+\shortauthorwidth=\skip89
+\shorteditorwidth=\skip90
+\locallabelnumberwidth=\skip91
+\locallabelalphawidth=\skip92
+\localshorthandwidth=\skip93
+\localshortjournalwidth=\skip94
+\localshortserieswidth=\skip95
+\localshorttitlewidth=\skip96
+\localshortauthorwidth=\skip97
+\localshorteditorwidth=\skip98
+Package biblatex Info: Trying to load enhanced support for Unicode engines...
+Package biblatex Info: ... file 'blx-unicode.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-unicode.def)
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
+\c@textcitecount=\count579
+\c@textcitetotal=\count580
+\c@textcitemaxnames=\count581
+\c@biburlbigbreakpenalty=\count582
+\c@biburlbreakpenalty=\count583
+\c@biburlnumpenalty=\count584
+\c@biburlucpenalty=\count585
+\c@biburllcpenalty=\count586
+\biburlbigskip=\muskip18
+\biburlnumskip=\muskip19
+\biburlucskip=\muskip20
+\biburllcskip=\muskip21
+\c@smartand=\count587
+)
+Package biblatex Info: Trying to load bibliography style 'ieee'...
+Package biblatex Info: ... file 'ieee.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex-ieee/ieee.bbx
+File: ieee.bbx 2025-01-15 v1.4c biblatex bibliography style
+Package biblatex Info: Trying to load bibliography style 'numeric-comp'...
+Package biblatex Info: ... file 'numeric-comp.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric-comp.bbx
+File: numeric-comp.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'numeric'...
+Package biblatex Info: ... file 'numeric.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+File: numeric.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count588
+\c@bbx:relatedtotal=\count589
+))))
+Package biblatex Info: Trying to load citation style 'ieee'...
+Package biblatex Info: ... file 'ieee.cbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex-ieee/ieee.cbx
+File: ieee.cbx 2025-01-15 v1.4c biblatex citation style
+Package biblatex Info: Trying to load citation style 'numeric-verb'...
+Package biblatex Info: ... file 'numeric-verb.cbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/cbx/numeric-verb.cbx
+File: numeric-verb.cbx 2024/03/21 v3.20 biblatex citation style (PK/MW)
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\smartcites'.
+Package biblatex Info: Redefining '\textcites'.
+))
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: LuaTeX detected.
+(biblatex)             Assuming input encoding 'utf8'.
+Package biblatex Info: Document encoding is UTF8 ....
+Package biblatex Info: ... and expl3
+(biblatex)             2025-01-18 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
+Package: blx-case-expl3 2024/03/21 v3.20 expl3 case changing code for biblatex
+))
+Package csquotes Info: Checking for multilingual support...
+Package csquotes Info: ... found 'babel' package.
+Package csquotes Info: Adjusting default style.
+Package csquotes Info: Redefining alias 'default' -> 'ngerman'.
+
+(./hauptdatei.aux)
+\openout1 = hauptdatei.aux
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 330.
+LaTeX Font Info:    ... okay on input line 330.
+Package microtype Info: Patching varwidth to enable character protrusion.
+\MT@vwid@leftmargin=\dimen401
+\MT@vwid@rightmargin=\dimen402
+LaTeX Info: Redefining \microtypecontext on input line 330.
+Package microtype Info: Applying patch `item' on input line 330.
+Package microtype Info: Applying patch `toc' on input line 330.
+Package microtype Info: Applying patch `eqnum' on input line 330.
+Package microtype Info: Applying patch `footnote' on input line 330.
+Package microtype Info: Applying patch `verbatim' on input line 330.
+LaTeX Info: Redefining \microtypesetup on input line 330.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+LaTeX Info: Redefining \showhyphens on input line 330.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of spacing.
+Package microtype Info: No adjustment of kerning.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `TeXGyreTermes' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: floatflt package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: longtable package is loaded.
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: End \AtBeginDocument code.
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count590
+\scratchdimen=\dimen403
+\scratchbox=\box127
+\nofMPsegments=\count591
+\nofMParguments=\count592
+\everyMPshowfont=\toks47
+\MPscratchCnt=\count593
+\MPscratchDim=\dimen404
+\MPnumerator=\count594
+\makeMPintoPDFobject=\count595
+\everyMPtoPDFconversion=\toks48
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+(/usr/share/texlive/texmf-dist/tex/latex/ninecolors/ninecolors.sty
+Package: ninecolors 2022-02-13 v2022D Select colors with proper color contrast
+)
+
+Package fontspec Info: 
+(fontspec)             Adjusting the maths setup (use [no-math] to avoid
+(fontspec)             this).
+
+\symlegacymaths=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 330.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 330.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 330.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 330.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 330.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 330.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 330.
+LaTeX Font Info:    Redeclaring math accent \check on input line 330.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 330.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 330.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \colon on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 330.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 330.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 330.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 330.
+
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> TU/TeXGyreTermes(0)/m/n on input line 3
+30.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 330.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> TU/TeXGyreTermes(0)/m/n on input line 
+330.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  TU/TeXGyreTermes(0)/m/n --> TU/TeXGyreTermes(0)/m/n on 
+input line 330.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> TU/TeXGyreTermes(0)/m/it on input line
+ 330.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> TU/TeXGyreTermes(0)/b/n on input line 
+330.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/TeXGyreAdventor(0)/m/n on input lin
+e 330.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 330.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  TU/TeXGyreTermes(0)/m/n --> TU/TeXGyreTermes(0)/b/n on 
+input line 330.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> TU/TeXGyreTermes(0)/b/it on input lin
+e 330.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> TU/TeXGyreAdventor(0)/b/n on input li
+ne 330.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 330.
+
+(/usr/share/texlive/texmf-dist/tex/latex/translations/translations-basic-dictio
+nary-german.trsl
+File: translations-basic-dictionary-german.trsl (german translation file `trans
+lations-basic-dictionary')
+)
+Package translations Info: loading dictionary `translations-basic-dictionary' f
+or `german'. on input line 330.
+Package newfloat Info: `float' package detected.
+Package hyperref Info: Link coloring OFF on input line 330.
+Package biblatex Info: Trying to load language 'ngerman'...
+Package biblatex Info: ... file 'ngerman.lbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/ngerman.lbx
+File: ngerman.lbx 2024/03/21 v3.20 biblatex localization (PK/MW)
+Package biblatex Info: Trying to load language 'german'...
+Package biblatex Info: ... file 'german.lbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/german.lbx
+File: german.lbx 2024/03/21 v3.20 biblatex localization (PK/MW)
+)
+Package biblatex Info: Trying to load language 'german'...
+Package biblatex Info: ... file 'german.lbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/german.lbx
+File: german.lbx 2024/03/21 v3.20 biblatex localization (PK/MW)
+))
+Package biblatex Info: LuaTeX detected.
+(biblatex)             Assuming input encoding 'utf8'.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+
+\openout5 = hauptdatei.bcf
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'hauptdatei.bbl' not found.
+
+No file hauptdatei.bbl.
+Package biblatex Info: Reference section=0 on input line 330.
+Package biblatex Info: Reference segment=0 on input line 330.
+<<sRGB.icc>> (./src/basic_structure/trennung.tex)
+(./src/basic_structure/deckblatt.tex
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `TeXGyreAdventor' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+<src/abbildungen/logoneu.png, id=9, 139.9629pt x 54.9252pt>
+File: src/abbildungen/logoneu.png Graphic file (type png)
+<use src/abbildungen/logoneu.png>
+Package luatex.def Info: src/abbildungen/logoneu.png  used on input line 8.
+(luatex.def)             Requested size: 268.8813pt x 105.53476pt.
+
+Overfull \hbox (1.86905pt too wide) in paragraph at lines 22--22
+ []| 
+ []
+
+
+Overfull \hbox (1.86905pt too wide) in paragraph at lines 28--28
+ []| 
+ []
+
+> Step: init table outer spec.
+> Step: parse table options.
+> Step: split table.
+> Step: init table inner spec.
+> Step: parse table inner spec.
+> Step: execute table commands.
+> Step: calculate cell and line sizes.
+> Step: build the whole table.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 58.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 58.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+))
+Underfull \hbox (badness 10000) in paragraph at lines 58--356
+
+ []
+
+
+
+[1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}<./src/abbildungen/logoneu.pn
+g>]
+Package tocbasic Info: character protrusion at toc deactivated on input line 36
+9.
+ (./hauptdatei.toc
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+
+[2]
+
+[3])
+\tf@toc=\write6
+
+\openout6 = hauptdatei.toc
+
+
+[4] (./src/einleitung_anforderungen/einleitung.tex)
+(./src/einleitung_anforderungen/anforderungen.tex
+
+LaTeX Font Info:    Font shape `TU/TeXGyreTermes(0)/m/sl' in size <12> not avai
+lable
+(Font)              Font shape `TU/TeXGyreTermes(0)/m/it' tried instead on inpu
+t line 1.
+[5]
+
+[6]
+
+[7]) (./src/einleitung_anforderungen/ablaufumgebung.tex
+Underfull \hbox (badness 10000) in paragraph at lines 72--1
+
+ []
+
+
+
+[8]
+
+[9])
+
+[10] (./src/technologie.tex
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <12> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 23.
+
+
+[11]
+<src/abbildungen/requestflow.png, id=355, 685.05937pt x 611.28375pt>
+File: src/abbildungen/requestflow.png Graphic file (type png)
+<use src/abbildungen/requestflow.png>
+Package luatex.def Info: src/abbildungen/requestflow.png  used on input line 54
+.
+(luatex.def)             Requested size: 358.50612pt x 319.90276pt.
+
+
+[12]
+
+[13<./src/abbildungen/requestflow.png>]
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <14.4> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 71.
+
+
+[14]
+<src/abbildungen/dom_baumstruktur.png, id=376, 705.38531pt x 613.54219pt>
+File: src/abbildungen/dom_baumstruktur.png Graphic file (type png)
+<use src/abbildungen/dom_baumstruktur.png>
+Package luatex.def Info: src/abbildungen/dom_baumstruktur.png  used on input li
+ne 99.
+(luatex.def)             Requested size: 358.50612pt x 311.82576pt.
+
+
+[15]
+
+[16<./src/abbildungen/dom_baumstruktur.png>]
+Overfull \hbox (17.13036pt too wide) in paragraph at lines 119--121
+\TU/TeXGyreTermes(0)/m/n/12 iden-ti-fi-ziert über die ein-deu-ti-ge \TU/lmtt/m
+/n/12 mmsi\TU/TeXGyreTermes(0)/m/n/12 , er-zeu-gen wir ei-nen \TU/lmtt/m/n/12 L.
+marker \TU/TeXGyreTermes(0)/m/n/12 mit Popup-Informationen
+ []
+
+
+Overfull \hbox (10.19717pt too wide) in paragraph at lines 134--136
+[]\TU/TeXGyreTermes(0)/b/n/12 Kon-ti-nu-ier-li-ches Daten-Streaming (\TU/lmtt/b
+/n/12 ncat\TU/TeXGyreTermes(0)/b/n/12 ): \TU/TeXGyreTermes(0)/m/n/12 Mit dem Be-
+fehl \TU/lmtt/m/n/12 ncat --recv-only --exec
+ []
+
+
+
+[17]) (./src/git.tex
+Underfull \hbox (badness 10000) in paragraph at lines 12--13
+[]|\TU/TeXGyreTermes(0)/m/n/12 In-dex.html er-stellt: Web-sei-te mit
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--16
+[]|\TU/TeXGyreTermes(0)/m/n/12 Schiffs-ta-bel-le als drit-te Akkordeon-
+ []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (./src/latGit.tex
+
+[18]
+
+[19]) (./src/architektur.tex
+
+[20]
+
+LaTeX Warning: Reference `fig:system_architektur' on page 21 undefined on input
+ line 3.
+
+
+
+[21]
+Overfull \hbox (4.11781pt too wide) in paragraph at lines 32--33
+[]\TU/TeXGyreTermes(0)/b/n/12 Re-spon-se und Ren-de-ring: \TU/TeXGyreTermes(0)/
+m/n/12 MariaDB-Ergebnis $\OMS/cmsy/m/n/12 !$ \TU/TeXGyreTermes(0)/m/n/12 HTTP-Re
+sponse $\OMS/cmsy/m/n/12 !$ \TU/TeXGyreTermes(0)/m/n/12 JavaScript-Callback
+ []
+
+
+Overfull \hbox (7.50356pt too wide) in paragraph at lines 43--45
+[]\TU/TeXGyreTermes(0)/b/n/12 Ta-bel-le \TU/lmtt/b/n/12 meldungen \TU/TeXGyreTe
+rmes(0)/b/n/12 (dy-na-mi-sche Po-si-ti-ons-da-ten): \TU/TeXGyreTermes(0)/m/n/12
+ Hier lan-den al-le ein-ge-hen-den Positions-
+ []
+
+
+Overfull \hbox (18.05386pt too wide) in paragraph at lines 43--45
+\TU/TeXGyreTermes(0)/m/n/12 tet die Ta-bel-le mit ei-nem au-to-ma-tisch hoch-z
+äh-len-den Pri-mär-schlüs-sel (\TU/lmtt/m/n/12 id AUTO_INCREMENT\TU/TeXGyreT
+ermes(0)/m/n/12 ).
+ []
+
+
+Overfull \hbox (21.94878pt too wide) in paragraph at lines 43--45
+\TU/TeXGyreTermes(0)/m/n/12 knüpft. Die Po-si-ti-ons-ko-or-di-na-ten spei-chern
+ wir als \TU/lmtt/m/n/12 DECIMAL(8,6) \TU/TeXGyreTermes(0)/m/n/12 für \TU/lmtt
+/m/n/12 lat \TU/TeXGyreTermes(0)/m/n/12 und \TU/lmtt/m/n/12 DECIMAL(9,6)
+ []
+
+
+
+[22]
+\pydata@fh@_72CDA6978600F97B9A22D1FB2EBB1A01.data.minted=\write7
+
+\openout7 = _72CDA6978600F97B9A22D1FB2EBB1A01.data.minted
+runsystem(latexminted config  --timestamp 20260901205617 72CDA6978600F97B9A22D1F
+B2EBB1A01)...executed.
+ (./_72CDA6978600F97B9A22D1FB2EBB1A01.config.minted)
+runsystem(latexminted cleanconfig  --timestamp 20260901205617 72CDA6978600F97B9A
+22D1FB2EBB1A01)...executed.
+
+(./_minted/default.style.minted)
+(./_minted/1499F62FE8D7A820928D86EEBA5444EF.highlight.minted
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 3.
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 22.
+LaTeX Font Info:    Font shape `TU/TeXGyreTermes(0)/bx/n' in size <10> not avai
+lable
+(Font)              Font shape `TU/TeXGyreTermes(0)/b/n' tried instead on input
+ line 22.
+)
+Package hyperref Info: bookmark level for unknown listing defaults to 0 on inpu
+t line 112.
+
+
+LaTeX Warning: Float too large for page by 178.36835pt on input line 114.
+
+
+
+[23]
+
+[24]) (./src/meinTeilYB.tex
+
+[25]
+
+[26])
+
+[27] (./src/lasttest/zielLoginAndGetshipsTest.tex
+Overfull \hbox (0.29573pt too wide) in paragraph at lines 5--10
+\TU/TeXGyreTermes(0)/m/n/12 Ziel die-ser Tests war es, das Ver-hal-ten der bei-d
+en CGI-Endpunkte \TU/lmtt/m/n/12 login.sh \TU/TeXGyreTermes(0)/m/n/12 und \TU/l
+mtt/m/n/12 get-ships.sh
+ []
+
+) (./src/lasttest/testUmgebung.tex
+
+[28]
+
+LaTeX Warning: Citation 'apache_prefork' on page 29 undefined on input line 26.
+
+
+) (./src/lasttest/testProcedure.tex
+
+[29] (./_minted/AEF4ED0FDF13E4C8E6090F279978728D.highlight.minted)
+
+[30]
+Overfull \vbox (31.73882pt too high) has occurred while \output is active []
+
+
+
+[31]) (./src/lasttest/loginAnalyse.tex
+<src/abbildungen/lasttest-login.png, id=481, 1606.0pt x 1003.75pt>
+File: src/abbildungen/lasttest-login.png Graphic file (type png)
+<use src/abbildungen/lasttest-login.png>
+Package luatex.def Info: src/abbildungen/lasttest-login.png  used on input line
+ 31.
+(luatex.def)             Requested size: 448.13095pt x 280.08318pt.
+
+
+[32]
+
+[33<./src/abbildungen/lasttest-login.png>]) (./src/lasttest/getshipsAnalyse.tex
+<src/abbildungen/lasttest-getships.png, id=493, 1606.0pt x 1003.75pt>
+File: src/abbildungen/lasttest-getships.png Graphic file (type png)
+<use src/abbildungen/lasttest-getships.png>
+Package luatex.def Info: src/abbildungen/lasttest-getships.png  used on input l
+ine 36.
+(luatex.def)             Requested size: 448.13095pt x 280.08318pt.
+
+
+[34]
+
+[35<./src/abbildungen/lasttest-getships.png>])
+(./src/lasttest/vergleichLoginAndGetships.tex
+Overfull \hbox (17.98125pt too wide) in paragraph at lines 10--18
+ [][] 
+ []
+
+
+
+[36]) (./src/lasttest/loginGetshipsTestFazit.tex
+
+[37]) (./src/lasttest/nebenlaufichkeit.tex
+(./_minted/DF5A4CB8BE641DF14F18E3D3EDFEE13A.highlight.minted)
+
+[38] (./_minted/2B81B9C0328314D730F8B1E58F27331C.highlight.minted)
+<src/abbildungen/lasttest_diagramm.png, id=523, 602.25pt x 376.40625pt>
+File: src/abbildungen/lasttest_diagramm.png Graphic file (type png)
+<use src/abbildungen/lasttest_diagramm.png>
+Package luatex.def Info: src/abbildungen/lasttest_diagramm.png  used on input l
+ine 47.
+(luatex.def)             Requested size: 358.50612pt x 224.07649pt.
+
+
+[39]
+
+[40<./src/abbildungen/lasttest_diagramm.png>]
+(./_minted/A7DB9BA33D7CE9FE2C075BA65A9B8D24.highlight.minted)
+(./_minted/D7DC449FF37104A5A1F82A267C13BEBA.highlight.minted)
+
+[41] (./_minted/204458D1F37E15D09006B750DC077067.highlight.minted))
+(./src/monitoring.tex
+Overfull \hbox (7.55194pt too wide) in paragraph at lines 7--8
+\TU/TeXGyreTermes(0)/m/n/12 Das Skript \TU/lmtt/m/n/12 dockerstatswatch.sh \TU/
+TeXGyreTermes(0)/m/n/12 ist der Ein-stiegs-punkt für die Er-fas-sung der Docker
+-Container-
+ []
+
+
+Overfull \hbox (11.56903pt too wide) in paragraph at lines 10--11
+\TU/TeXGyreTermes(0)/m/n/12 Für die zen-tra-le Aus-wer-tung über-nimmt \TU/lm
+tt/m/n/12 send.sh \TU/TeXGyreTermes(0)/m/n/12 den Trans-port der Da-ten: Die CSV
+-Protokolldatei
+ []
+
+
+
+[42]) (./src/fazit.tex
+
+[43])
+
+[44] (./src/reflexionYB.tex
+
+[45]) (./src/selbstreflexionM.tex) (./src/reflexionMamadou.tex
+
+[46]
+
+[47]) (./src/reflexionBoby.tex
+
+[48])
+
+[49]
+
+LaTeX Warning: Empty bibliography on input line 413.
+
+Package tocbasic Info: character protrusion at lof deactivated on input line 42
+0.
+(./hauptdatei.lof)
+\tf@lof=\write8
+
+\openout8 = hauptdatei.lof
+
+
+[50]
+Package tocbasic Info: character protrusion at lot deactivated on input line 42
+7.
+ (./hauptdatei.lot)
+\tf@lot=\write9
+
+\openout9 = hauptdatei.lot
+
+
+[51]
+Package tocbasic Info: character protrusion at lol deactivated on input line 43
+6.
+ (./hauptdatei.lol)
+\tf@lol=\write10
+
+\openout10 = hauptdatei.lol
+
+
+[52] (./src/anhang/anhang_deckblatt.tex
+Overfull \hbox (1.86905pt too wide) in paragraph at lines 10--10
+ | 
+ []
+
+
+Overfull \hbox (1.86905pt too wide) in paragraph at lines 12--13
+ []| 
+ []
+
+
+
+[53]) (./src/anhang/anhang.tex
+(./_minted/72D5F721CEFA604B6EA1EE4B3E214DF9.highlight.minted
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <8> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 7.
+)
+(./_minted/BEA8D2DA3EFBD16540DB051CEF56A6C8.highlight.minted)
+(./_minted/234BA74E0EA05901E6C75882BA2951B5.highlight.minted
+
+[54]) (./_minted/1D0CB12C83EF439C17C90D31E1F1FBA1.highlight.minted
+
+[55]
+
+[56]) (./_minted/9C5FC363B0071EA78C212389D5EC9461.highlight.minted
+
+[57]) (./_minted/2B9D24264EAE8F9382617B6A354B59AF.highlight.minted
+
+[58]) (./_minted/D5FEB3B97CFA20AB8048BA3195F4EA19.highlight.minted
+
+[59]) (./_minted/E418794DAE6A3AE6B4A0AE2B0E07B362.highlight.minted
+
+[60]) (./_minted/7D9E872475F753E35F8A6E66089B4C43.highlight.minted
+
+[61]) (./_minted/3F3EA6392D28FDCC0FC23B41998273F4.highlight.minted)
+(./_minted/09303CEE6560C1BA797950AC8413EBBA.highlight.minted
+
+[62]
+
+[63]) (./_minted/0F7FEE30A0121596236C370DECD06308.highlight.minted
+
+[64]) (./_minted/B5EF5C884CA44B0697C321799BBEBF66.highlight.minted
+
+[65]) (./_minted/5724F09478E7B31E63C3DDFC00986057.highlight.minted
+
+[66]
+
+[67]
+
+[68]
+
+[69]
+
+[70]) (./_minted/B05C890055B94E57C9522DC32BC6C064.highlight.minted
+
+[71]
+
+[72]
+
+[73
+Missing character: There is no ▾ (U+25BE) in font [lmmono8-regular]:!
+Missing character: There is no ▾ (U+25BE) in font [lmmono8-regular]:!
+]) (./_minted/783EE3F0CDE97D7F865C9DE174B5EAD4.highlight.minted
+
+[74
+Missing character: There is no ▾ (U+25BE) in font [lmmono8-regular]:!
+]
+
+[75]) (./_minted/5FFD2564AFB760667F95EBF1C55B77C3.highlight.minted
+
+[76]
+
+[77]) (./_minted/AB66CAB92F9306AF54AD54113CEC1659.highlight.minted
+
+[78]
+
+[79]) (./_minted/641EC37AD0C775205E72A45563386FD5.highlight.minted
+
+[80]
+
+[81]
+
+[82]
+
+[83]
+
+[84]) (./_minted/60896FA0B138E86A0D849FAA7DD4B0C0.highlight.minted
+
+[85]
+
+[86]
+
+[87]
+
+[88]) (./_minted/AAD40FF3FF1BEC4799EC539B33D4057D.highlight.minted
+
+[89]
+
+[90]
+
+[91]) (./_minted/AB972DA11154629851801CF0EF240EDC.highlight.minted)
+(./_minted/ED153A7B23FC9C3805D537A876CEBC0A.highlight.minted
+
+[92]) (./_minted/DB4ABEEAD140B5255055F1EA52148B9A.highlight.minted)
+(./_minted/97E655E475ABF858307B8C5D7801460D.highlight.minted
+
+[93]) (./_minted/CBF8E8E32952E316370B4E4C0E3AA561.highlight.minted)
+(./_minted/CAD5F77D82D2EBA866CA4C2D0D2B6003.highlight.minted
+
+[94]) (./_minted/B57307EB8A2ECB59B9DCD6B0EFEBE22E.highlight.minted)
+(./_minted/EEF7C4936C497FB43780F56596D55B1D.highlight.minted
+
+[95]) (./_minted/9DFEEC96B313243B77F9763C763A5CDB.highlight.minted)
+(./_minted/52181F1F03EB70F90553815B192D3B90.highlight.minted
+
+[96]) (./_minted/2378B2600DC1F5A66683224B0CFE32E5.highlight.minted)
+(./_minted/0776BFEA9E52D1367100C3486A8DBD34.highlight.minted
+
+[97]) (./_minted/50EA1DCB0D490564D7A828D11CA1FCDD.highlight.minted
+
+[98]) (./_minted/DCDAFC19F67117958AA0C491151E94B1.highlight.minted
+
+[99]
+
+[100]) (./_minted/6D66C967FFDE4A2A23F7AFD7EB978309.highlight.minted
+
+[101]) (./_minted/B0BAD57CF2903CFE3097C04764A04E25.highlight.minted
+
+[102]
+
+[103]) (./_minted/BCDBC80B3CC9F9A51674F051BF7EB4A2.highlight.minted
+
+[104]) (./_minted/406E84D8E56EB01824029B9F05B07F9B.highlight.minted
+
+[105]) (./_minted/331EDE420822048515A73725743B6D62.highlight.minted)
+(./_minted/85D7B89DC468EC081CF1155C49554D0A.highlight.minted
+
+[106]))
+
+[107]
+
+LaTeX Warning: Hook 'shipout/lastpage' executed on wrong page (105 not 107).
+               Rerun to correct this.
+
+(./hauptdatei.aux)
+ ***********
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+ ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                hauptdatei
+(biblatex)                and rerun LaTeX afterwards.
+
+Package logreq Info: Writing requests to 'hauptdatei.run.xml'.
+
+\openout1 = hauptdatei.run.xml
+)
+
+Here is how much of LuaTeX's memory you used:
+ 77651 strings out of 475512
+ 305213,4101490 words of node,token memory allocated
+ 731 words of node memory still in use:
+   5 hlist, 1 vlist, 1 rule, 1 local_par, 8 glue, 4 kern, 1 penalty, 3 glyph, 26
+ attribute, 79 glue_spec, 14 attribute_list, 1 write, 3 pdf_action nodes
+   avail lists: 1:13,2:14049,3:622,4:2056,5:3032,6:159,7:13213,8:49,9:8777,10:12
+5,11:2376,12:1
+ 98643 multiletter control sequences out of 65536+600000
+ 103 fonts using 12623511 bytes
+ 108i,20n,108p,10904b,2924s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf/fonts/opentype/public/lm/lmmono8-regular.otf></usr/share/texmf
+/fonts/opentype/public/lm/lmmono10-regular.otf></usr/share/texmf/fonts/opentype/
+public/lm/lmmono10-italic.otf></usr/share/texmf/fonts/opentype/public/lm/lmmonos
+lant10-regular.otf></usr/share/texmf/fonts/opentype/public/lm/lmmonolt10-bold.ot
+f></usr/share/texmf/fonts/opentype/public/tex-gyre/texgyretermes-italic.otf></us
+r/share/texmf/fonts/opentype/public/lm/lmmono12-regular.otf></usr/share/texmf/fo
+nts/opentype/public/tex-gyre/texgyretermes-regular.otf></usr/share/texmf/fonts/o
+pentype/public/tex-gyre/texgyretermes-bold.otf></usr/share/texmf/fonts/opentype/
+public/tex-gyre/texgyreadventor-regular.otf></usr/share/texmf/fonts/opentype/pub
+lic/tex-gyre/texgyreadventor-bold.otf></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cms
+y10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb>
+Output written on hauptdatei.pdf (107 pages, 850977 bytes).
+
+PDF statistics: 1283 PDF objects out of 1440 (max. 8388607)
+ 739 compressed objects within 8 object streams
+ 297 named destinations out of 1000 (max. 131072)
+ 783 words of extra memory for PDF output out of 10000 (max. 100000000)
+
